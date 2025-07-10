@@ -1,0 +1,114 @@
+# Build Sense AI - Idea Management Platform
+
+## Overview
+
+Build Sense AI is a comprehensive idea management and market analysis platform that helps entrepreneurs and businesses evaluate, analyze, and develop business ideas. The application provides AI-powered insights, market timing analysis, pricing strategies, and execution planning to support decision-making in the business development process.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React with TypeScript
+- **Build Tool**: Vite for fast development and optimized builds
+- **UI Framework**: Radix UI components with custom styling
+- **Styling**: Tailwind CSS with custom design tokens
+- **State Management**: TanStack Query for server state management
+- **Routing**: Wouter for lightweight client-side routing
+- **Charts**: Recharts for data visualization
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js server
+- **Language**: TypeScript throughout the stack
+- **Database**: PostgreSQL with Drizzle ORM
+- **Session Management**: PostgreSQL session store
+- **API Design**: RESTful API with `/api` prefix routing
+
+### Data Storage Strategy
+- **Primary Database**: PostgreSQL for structured data
+- **ORM**: Drizzle ORM for type-safe database operations
+- **Schema**: Shared schema definitions between client and server
+- **Migrations**: Drizzle Kit for database schema management
+
+## Key Components
+
+### Core Entities
+1. **Users**: Authentication and user management
+2. **Ideas**: Business idea storage with metadata
+3. **Market Data**: Market analysis and timing information
+
+### Frontend Pages
+- **Dashboard**: Overview of metrics and trending ideas
+- **Idea Database**: Searchable collection of business ideas
+- **Market Analysis**: Trend analysis and market insights
+- **Pricing Strategy**: Pricing models and recommendations
+- **Market Timing**: Optimal timing analysis for idea execution
+- **Proof Signals**: Market validation indicators
+- **Market Gap**: Opportunity identification
+- **Execution Plan**: Step-by-step implementation guidance
+- **Founder Assessment**: Capability evaluation
+- **Community Signals**: Social validation and engagement metrics
+
+### Shared Components
+- **Navigation**: Top-level navigation with branding
+- **Sidebar**: Main navigation menu
+- **Charts**: Reusable chart components (Line, Bar, Doughnut, Trend)
+- **Cards**: Metric cards and category cards for data display
+- **UI Components**: Comprehensive component library based on Radix UI
+
+## Data Flow
+
+1. **Client Requests**: React components make API calls through TanStack Query
+2. **API Layer**: Express.js handles routing and business logic
+3. **Database Layer**: Drizzle ORM manages PostgreSQL interactions
+4. **Response Flow**: Data flows back through the same layers with proper error handling
+
+### Storage Interface
+- **Memory Storage**: Development-time in-memory storage implementation
+- **Database Storage**: Production PostgreSQL storage (to be implemented)
+- **CRUD Operations**: Standardized interface for data operations
+
+## External Dependencies
+
+### Production Dependencies
+- **UI Framework**: Radix UI component primitives
+- **Database**: Neon serverless PostgreSQL
+- **ORM**: Drizzle ORM with PostgreSQL dialect
+- **Validation**: Zod for schema validation
+- **Styling**: Tailwind CSS with utility classes
+- **Charts**: Recharts for data visualization
+- **State Management**: TanStack Query for API state
+- **Date Handling**: date-fns for date manipulation
+
+### Development Dependencies
+- **Build Tools**: Vite, ESBuild for production builds
+- **TypeScript**: Full TypeScript support across the stack
+- **Development Server**: Express with Vite middleware in development
+
+## Deployment Strategy
+
+### Build Process
+1. **Frontend Build**: Vite builds the React application to `dist/public`
+2. **Backend Build**: ESBuild bundles the server code to `dist/index.js`
+3. **Database**: Drizzle migrations applied during deployment
+
+### Environment Configuration
+- **Development**: Uses Vite dev server with Express middleware
+- **Production**: Static file serving with Express backend
+- **Database**: PostgreSQL connection via environment variables
+
+### Scripts
+- `npm run dev`: Development server with hot reload
+- `npm run build`: Production build for both frontend and backend
+- `npm run start`: Production server startup
+- `npm run db:push`: Database schema migration
+
+### Hosting Requirements
+- Node.js runtime environment
+- PostgreSQL database (configured via DATABASE_URL)
+- Static file serving capability
+- Environment variable support for configuration
+
+The application follows a monorepo structure with shared TypeScript definitions, enabling type safety across the entire stack while maintaining clear separation between frontend and backend concerns.

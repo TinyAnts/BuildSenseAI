@@ -1,0 +1,67 @@
+import { pgTable, text, serial, integer, boolean, timestamp, jsonb } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  username: text("username").notNull().unique(),
+  password: text("password").notNull(),
+  email: text("email").notNull().unique(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const ideas = pgTable("ideas", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  category: text("category").notNull(),
+  marketSize: integer("market_size"),
+  competitionLevel: integer("competition_level"),
+  implementationDifficulty: integer("implementation_difficulty"),
+  potentialRevenue: integer("potential_revenue"),
+  trendingScore: integer("trending_score"),
+  tags: text("tags").array(),
+  analysisData: jsonb("analysis_data"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const marketData = pgTable("market_data", {
+  id: serial("id").primaryKey(),
+  category: text("category").notNull(),
+  timeframe: text("timeframe").notNull(),
+  metrics: jsonb("metrics").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertUserSchema = createInsertSchema(users).pick({
+  username: true,
+  password: true,
+  email: true,
+});
+
+export const insertIdeaSchema = createInsertSchema(ideas).pick({
+  title: true,
+  description: true,
+  category: true,
+  marketSize: true,
+  competitionLevel: true,
+  implementationDifficulty: true,
+  potentialRevenue: true,
+  trendingScore: true,
+  tags: true,
+  analysisData: true,
+});
+
+export const insertMarketDataSchema = createInsertSchema(marketData).pick({
+  category: true,
+  timeframe: true,
+  metrics: true,
+});
+
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type User = typeof users.$inferSelect;
+export type InsertIdea = z.infer<typeof insertIdeaSchema>;
+export type Idea = typeof ideas.$inferSelect;
+export type InsertMarketData = z.infer<typeof insertMarketDataSchema>;
+export type MarketData = typeof marketData.$inferSelect;

@@ -1,0 +1,279 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import MetricCard from "@/components/MetricCard";
+import CategoryCard from "@/components/CategoryCard";
+import CustomLineChart from "@/components/charts/LineChart";
+import DoughnutChart from "@/components/charts/DoughnutChart";
+import CustomBarChart from "@/components/charts/BarChart";
+import TrendChart from "@/components/charts/TrendChart";
+import { 
+  Lightbulb, 
+  Zap, 
+  Target, 
+  Users, 
+  ChevronRight 
+} from "lucide-react";
+import { dashboardMetrics, categoryChartData, trendChartData } from "@/lib/chartData";
+
+export default function Dashboard() {
+  const marketTrendsData = [
+    { name: 'Jan', value: 65 },
+    { name: 'Feb', value: 78 },
+    { name: 'Mar', value: 89 },
+    { name: 'Apr', value: 95 },
+    { name: 'May', value: 102 },
+    { name: 'Jun', value: 118 },
+  ];
+
+  const categoriesData = [
+    { name: 'SaaS', value: 278 },
+    { name: 'E-commerce', value: 156 },
+    { name: 'HealthTech', value: 203 },
+    { name: 'FinTech', value: 89 },
+    { name: 'EdTech', value: 134 },
+  ];
+
+  const ecommerceData = [
+    { name: 'Q1', value: 12 },
+    { name: 'Q2', value: 19 },
+    { name: 'Q3', value: 8 },
+    { name: 'Q4', value: 15 },
+    { name: 'Q1 24', value: 22 },
+  ];
+
+  const healthData = [
+    { name: 'Q1', value: 18 },
+    { name: 'Q2', value: 25 },
+    { name: 'Q3', value: 14 },
+    { name: 'Q4', value: 28 },
+    { name: 'Q1 24', value: 35 },
+  ];
+
+  const aiTrendData = [
+    { name: 'Jan', value: 20 },
+    { name: 'Feb', value: 35 },
+    { name: 'Mar', value: 45 },
+    { name: 'Apr', value: 65 },
+    { name: 'May', value: 80 },
+  ];
+
+  return (
+    <div className="min-h-screen">
+      {/* Header Section */}
+      <div className="gradient-bg text-white p-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-center text-sm text-emerald-100 mb-4">
+            <a href="#" className="hover:text-white">Build Sense AI</a>
+            <ChevronRight className="w-4 h-4 mx-2" />
+            <span>AI-Powered Business Intelligence</span>
+          </div>
+          <h1 className="text-4xl font-bold mb-4">Idea of the Day</h1>
+          <p className="text-emerald-100 text-lg max-w-3xl">
+            AI-powered platform that automatically analyzes your business ideas and provides comprehensive market intelligence, competitive analysis, and strategic insights.
+          </p>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-6xl mx-auto p-8">
+        {/* Key Metrics Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <MetricCard
+            title="Ideas Analyzed"
+            value={dashboardMetrics.ideasAnalyzed.toLocaleString()}
+            icon={<Lightbulb className="w-6 h-6 text-emerald-primary" />}
+            change="+12%"
+            changeLabel="from last month"
+            iconBgColor="bg-emerald-100"
+          />
+          <MetricCard
+            title="Success Rate"
+            value={`${dashboardMetrics.successRate}%`}
+            icon={<Zap className="w-6 h-6 text-amber-primary" />}
+            change="+5.2%"
+            changeLabel="accuracy improved"
+            iconBgColor="bg-amber-100"
+          />
+          <MetricCard
+            title="Market Opportunities"
+            value={dashboardMetrics.marketOpportunities}
+            icon={<Target className="w-6 h-6 text-teal-primary" />}
+            change="+23"
+            changeLabel="new this week"
+            iconBgColor="bg-teal-100"
+          />
+          <MetricCard
+            title="Active Users"
+            value={dashboardMetrics.activeUsers.toLocaleString()}
+            icon={<Users className="w-6 h-6 text-copper-primary" />}
+            change="+18%"
+            changeLabel="growth rate"
+            iconBgColor="bg-orange-100"
+          />
+        </div>
+
+        {/* Main Chart Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          <Card className="border border-gray-100 shadow-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-lg font-semibold text-slate-custom">Market Analysis Trends</h3>
+                <select className="text-sm border border-gray-200 rounded-lg px-3 py-2">
+                  <option>Last 30 days</option>
+                  <option>Last 90 days</option>
+                  <option>Last year</option>
+                </select>
+              </div>
+              <CustomLineChart data={marketTrendsData} />
+            </CardContent>
+          </Card>
+
+          <Card className="border border-gray-100 shadow-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-lg font-semibold text-slate-custom">Idea Categories</h3>
+                <Button variant="ghost" className="text-sm text-teal-primary hover:text-teal-secondary">
+                  View All
+                </Button>
+              </div>
+              <DoughnutChart data={categoriesData} />
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Idea Database Section */}
+        <Card className="border border-gray-100 shadow-sm mb-8">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-bold text-slate-custom">The Idea Database</h3>
+              <Button className="bg-teal-primary hover:bg-teal-secondary text-white">
+                Explore Database
+              </Button>
+            </div>
+            <p className="text-gray-600 mb-8">Dive into our extensive collection of AI-analyzed business ideas.</p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <CategoryCard
+                title="E-commerce Solutions"
+                description="AI-powered retail and marketplace innovations"
+                ideaCount={categoryChartData.ecommerce.count}
+                chart={<CustomBarChart data={ecommerceData} height={180} />}
+              />
+              <CategoryCard
+                title="HealthTech"
+                description="Digital health and wellness platforms"
+                ideaCount={categoryChartData.health.count}
+                chart={<CustomBarChart data={healthData} height={180} />}
+              />
+              <CategoryCard
+                title="FinTech"
+                description="Financial services and payment solutions"
+                ideaCount={categoryChartData.fintech.count}
+                chart={<CustomBarChart data={ecommerceData} height={180} />}
+              />
+              <CategoryCard
+                title="EdTech"
+                description="Educational technology and learning platforms"
+                ideaCount={categoryChartData.edtech.count}
+                chart={<CustomBarChart data={healthData} height={180} />}
+              />
+              <CategoryCard
+                title="SaaS Tools"
+                description="Software-as-a-Service business solutions"
+                ideaCount={categoryChartData.saas.count}
+                chart={<CustomBarChart data={ecommerceData} height={180} />}
+              />
+              <CategoryCard
+                title="Sustainability"
+                description="Green technology and environmental solutions"
+                ideaCount={categoryChartData.sustainability.count}
+                chart={<CustomBarChart data={healthData} height={180} />}
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Trends Section */}
+        <Card className="border border-gray-100 shadow-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-2xl font-bold text-slate-custom">Market Trends</h3>
+              <Button className="bg-teal-primary hover:bg-teal-secondary text-white">
+                View Trends
+              </Button>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="text-center">
+                <TrendChart data={aiTrendData} height={200} />
+                <h4 className="font-semibold text-slate-custom mb-2 mt-4">AI & Machine Learning</h4>
+                <p className="text-sm text-gray-600">Trending upward</p>
+              </div>
+              <div className="text-center">
+                <TrendChart data={aiTrendData} height={200} />
+                <h4 className="font-semibold text-slate-custom mb-2 mt-4">Blockchain & Web3</h4>
+                <p className="text-sm text-gray-600">Steady growth</p>
+              </div>
+              <div className="text-center">
+                <TrendChart data={aiTrendData} height={200} />
+                <h4 className="font-semibold text-slate-custom mb-2 mt-4">Remote Work Tools</h4>
+                <p className="text-sm text-gray-600">High demand</p>
+              </div>
+              <div className="text-center">
+                <TrendChart data={aiTrendData} height={200} />
+                <h4 className="font-semibold text-slate-custom mb-2 mt-4">Green Tech</h4>
+                <p className="text-sm text-gray-600">Rapid expansion</p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Footer */}
+      <footer className="bg-white border-t border-gray-200 mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+              <div className="flex items-center mb-4">
+                <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center">
+                  <Zap className="w-5 h-5 text-white" />
+                </div>
+                <span className="ml-2 text-lg font-bold text-slate-custom">Build Sense AI</span>
+              </div>
+              <p className="text-gray-600 text-sm">
+                AI-powered business intelligence for strategic decision making and market analysis.
+              </p>
+            </div>
+            <div>
+              <h5 className="font-semibold text-slate-custom mb-4">Links</h5>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li><a href="#" className="hover:text-teal-primary">Idea of the Day</a></li>
+                <li><a href="#" className="hover:text-teal-primary">Database</a></li>
+                <li><a href="#" className="hover:text-teal-primary">Trends</a></li>
+              </ul>
+            </div>
+            <div>
+              <h5 className="font-semibold text-slate-custom mb-4">Legal</h5>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li><a href="#" className="hover:text-teal-primary">Terms of Service</a></li>
+                <li><a href="#" className="hover:text-teal-primary">Privacy Policy</a></li>
+                <li><a href="#" className="hover:text-teal-primary">Data Protection</a></li>
+              </ul>
+            </div>
+            <div>
+              <h5 className="font-semibold text-slate-custom mb-4">Company</h5>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li><a href="#" className="hover:text-teal-primary">About</a></li>
+                <li><a href="#" className="hover:text-teal-primary">Contact</a></li>
+                <li><a href="#" className="hover:text-teal-primary">Support</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-gray-200 mt-8 pt-8 text-center text-sm text-gray-600">
+            © 2024 Build Sense AI. All rights reserved.
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

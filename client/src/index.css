@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(46, 43%, 98%);
+  --foreground: hsl(210, 24%, 16%);
+  --muted: hsl(210, 11%, 94%);
+  --muted-foreground: hsl(210, 5%, 45%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(210, 24%, 16%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(210, 24%, 16%);
+  --border: hsl(210, 13%, 88%);
+  --input: hsl(210, 13%, 88%);
+  --primary: hsl(173, 80%, 25%);
+  --primary-foreground: hsl(173, 100%, 97%);
+  --secondary: hsl(153, 94%, 20%);
+  --secondary-foreground: hsl(153, 100%, 97%);
+  --accent: hsl(38, 92%, 50%);
+  --accent-foreground: hsl(38, 100%, 97%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(60, 9%, 98%);
+  --ring: hsl(210, 24%, 16%);
+  --radius: 0.5rem;
+  
+  /* Custom Build Sense AI colors */
+  --teal-primary: hsl(173, 80%, 25%);
+  --teal-secondary: hsl(173, 87%, 19%);
+  --emerald-primary: hsl(153, 94%, 20%);
+  --emerald-secondary: hsl(153, 100%, 15%);
+  --amber-primary: hsl(38, 92%, 50%);
+  --amber-secondary: hsl(38, 100%, 42%);
+  --copper-primary: hsl(20, 90%, 48%);
+  --slate-custom: hsl(210, 24%, 16%);
+  --cream-bg: hsl(46, 43%, 98%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 4%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 4%, 16%);
+  --muted-foreground: hsl(240, 5%, 65%);
+  --popover: hsl(240, 10%, 4%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 4%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 4%, 16%);
+  --input: hsl(240, 4%, 16%);
+  --primary: hsl(173, 80%, 25%);
+  --primary-foreground: hsl(173, 100%, 97%);
+  --secondary: hsl(240, 4%, 16%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 4%, 16%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 63%, 31%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 5%, 84%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .gradient-bg {
+    background: linear-gradient(135deg, hsl(173, 80%, 25%) 0%, hsl(153, 94%, 20%) 100%);
+  }
+  
+  .warm-gradient {
+    background: linear-gradient(135deg, hsl(38, 92%, 50%) 0%, hsl(20, 90%, 48%) 100%);
+  }
+  
+  .sidebar-active {
+    background: linear-gradient(135deg, hsl(173, 80%, 25%) 0%, hsl(153, 94%, 20%) 100%);
+  }
+  
+  .text-teal-primary {
+    color: hsl(173, 80%, 25%);
+  }
+  
+  .text-emerald-primary {
+    color: hsl(153, 94%, 20%);
+  }
+  
+  .text-amber-primary {
+    color: hsl(38, 92%, 50%);
+  }
+  
+  .text-copper-primary {
+    color: hsl(20, 90%, 48%);
+  }
+  
+  .text-slate-custom {
+    color: hsl(210, 24%, 16%);
+  }
+  
+  .bg-teal-primary {
+    background-color: hsl(173, 80%, 25%);
+  }
+  
+  .bg-emerald-primary {
+    background-color: hsl(153, 94%, 20%);
+  }
+  
+  .bg-amber-primary {
+    background-color: hsl(38, 92%, 50%);
+  }
+  
+  .bg-copper-primary {
+    background-color: hsl(20, 90%, 48%);
+  }
+  
+  .bg-cream {
+    background-color: hsl(46, 43%, 98%);
+  }
+  
+  .hover\:bg-teal-secondary:hover {
+    background-color: hsl(173, 87%, 19%);
+  }
+  
+  .hover\:bg-emerald-secondary:hover {
+    background-color: hsl(153, 100%, 15%);
+  }
+}
