@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import CustomLineChart from "@/components/charts/LineChart";
 import TrendChart from "@/components/charts/TrendChart";
 import { Clock, TrendingUp, AlertTriangle, CheckCircle, Target, Zap } from "lucide-react";
+import { useEffect } from "react";
 
 const timingFactors = [
   {
@@ -68,6 +69,11 @@ const timingFactors = [
 ];
 
 export default function MarketTiming() {
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const marketGrowthData = [
     { name: '2020', value: 28 },
     { name: '2021', value: 35 },

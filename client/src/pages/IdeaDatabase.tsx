@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Search, Filter, TrendingUp, Users, DollarSign, Target } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { type Idea } from "@shared/schema";
 
@@ -77,6 +77,11 @@ function IdeaCard({ idea }: IdeaCardProps) {
 
 export default function IdeaDatabase() {
   const [searchTerm, setSearchTerm] = useState("");
+
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const { data: ideas = [], isLoading: ideasLoading } = useQuery<Idea[]>({
     queryKey: ['/api/ideas'],

@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Target, MapPin, Puzzle, Lightbulb, ExternalLink } from "lucide-react";
+import { useEffect } from "react";
 
 const marketGaps = [
   {
@@ -62,6 +63,11 @@ const marketGaps = [
 ];
 
 export default function MarketGap() {
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   return (
     <div className="min-h-screen">
       {/* Header */}

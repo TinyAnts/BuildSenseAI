@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useRoute, Link } from "wouter";
+import { useEffect } from "react";
 import { type Idea } from "@shared/schema";
 import Citations from "@/components/Citations";
 import CustomLineChart from "@/components/charts/LineChart";
@@ -25,6 +26,11 @@ import CustomBarChart from "@/components/charts/BarChart";
 export default function IdeaDetail() {
   const [match, params] = useRoute('/idea/:id');
   const id = params?.id;
+  
+  // Scroll to top when component mounts or id changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [id]);
   
   const { data: idea, isLoading, error } = useQuery({
     queryKey: ['/api/ideas', id],

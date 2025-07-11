@@ -5,6 +5,7 @@ import CustomBarChart from "@/components/charts/BarChart";
 import TrendChart from "@/components/charts/TrendChart";
 import { TrendingUp, TrendingDown, Minus, Target, Clock, Shield } from "lucide-react";
 import Citations from "@/components/Citations";
+import { useEffect } from "react";
 
 const marketTiming = [
   {
@@ -44,6 +45,11 @@ const marketTiming = [
 ];
 
 export default function MarketAnalysis() {
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const marketGrowthData = [
     { name: '2020', value: 28 },
     { name: '2021', value: 35 },

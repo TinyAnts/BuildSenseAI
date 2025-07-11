@@ -6,6 +6,7 @@ import DoughnutChart from "@/components/charts/DoughnutChart";
 import { Check, X, Star, TrendingUp, Users, DollarSign } from "lucide-react";
 import Citations from "@/components/Citations";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 
 const pricingTiers = [
   {
@@ -68,6 +69,11 @@ const pricingTiers = [
 ];
 
 export default function Pricing() {
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const { data: ideaOfTheDay, isLoading: ideaLoading } = useQuery({
     queryKey: ['/api/idea-of-the-day'],
     queryFn: async () => {

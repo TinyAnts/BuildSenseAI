@@ -16,7 +16,7 @@ import {
   Shield,
   ChevronRight
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const founderFitData = {
   overallScore: 8,
@@ -124,6 +124,11 @@ const improvementAreas = [
 
 export default function FounderAssessment() {
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const handleCheckboxChange = (questionId: string, checked: boolean) => {
     setCheckedItems(prev => ({

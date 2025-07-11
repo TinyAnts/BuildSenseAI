@@ -1,4 +1,5 @@
 import { useRoute } from "wouter";
+import { useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -400,6 +401,443 @@ const trendData: Record<string, TrendDetailData> = {
       "Offer free hormone level assessments and consultations"
     ]
   },
+  "3d-modeling-software": {
+    title: "3D Modeling Software",
+    growth: "+178%",
+    score: 78.5,
+    emoji: "🎯",
+    hook: "3D modeling is becoming essential across industries",
+    description: "3D modeling software refers to specialized computer programs that create three-dimensional representations of objects and scenes.",
+    searchVolume: 2100000,
+    searchVolumeChange: "+178%",
+    avgCPC: 5.67,
+    competition: "High",
+    relatedQueries: ["3D design software", "CAD modeling", "blender tutorials", "3D animation", "product design"],
+    topCountries: [
+      { name: "United States", value: 32 },
+      { name: "India", value: 18 },
+      { name: "China", value: 15 },
+      { name: "United Kingdom", value: 8 },
+      { name: "Germany", value: 7 },
+      { name: "Canada", value: 6 },
+      { name: "France", value: 5 },
+      { name: "Japan", value: 4 },
+      { name: "Brazil", value: 3 },
+      { name: "Australia", value: 2 }
+    ],
+    ageGroups: [
+      { name: "18-24", value: 35 },
+      { name: "25-34", value: 40 },
+      { name: "35-44", value: 18 },
+      { name: "45-54", value: 5 },
+      { name: "55+", value: 2 }
+    ],
+    timeSeriesData: [
+      { name: "Jan", value: 89 },
+      { name: "Feb", value: 95 },
+      { name: "Mar", value: 108 },
+      { name: "Apr", value: 125 },
+      { name: "May", value: 142 },
+      { name: "Jun", value: 156 },
+      { name: "Jul", value: 148 },
+      { name: "Aug", value: 135 },
+      { name: "Sep", value: 165 },
+      { name: "Oct", value: 178 },
+      { name: "Nov", value: 185 },
+      { name: "Dec", value: 192 }
+    ],
+    seasonalData: [
+      { name: "Q1", value: 97 },
+      { name: "Q2", value: 141 },
+      { name: "Q3", value: 149 },
+      { name: "Q4", value: 185 }
+    ],
+    relatedTopics: [
+      { name: "Blender", value: 92 },
+      { name: "AutoCAD", value: 88 },
+      { name: "Maya", value: 75 },
+      { name: "SolidWorks", value: 68 },
+      { name: "SketchUp", value: 55 }
+    ],
+    keyInsights: [
+      "Gaming and VR industries drive 45% of 3D modeling software demand",
+      "Student searches peak during fall semester (September-October)",
+      "Free vs paid software comparisons account for 67% of research queries",
+      "YouTube tutorials influence 89% of software selection decisions",
+      "Architecture and engineering sectors show highest commercial adoption"
+    ],
+    marketOpportunity: "The 3D modeling software market is valued at $15.8B with 12.8% annual growth, driven by gaming, VR, and manufacturing industries.",
+    targetAudience: "Students, game developers, architects, engineers, and creative professionals",
+    bestTimeToPost: "Evenings 6-9 PM EST when students and freelancers are most active",
+    contentStrategy: [
+      "Create beginner-friendly tutorial series",
+      "Showcase industry-specific use cases",
+      "Develop free vs paid software comparison guides",
+      "Build project-based learning resources"
+    ]
+  },
+  "ai-assistant": {
+    title: "AI Assistant",
+    growth: "+461%",
+    score: 94.2,
+    emoji: "🤖",
+    hook: "AI assistants are revolutionizing productivity",
+    description: "AI assistant refers to software applications that use artificial intelligence to help users accomplish tasks and provide intelligent support.",
+    searchVolume: 3450000,
+    searchVolumeChange: "+461%",
+    avgCPC: 7.23,
+    competition: "Very High",
+    relatedQueries: ["ChatGPT", "virtual assistant", "AI productivity tools", "voice assistant", "AI chatbot"],
+    topCountries: [
+      { name: "United States", value: 38 },
+      { name: "India", value: 20 },
+      { name: "China", value: 12 },
+      { name: "United Kingdom", value: 8 },
+      { name: "Germany", value: 6 },
+      { name: "Canada", value: 5 },
+      { name: "France", value: 4 },
+      { name: "Japan", value: 3 },
+      { name: "Brazil", value: 2 },
+      { name: "Australia", value: 2 }
+    ],
+    ageGroups: [
+      { name: "18-24", value: 25 },
+      { name: "25-34", value: 42 },
+      { name: "35-44", value: 22 },
+      { name: "45-54", value: 8 },
+      { name: "55+", value: 3 }
+    ],
+    timeSeriesData: [
+      { name: "Jan", value: 156 },
+      { name: "Feb", value: 178 },
+      { name: "Mar", value: 195 },
+      { name: "Apr", value: 225 },
+      { name: "May", value: 268 },
+      { name: "Jun", value: 289 },
+      { name: "Jul", value: 275 },
+      { name: "Aug", value: 252 },
+      { name: "Sep", value: 298 },
+      { name: "Oct", value: 325 },
+      { name: "Nov", value: 342 },
+      { name: "Dec", value: 365 }
+    ],
+    seasonalData: [
+      { name: "Q1", value: 176 },
+      { name: "Q2", value: 261 },
+      { name: "Q3", value: 275 },
+      { name: "Q4", value: 344 }
+    ],
+    relatedTopics: [
+      { name: "ChatGPT", value: 98 },
+      { name: "Productivity", value: 85 },
+      { name: "Automation", value: 78 },
+      { name: "Voice Assistant", value: 65 },
+      { name: "Workflow", value: 52 }
+    ],
+    keyInsights: [
+      "Business productivity use cases dominate 72% of AI assistant searches",
+      "Mobile app downloads spike during commute hours (8-9 AM, 5-6 PM)",
+      "Integration capabilities are the #1 factor in enterprise adoption",
+      "Privacy concerns mentioned in 34% of AI assistant research queries",
+      "Subscription-based models show 156% higher user retention"
+    ],
+    marketOpportunity: "The AI assistant market is projected to reach $25.6B by 2026, with enterprise adoption driving 68% of growth.",
+    targetAudience: "Business professionals, students, developers, and productivity enthusiasts",
+    bestTimeToPost: "Weekday mornings 8-10 AM EST when professionals seek productivity solutions",
+    contentStrategy: [
+      "Demonstrate real-world productivity use cases",
+      "Create integration tutorials and workflows",
+      "Address privacy and security concerns",
+      "Build industry-specific AI assistant guides"
+    ]
+  },
+  "investment-strategies": {
+    title: "Investment Strategies",
+    growth: "+58%",
+    score: 82.1,
+    emoji: "📈",
+    hook: "Smart investing is becoming more accessible",
+    description: "Investment strategies refer to systematic plans designed to guide investment decisions and maximize returns while managing risk.",
+    searchVolume: 2780000,
+    searchVolumeChange: "+58%",
+    avgCPC: 9.45,
+    competition: "Very High",
+    relatedQueries: ["portfolio diversification", "value investing", "index funds", "retirement planning", "risk management"],
+    topCountries: [
+      { name: "United States", value: 52 },
+      { name: "United Kingdom", value: 12 },
+      { name: "Canada", value: 8 },
+      { name: "Australia", value: 7 },
+      { name: "Germany", value: 6 },
+      { name: "India", value: 5 },
+      { name: "Singapore", value: 4 },
+      { name: "France", value: 3 },
+      { name: "Netherlands", value: 2 },
+      { name: "Switzerland", value: 1 }
+    ],
+    ageGroups: [
+      { name: "18-24", value: 12 },
+      { name: "25-34", value: 35 },
+      { name: "35-44", value: 28 },
+      { name: "45-54", value: 18 },
+      { name: "55+", value: 7 }
+    ],
+    timeSeriesData: [
+      { name: "Jan", value: 225 },
+      { name: "Feb", value: 198 },
+      { name: "Mar", value: 245 },
+      { name: "Apr", value: 267 },
+      { name: "May", value: 289 },
+      { name: "Jun", value: 312 },
+      { name: "Jul", value: 295 },
+      { name: "Aug", value: 278 },
+      { name: "Sep", value: 298 },
+      { name: "Oct", value: 325 },
+      { name: "Nov", value: 342 },
+      { name: "Dec", value: 358 }
+    ],
+    seasonalData: [
+      { name: "Q1", value: 223 },
+      { name: "Q2", value: 289 },
+      { name: "Q3", value: 290 },
+      { name: "Q4", value: 342 }
+    ],
+    relatedTopics: [
+      { name: "Portfolio Management", value: 92 },
+      { name: "Risk Assessment", value: 88 },
+      { name: "Market Analysis", value: 75 },
+      { name: "Asset Allocation", value: 68 },
+      { name: "Financial Planning", value: 55 }
+    ],
+    keyInsights: [
+      "New Year financial resolutions drive 45% spike in January searches",
+      "Market volatility periods see 234% increase in strategy research",
+      "Millennial investors prefer ESG and tech-focused strategies",
+      "Retirement planning queries peak among 35-44 age group",
+      "Robo-advisor comparisons account for 28% of investment strategy searches"
+    ],
+    marketOpportunity: "The investment advisory market is worth $89.2B with digital platforms capturing 34% of new asset flows.",
+    targetAudience: "Young professionals, pre-retirees, and DIY investors seeking systematic approaches",
+    bestTimeToPost: "Sunday evenings 6-8 PM EST when people plan their financial week",
+    contentStrategy: [
+      "Create beginner-friendly investment guides",
+      "Develop risk assessment tools and calculators",
+      "Share market analysis and strategy updates",
+      "Build retirement planning resources"
+    ]
+  },
+  "intuit-quickbooks-online": {
+    title: "Intuit QuickBooks Online",
+    growth: "+118%",
+    score: 76.8,
+    emoji: "💼",
+    hook: "Small businesses are digitizing their accounting",
+    description: "Intuit QuickBooks Online refers to a cloud-based accounting software designed to help small and medium businesses manage their finances.",
+    searchVolume: 1890000,
+    searchVolumeChange: "+118%",
+    avgCPC: 15.67,
+    competition: "Very High",
+    relatedQueries: ["accounting software", "bookkeeping", "small business accounting", "tax preparation", "expense tracking"],
+    topCountries: [
+      { name: "United States", value: 78 },
+      { name: "Canada", value: 8 },
+      { name: "United Kingdom", value: 5 },
+      { name: "Australia", value: 4 },
+      { name: "India", value: 2 },
+      { name: "Germany", value: 1.5 },
+      { name: "France", value: 1 },
+      { name: "Netherlands", value: 0.5 }
+    ],
+    ageGroups: [
+      { name: "25-34", value: 32 },
+      { name: "35-44", value: 38 },
+      { name: "45-54", value: 22 },
+      { name: "55+", value: 8 }
+    ],
+    timeSeriesData: [
+      { name: "Jan", value: 145 },
+      { name: "Feb", value: 158 },
+      { name: "Mar", value: 189 },
+      { name: "Apr", value: 167 },
+      { name: "May", value: 178 },
+      { name: "Jun", value: 195 },
+      { name: "Jul", value: 185 },
+      { name: "Aug", value: 172 },
+      { name: "Sep", value: 198 },
+      { name: "Oct", value: 212 },
+      { name: "Nov", value: 225 },
+      { name: "Dec", value: 245 }
+    ],
+    seasonalData: [
+      { name: "Q1", value: 164 },
+      { name: "Q2", value: 180 },
+      { name: "Q3", value: 185 },
+      { name: "Q4", value: 227 }
+    ],
+    relatedTopics: [
+      { name: "Tax Season", value: 95 },
+      { name: "Bookkeeping", value: 88 },
+      { name: "Payroll", value: 75 },
+      { name: "Invoicing", value: 68 },
+      { name: "Expense Tracking", value: 55 }
+    ],
+    keyInsights: [
+      "Tax season (January-April) drives 67% of new user signups",
+      "Small business owners research accounting software during evening hours",
+      "Mobile app usage increases 45% during business travel periods",
+      "Integration capabilities with banks are the #1 decision factor",
+      "Subscription pricing concerns mentioned in 56% of comparison searches"
+    ],
+    marketOpportunity: "The accounting software market is valued at $12.4B with small business segment growing 15% annually.",
+    targetAudience: "Small business owners, freelancers, accountants, and financial managers",
+    bestTimeToPost: "Weekday evenings 6-8 PM EST when business owners handle finances",
+    contentStrategy: [
+      "Create tax preparation guides and checklists",
+      "Develop small business accounting tutorials",
+      "Build integration setup guides",
+      "Share cost-benefit analysis tools"
+    ]
+  },
+  "leadership-speakers": {
+    title: "Leadership Speakers",
+    growth: "+68%",
+    score: 71.2,
+    emoji: "🎤",
+    hook: "Corporate leadership development is booming",
+    description: "Leadership speakers refer to professional speakers who deliver presentations and workshops on leadership development and management skills.",
+    searchVolume: 890000,
+    searchVolumeChange: "+68%",
+    avgCPC: 8.95,
+    competition: "High",
+    relatedQueries: ["keynote speakers", "corporate training", "leadership development", "motivational speakers", "executive coaching"],
+    topCountries: [
+      { name: "United States", value: 68 },
+      { name: "United Kingdom", value: 12 },
+      { name: "Canada", value: 8 },
+      { name: "Australia", value: 5 },
+      { name: "Germany", value: 3 },
+      { name: "Singapore", value: 2 },
+      { name: "Netherlands", value: 1 },
+      { name: "France", value: 1 }
+    ],
+    ageGroups: [
+      { name: "25-34", value: 25 },
+      { name: "35-44", value: 42 },
+      { name: "45-54", value: 25 },
+      { name: "55+", value: 8 }
+    ],
+    timeSeriesData: [
+      { name: "Jan", value: 89 },
+      { name: "Feb", value: 95 },
+      { name: "Mar", value: 108 },
+      { name: "Apr", value: 125 },
+      { name: "May", value: 142 },
+      { name: "Jun", value: 156 },
+      { name: "Jul", value: 148 },
+      { name: "Aug", value: 135 },
+      { name: "Sep", value: 165 },
+      { name: "Oct", value: 178 },
+      { name: "Nov", value: 185 },
+      { name: "Dec", value: 192 }
+    ],
+    seasonalData: [
+      { name: "Q1", value: 97 },
+      { name: "Q2", value: 141 },
+      { name: "Q3", value: 149 },
+      { name: "Q4", value: 185 }
+    ],
+    relatedTopics: [
+      { name: "Corporate Training", value: 92 },
+      { name: "Executive Development", value: 85 },
+      { name: "Team Building", value: 78 },
+      { name: "Public Speaking", value: 65 },
+      { name: "Change Management", value: 52 }
+    ],
+    keyInsights: [
+      "Corporate event planning peaks in Q4 for next year's conferences",
+      "Virtual speaking engagements increased 340% since remote work adoption",
+      "Leadership development budgets are 23% higher in tech companies",
+      "Employee retention programs drive 45% of leadership speaker bookings",
+      "Diversity and inclusion topics represent fastest-growing speaking category"
+    ],
+    marketOpportunity: "The corporate training market is valued at $87.6B with leadership development representing 31% of total spending.",
+    targetAudience: "HR managers, event planners, corporate executives, and learning & development professionals",
+    bestTimeToPost: "Weekday mornings 9-11 AM EST when corporate planners research speakers",
+    contentStrategy: [
+      "Showcase speaker credentials and testimonials",
+      "Create topic-specific speaking portfolios",
+      "Develop virtual event presentation samples",
+      "Build corporate training ROI calculators"
+    ]
+  },
+  "homeowners-insurance-cost": {
+    title: "Homeowners Insurance Cost",
+    growth: "+243%",
+    score: 79.6,
+    emoji: "🏡",
+    hook: "Insurance costs are forcing homeowners to find alternatives",
+    description: "Homeowners insurance cost refers to the premium and expenses associated with protecting one's home and property against various risks.",
+    searchVolume: 2340000,
+    searchVolumeChange: "+243%",
+    avgCPC: 11.23,
+    competition: "Very High",
+    relatedQueries: ["home insurance quotes", "property insurance", "insurance comparison", "flood insurance", "dwelling coverage"],
+    topCountries: [
+      { name: "United States", value: 89 },
+      { name: "Canada", value: 6 },
+      { name: "United Kingdom", value: 3 },
+      { name: "Australia", value: 2 }
+    ],
+    ageGroups: [
+      { name: "25-34", value: 28 },
+      { name: "35-44", value: 35 },
+      { name: "45-54", value: 25 },
+      { name: "55+", value: 12 }
+    ],
+    timeSeriesData: [
+      { name: "Jan", value: 67 },
+      { name: "Feb", value: 78 },
+      { name: "Mar", value: 98 },
+      { name: "Apr", value: 134 },
+      { name: "May", value: 167 },
+      { name: "Jun", value: 230 },
+      { name: "Jul", value: 215 },
+      { name: "Aug", value: 198 },
+      { name: "Sep", value: 189 },
+      { name: "Oct", value: 205 },
+      { name: "Nov", value: 225 },
+      { name: "Dec", value: 245 }
+    ],
+    seasonalData: [
+      { name: "Q1", value: 81 },
+      { name: "Q2", value: 177 },
+      { name: "Q3", value: 201 },
+      { name: "Q4", value: 225 }
+    ],
+    relatedTopics: [
+      { name: "Hurricane Season", value: 95 },
+      { name: "Home Values", value: 88 },
+      { name: "Claims Process", value: 75 },
+      { name: "Deductibles", value: 68 },
+      { name: "Coverage Options", value: 55 }
+    ],
+    keyInsights: [
+      "Hurricane season (June-November) drives 78% of insurance cost searches",
+      "Home buying season correlates with 156% increase in insurance queries",
+      "Climate change concerns mentioned in 45% of insurance research",
+      "Mortgage requirement searches peak during spring home buying season",
+      "State-specific insurance costs vary by up to 340% across US regions"
+    ],
+    marketOpportunity: "The homeowners insurance market is valued at $102.4B with annual premium increases of 8-12% creating comparison shopping opportunities.",
+    targetAudience: "Homeowners, prospective home buyers, and property investors",
+    bestTimeToPost: "Evenings 6-8 PM EST when homeowners research insurance options",
+    contentStrategy: [
+      "Create state-by-state insurance cost guides",
+      "Develop insurance comparison tools",
+      "Share money-saving tips and discounts",
+      "Build natural disaster preparedness content"
+    ]
+  },
   "housing-for-low-income-families": {
     title: "Housing For Low Income Families",
     growth: "+342%",
@@ -478,6 +916,11 @@ const trendData: Record<string, TrendDetailData> = {
 export default function TrendDetail() {
   const [match, params] = useRoute("/trend/:slug");
   const slug = params?.slug || "";
+  
+  // Scroll to top when component mounts or slug changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [slug]);
   
   // Convert slug back to key for lookup
   const trendKey = slug.replace(/-/g, " ").toLowerCase();

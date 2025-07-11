@@ -15,6 +15,7 @@ import {
   Lightbulb,
   Calendar
 } from "lucide-react";
+import { useEffect } from "react";
 
 const businessModel = {
   type: "Freemium SaaS",
@@ -117,6 +118,11 @@ const nextSteps = [
 ];
 
 export default function ExecutionPlan() {
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   return (
     <div className="min-h-screen">
       {/* Header */}

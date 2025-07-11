@@ -15,7 +15,7 @@ import {
   ThumbsUp,
   Share2
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const communityData = {
   platforms: [
@@ -110,6 +110,11 @@ to engage directly with potential customers and gather valuable feedback to crea
 export default function CommunitySignals() {
   const [expandedPlatform, setExpandedPlatform] = useState<string | null>(null);
   const [showFullAnalysis, setShowFullAnalysis] = useState(false);
+
+  // Scroll to top when component mounts
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const togglePlatform = (platform: string) => {
     setExpandedPlatform(expandedPlatform === platform ? null : platform);
