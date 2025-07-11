@@ -435,6 +435,96 @@ export default function Dashboard() {
 
 
 
+        {/* Trending Topics Section */}
+        <Card className="border border-gray-100 shadow-sm mb-8">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-xl font-bold text-slate-custom">🔥 Trending Now</h2>
+              <a href="/trends">
+                <Button variant="ghost" className="text-teal-primary hover:text-teal-secondary">
+                  View All Trends
+                </Button>
+              </a>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group">
+                <CardContent className="p-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xl">🤖</span>
+                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors text-sm">
+                          AI Learning
+                        </h3>
+                      </div>
+                      <Badge className="bg-emerald-100 text-emerald-600 text-xs">+481%</Badge>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-lg font-bold text-teal-600">95.5</span>
+                      <span className="text-xs text-gray-500">trending score</span>
+                    </div>
+                    <div className="bg-gray-50 p-2 rounded">
+                      <p className="text-xs text-gray-700 font-medium">
+                        AI is revolutionizing education with personalized learning paths
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group">
+                <CardContent className="p-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xl">💼</span>
+                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors text-sm">
+                          AI Consulting Firms
+                        </h3>
+                      </div>
+                      <Badge className="bg-emerald-100 text-emerald-600 text-xs">+1862%</Badge>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-lg font-bold text-teal-600">87.2</span>
+                      <span className="text-xs text-gray-500">trending score</span>
+                    </div>
+                    <div className="bg-gray-50 p-2 rounded">
+                      <p className="text-xs text-gray-700 font-medium">
+                        Businesses are desperately seeking AI transformation guidance
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group">
+                <CardContent className="p-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xl">🏠</span>
+                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors text-sm">
+                          Housing For Low Income
+                        </h3>
+                      </div>
+                      <Badge className="bg-emerald-100 text-emerald-600 text-xs">+342%</Badge>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-lg font-bold text-teal-600">91.7</span>
+                      <span className="text-xs text-gray-500">trending score</span>
+                    </div>
+                    <div className="bg-gray-50 p-2 rounded">
+                      <p className="text-xs text-gray-700 font-medium">
+                        Affordable housing solutions are desperately needed
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Idea Database Section */}
         <Card className="border border-gray-100 shadow-sm mb-8">
           <CardContent className="p-6">
