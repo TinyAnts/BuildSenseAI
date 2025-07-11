@@ -356,40 +356,81 @@ export default function Dashboard() {
           </a>
         </div>
 
-        {/* Key Metrics Cards */}
+        {/* Real-time Metrics */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <MetricCard
-            title="Ideas Analyzed"
-            value={dashboardMetrics.ideasAnalyzed.toLocaleString()}
-            icon={<Lightbulb className="w-6 h-6 text-emerald-primary" />}
-            change="+12%"
-            changeLabel="from last month"
-            iconBgColor="bg-emerald-100"
-          />
-          <MetricCard
-            title="Success Rate"
-            value={`${dashboardMetrics.successRate}%`}
-            icon={<Zap className="w-6 h-6 text-amber-primary" />}
-            change="+5.2%"
-            changeLabel="accuracy improved"
-            iconBgColor="bg-amber-100"
-          />
-          <MetricCard
-            title="Market Opportunities"
-            value={dashboardMetrics.marketOpportunities}
-            icon={<Target className="w-6 h-6 text-teal-primary" />}
-            change="+23"
-            changeLabel="new this week"
-            iconBgColor="bg-teal-100"
-          />
-          <MetricCard
-            title="Active Users"
-            value={dashboardMetrics.activeUsers.toLocaleString()}
-            icon={<Users className="w-6 h-6 text-copper-primary" />}
-            change="+18%"
-            changeLabel="growth rate"
-            iconBgColor="bg-orange-100"
-          />
+          <Card className="border border-gray-100 shadow-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-gray-600 mb-1">Today's Opportunity</p>
+                  <p className="text-2xl font-bold text-emerald-600">
+                    {ideaLoading ? '...' : (
+                      ideaOfTheDay?.hookType === 'arr' ? `$${ideaOfTheDay?.hookValue}M ARR` :
+                      ideaOfTheDay?.hookType === 'mrr' ? `$${ideaOfTheDay?.hookValue}K MRR` :
+                      ideaOfTheDay?.hookType === 'market' ? `$${ideaOfTheDay?.hookValue}M Market` :
+                      ideaOfTheDay?.hookType === 'revenue' ? `$${ideaOfTheDay?.hookValue}M Revenue` :
+                      'New Idea'
+                    )}
+                  </p>
+                  <p className="text-xs text-emerald-600 mt-1">AI-generated today</p>
+                </div>
+                <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center">
+                  <Lightbulb className="w-6 h-6 text-emerald-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="border border-gray-100 shadow-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-gray-600 mb-1">Market Size</p>
+                  <p className="text-2xl font-bold text-teal-600">
+                    {ideaLoading ? '...' : `$${ideaOfTheDay?.marketSize || 0}M`}
+                  </p>
+                  <p className="text-xs text-teal-600 mt-1">Target addressable market</p>
+                </div>
+                <div className="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center">
+                  <Target className="w-6 h-6 text-teal-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="border border-gray-100 shadow-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-gray-600 mb-1">Trending Score</p>
+                  <p className="text-2xl font-bold text-amber-600">
+                    {ideaLoading ? '...' : `${ideaOfTheDay?.trendingScore || 0}/100`}
+                  </p>
+                  <p className="text-xs text-amber-600 mt-1">Market momentum</p>
+                </div>
+                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
+                  <TrendingUp className="w-6 h-6 text-amber-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="border border-gray-100 shadow-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-gray-600 mb-1">Implementation</p>
+                  <p className="text-2xl font-bold text-copper-600">
+                    {ideaLoading ? '...' : `${ideaOfTheDay?.implementationDifficulty || 0}/10`}
+                  </p>
+                  <p className="text-xs text-copper-600 mt-1">Difficulty level</p>
+                </div>
+                <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                  <Zap className="w-6 h-6 text-copper-600" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
 
