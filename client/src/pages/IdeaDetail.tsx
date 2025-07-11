@@ -23,18 +23,26 @@ import DoughnutChart from "@/components/charts/DoughnutChart";
 import CustomBarChart from "@/components/charts/BarChart";
 
 export default function IdeaDetail() {
-  const [match] = useRoute('/idea/:id');
-  const id = match?.id;
+  const [match, params] = useRoute('/idea/:id');
+  const id = params?.id;
   
-  const { data: idea, isLoading } = useQuery({
+  console.log('Route match:', match, 'params:', params, 'id:', id);
+  
+  const { data: idea, isLoading, error } = useQuery({
     queryKey: ['/api/ideas', id],
     queryFn: async () => {
+      if (!id) throw new Error('No idea ID provided');
+      console.log('Fetching idea with ID:', id);
       const response = await fetch(`/api/ideas/${id}`);
       if (!response.ok) throw new Error('Failed to fetch idea');
-      return response.json() as Idea;
+      const data = await response.json() as Idea;
+      console.log('Fetched idea:', data);
+      return data;
     },
     enabled: !!id
   });
+  
+  console.log('Query state:', { idea, isLoading, error });
 
   if (isLoading) {
     return (
