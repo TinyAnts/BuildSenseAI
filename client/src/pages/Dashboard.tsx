@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import MetricCard from "@/components/MetricCard";
 import CategoryCard from "@/components/CategoryCard";
 import CustomLineChart from "@/components/charts/LineChart";
@@ -22,6 +23,108 @@ import {
 import { dashboardMetrics, categoryChartData, trendChartData } from "@/lib/chartData";
 import Citations from "@/components/Citations";
 import { useQuery } from "@tanstack/react-query";
+import { type Idea } from "@shared/schema";
+
+interface IdeaCardProps {
+  idea: Idea;
+}
+
+function IdeaCard({ idea }: IdeaCardProps) {
+  const getHookText = (idea: Idea) => {
+    if (idea.hookType === 'arr') {
+      return `💰 Build a $${idea.hookValue}M ARR business`;
+    } else if (idea.hookType === 'mrr') {
+      return `🚀 Generate $${idea.hookValue}K monthly recurring revenue`;
+    } else if (idea.hookType === 'market') {
+      return `📈 Tap into a $${idea.hookValue}M market`;
+    } else if (idea.hookType === 'revenue') {
+      return `💵 Create $${idea.hookValue}M annual revenue stream`;
+    } else if (idea.potentialRevenue && idea.potentialRevenue > 0) {
+      return `💰 $${idea.potentialRevenue}M market opportunity`;
+    } else {
+      return `🚀 Transform this idea into reality`;
+    }
+  };
+
+  return (
+    <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group">
+      <CardContent className="p-4">
+        <div className="space-y-3">
+          {/* Hook - Catchy headline */}
+          <div className="text-sm font-medium text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full inline-block">
+            {getHookText(idea)}
+          </div>
+          
+          {/* Title */}
+          <h3 className="font-semibold text-slate-800 text-lg group-hover:text-teal-600 transition-colors line-clamp-2">
+            {idea.title}
+          </h3>
+          
+          {/* Brief description - truncated to force click */}
+          <p className="text-gray-600 text-sm line-clamp-2">
+            {idea.description}
+          </p>
+          
+          {/* Category and metrics */}
+          <div className="flex items-center justify-between">
+            <Badge variant="outline" className="text-xs">
+              {idea.category}
+            </Badge>
+            <div className="flex items-center gap-2 text-xs text-gray-500">
+              <span>Market: ${idea.marketSize}M</span>
+              <span>•</span>
+              <span>Trending: {idea.trendingScore}/100</span>
+            </div>
+          </div>
+          
+          {/* Click to read more */}
+          <div className="text-xs text-teal-600 font-medium group-hover:text-teal-700">
+            Click to read full analysis →
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function IdeaCards() {
+  const { data: ideas = [], isLoading } = useQuery<Idea[]>({
+    queryKey: ['/api/ideas'],
+  });
+
+  if (isLoading) {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div key={i} className="animate-pulse">
+            <Card className="border border-gray-200">
+              <CardContent className="p-4">
+                <div className="space-y-3">
+                  <div className="h-6 bg-gray-200 rounded w-3/4"></div>
+                  <div className="h-4 bg-gray-200 rounded w-full"></div>
+                  <div className="h-4 bg-gray-200 rounded w-5/6"></div>
+                  <div className="h-4 bg-gray-200 rounded w-1/2"></div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  const recentIdeas = ideas.slice(0, 6);
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {recentIdeas.map((idea) => (
+        <a key={idea.id} href="/idea-database" className="block">
+          <IdeaCard idea={idea} />
+        </a>
+      ))}
+    </div>
+  );
+}
 
 export default function Dashboard() {
   const { data: ideaOfTheDay, isLoading: ideaLoading } = useQuery({
@@ -324,49 +427,12 @@ export default function Dashboard() {
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-2xl font-bold text-slate-custom">The Idea Database</h3>
               <Button className="bg-teal-primary hover:bg-teal-secondary text-white">
-                Explore Database
+                <a href="/idea-database" className="text-white">Explore Database</a>
               </Button>
             </div>
             <p className="text-gray-600 mb-8">Dive into our extensive collection of AI-analyzed business ideas.</p>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <CategoryCard
-                title="E-commerce Solutions"
-                description="AI-powered retail and marketplace innovations"
-                ideaCount={categoryChartData.ecommerce.count}
-                chart={<CustomBarChart data={ecommerceData} height={180} />}
-              />
-              <CategoryCard
-                title="HealthTech"
-                description="Digital health and wellness platforms"
-                ideaCount={categoryChartData.health.count}
-                chart={<CustomBarChart data={healthData} height={180} />}
-              />
-              <CategoryCard
-                title="FinTech"
-                description="Financial services and payment solutions"
-                ideaCount={categoryChartData.fintech.count}
-                chart={<CustomBarChart data={ecommerceData} height={180} />}
-              />
-              <CategoryCard
-                title="EdTech"
-                description="Educational technology and learning platforms"
-                ideaCount={categoryChartData.edtech.count}
-                chart={<CustomBarChart data={healthData} height={180} />}
-              />
-              <CategoryCard
-                title="SaaS Tools"
-                description="Software-as-a-Service business solutions"
-                ideaCount={categoryChartData.saas.count}
-                chart={<CustomBarChart data={ecommerceData} height={180} />}
-              />
-              <CategoryCard
-                title="Sustainability"
-                description="Green technology and environmental solutions"
-                ideaCount={categoryChartData.sustainability.count}
-                chart={<CustomBarChart data={healthData} height={180} />}
-              />
-            </div>
+            <IdeaCards />
           </CardContent>
         </Card>
 
