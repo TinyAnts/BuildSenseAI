@@ -19,17 +19,17 @@ Preferred communication style: Simple, everyday language.
 - Integrated citations system to display authentic market research sources from AI-generated ideas
 
 ### Navigation Restructuring
-- Simplified main navigation to 5 core sections: Idea of the Day, Idea Database, Trends, Idea Agent, and Pricing
-- Moved detailed analysis components (Market Analysis, Pricing Strategy, Market Timing, Proof Signals, Market Gap, Execution Plan, Founder Assessment, Community Signals) to be sub-sections under "Idea of the Day"
+- Simplified main navigation to 5 core sections: Somebody build this app!, Idea Database, Trends, Idea Agent, and Pricing
+- Moved detailed analysis components (Market Analysis, Pricing Strategy, Market Timing, Proof Signals, Market Gap, Execution Plan, Founder Assessment, Community Signals) to be sub-sections under "Somebody build this app!"
 - Updated routing structure to reflect macro-level design requirements
 - Added navigation cards in Dashboard for easy access to analysis components
 
 ### UI/UX Improvements
 - Removed sidebar navigation and moved all main sections to top navigation bar
-- Added "Idea of the Day" as first item in navigation, linking to Dashboard
+- Added "Somebody build this app!" as first item in navigation, linking to Dashboard
 - Created detailed idea description section at top of Dashboard with comprehensive business overview
 - Enhanced all charts with proper legends and axis labels for better data understanding
-- Updated pricing strategy content to be contextual to current "Idea of the Day" (AI-Powered Automatic Resale Platform)
+- Updated pricing strategy content to be contextual to current "Somebody build this app!" (AI-Powered Automatic Resale Platform)
 - Added competitor analysis with real marketplace platform names (Poshmark Pro, Vendoo, Crosslist, List Perfectly)
 
 ## System Architecture

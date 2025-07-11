@@ -92,7 +92,7 @@ export default function Dashboard() {
             <ChevronRight className="w-4 h-4 mx-2" />
             <span>AI-Powered Business Intelligence</span>
           </div>
-          <h1 className="text-4xl font-bold mb-4">Idea of the Day</h1>
+          <h1 className="text-4xl font-bold mb-4">Somebody build this app!</h1>
           <p className="text-emerald-100 text-lg max-w-3xl">
             {ideaLoading ? 'Loading today\'s opportunity...' : (ideaOfTheDay?.title || 'AI-powered business intelligence platform')}
           </p>
@@ -157,7 +157,7 @@ export default function Dashboard() {
       {/* Main Content */}
       <div className="max-w-6xl mx-auto p-8">
         
-        {/* Navigation Cards for Idea Analysis */}
+        {/* Navigation Cards for App Analysis */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <a href="/market-analysis" className="block">
             <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
@@ -437,7 +437,7 @@ export default function Dashboard() {
             <div>
               <h5 className="font-semibold text-slate-custom mb-4">Links</h5>
               <ul className="space-y-2 text-sm text-gray-600">
-                <li><a href="#" className="hover:text-teal-primary">Idea of the Day</a></li>
+                <li><a href="#" className="hover:text-teal-primary">Somebody build this app!</a></li>
                 <li><a href="#" className="hover:text-teal-primary">Database</a></li>
                 <li><a href="#" className="hover:text-teal-primary">Trends</a></li>
               </ul>

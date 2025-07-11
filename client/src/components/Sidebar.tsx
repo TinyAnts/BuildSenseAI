@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 const sidebarItems = [
-  { path: "/", icon: BarChart3, label: "Idea of the Day" },
+  { path: "/", icon: BarChart3, label: "Somebody build this app!" },
   { path: "/market-analysis", icon: TrendingUp, label: "Market Analysis" },
   { path: "/pricing-strategy", icon: DollarSign, label: "Pricing Strategy" },
   { path: "/market-timing", icon: Clock, label: "Market Timing" },

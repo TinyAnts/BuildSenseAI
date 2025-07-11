@@ -28,7 +28,7 @@ export default function Navigation() {
                     : 'text-slate-custom hover:text-teal-primary'
                 }`}
               >
-                Idea of the Day
+                Somebody build this app!
               </Link>
               <Link 
                 href="/idea-database" 
