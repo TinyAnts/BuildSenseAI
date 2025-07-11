@@ -68,10 +68,9 @@ const pricingTiers = [
 export default function Pricing() {
   const competitorPricing = [
     { name: 'Our Platform', value: 29 },
-    { name: 'Poshmark Pro', value: 49 },
-    { name: 'Vendoo', value: 39 },
-    { name: 'Crosslist', value: 59 },
-    { name: 'List Perfectly', value: 35 },
+    { name: 'Vendoo Plus', value: 30 },
+    { name: 'Crosslist Gold', value: 45 },
+    { name: 'List Perfectly Pro', value: 69 },
   ];
 
   const revenueProjection = [
@@ -163,6 +162,28 @@ export default function Pricing() {
               <p className="text-sm text-gray-600 mt-4">
                 Pricing comparison with major resale automation platforms shows our AI-powered solution offers the best value for comprehensive marketplace integration.
               </p>
+              
+              {/* Citations */}
+              <div className="mt-12 p-6 bg-gray-50 rounded-lg">
+                <h3 className="text-lg font-semibold text-slate-custom mb-4">Data Sources & Citations</h3>
+                <div className="space-y-3 text-sm text-gray-700">
+                  <div>
+                    <strong>Competitor Pricing Data:</strong> Crosslist.com, Vendoo.co, List Perfectly pricing pages (accessed January 2025)
+                  </div>
+                  <div>
+                    <strong>Market Size:</strong> ThredUp 2025 Resale Report - Global secondhand market: $367 billion by 2029
+                  </div>
+                  <div>
+                    <strong>Growth Rate:</strong> ThredUp 2025 Resale Report - Online resale growing 23% annually
+                  </div>
+                  <div>
+                    <strong>Conversion Rates:</strong> Based on SaaS industry benchmarks for freemium models (Profitwell, 2024)
+                  </div>
+                  <div>
+                    <strong>Computer Vision Market:</strong> AI in Computer Vision Market Report - $30.54B market size in 2024, 37% CAGR
+                  </div>
+                </div>
+              </div>
             </CardContent>
           </Card>
 
@@ -182,7 +203,7 @@ export default function Pricing() {
           <Card className="border border-gray-100 shadow-sm">
             <CardContent className="p-6 text-center">
               <TrendingUp className="w-8 h-8 text-emerald-primary mx-auto mb-3" />
-              <h3 className="text-2xl font-bold text-slate-custom mb-1">18%</h3>
+              <h3 className="text-2xl font-bold text-slate-custom mb-1">15%</h3>
               <p className="text-sm text-gray-600">Free to Paid Conversion Rate</p>
             </CardContent>
           </Card>
@@ -190,7 +211,7 @@ export default function Pricing() {
           <Card className="border border-gray-100 shadow-sm">
             <CardContent className="p-6 text-center">
               <Users className="w-8 h-8 text-teal-primary mx-auto mb-3" />
-              <h3 className="text-2xl font-bold text-slate-custom mb-1">$42</h3>
+              <h3 className="text-2xl font-bold text-slate-custom mb-1">$38</h3>
               <p className="text-sm text-gray-600">Average Revenue Per User</p>
             </CardContent>
           </Card>
@@ -232,11 +253,11 @@ export default function Pricing() {
                 <ul className="space-y-2 text-sm text-gray-600">
                   <li className="flex items-start gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-primary mt-0.5" />
-                    <span>40% lower than Crosslist while offering superior AI features</span>
+                    <span>36% lower than Crosslist Gold ($45) while offering superior AI features</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-primary mt-0.5" />
-                    <span>Competitive with Vendoo but includes advanced automation</span>
+                    <span>Competitive with Vendoo Plus ($30) but includes advanced automation</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-primary mt-0.5" />

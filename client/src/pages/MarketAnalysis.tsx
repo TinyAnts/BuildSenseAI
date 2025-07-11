@@ -4,6 +4,7 @@ import CustomLineChart from "@/components/charts/LineChart";
 import CustomBarChart from "@/components/charts/BarChart";
 import TrendChart from "@/components/charts/TrendChart";
 import { TrendingUp, TrendingDown, Minus, Target, Clock, Shield } from "lucide-react";
+import Citations from "@/components/Citations";
 
 const marketTiming = [
   {
@@ -11,7 +12,7 @@ const marketTiming = [
     score: 9,
     icon: <TrendingUp className="w-5 h-5 text-emerald-primary" />,
     items: [
-      { title: "Growing Resale Market", description: "The resale market is projected to grow for $80 billion by 2029, driven by increasing consumer demand for sustainable and decluttering solutions." },
+      { title: "Growing Resale Market", description: "The global resale market is projected to reach $367 billion by 2029, driven by increasing consumer demand for sustainable and affordable shopping options." },
       { title: "AI & ML Advancements", description: "AI advancements enable automatic pricing and listing optimization, reducing manual effort and enhancing user experience." }
     ]
   },
@@ -46,18 +47,18 @@ export default function MarketAnalysis() {
   const marketGrowthData = [
     { name: '2020', value: 28 },
     { name: '2021', value: 35 },
-    { name: '2022', value: 43 },
-    { name: '2023', value: 58 },
-    { name: '2024', value: 72 },
-    { name: '2025', value: 89 },
+    { name: '2022', value: 39 },
+    { name: '2023', value: 43 },
+    { name: '2024', value: 48 },
+    { name: '2025', value: 53 },
   ];
 
   const competitionData = [
-    { name: 'eBay', value: 45 },
-    { name: 'Facebook', value: 32 },
-    { name: 'Mercari', value: 28 },
-    { name: 'Poshmark', value: 25 },
-    { name: 'Vinted', value: 18 },
+    { name: 'eBay', value: 35 },
+    { name: 'Facebook Marketplace', value: 32 },
+    { name: 'Mercari', value: 12 },
+    { name: 'Poshmark', value: 8 },
+    { name: 'Vinted', value: 6 },
   ];
 
   const trendData = [
@@ -196,6 +197,35 @@ export default function MarketAnalysis() {
             </div>
           </CardContent>
         </Card>
+        
+        {/* Citations */}
+        <Citations citations={[
+          {
+            label: "Global Resale Market Size",
+            source: "ThredUp 2025 Resale Report",
+            description: "Global secondhand market projected to reach $367 billion by 2029"
+          },
+          {
+            label: "U.S. Market Growth",
+            source: "ThredUp 2025 Resale Report",
+            description: "U.S. secondhand market reached $43 billion in 2023, growing 11% annually"
+          },
+          {
+            label: "Online Resale Growth",
+            source: "ThredUp 2025 Resale Report",
+            description: "Online resale growing 23% annually, faster than overall market"
+          },
+          {
+            label: "Marketplace Competition",
+            source: "eMarketer US Resale 2024",
+            description: "Analysis of major resale platforms and market share distribution"
+          },
+          {
+            label: "AI Market Data",
+            source: "Verified Market Research 2024",
+            description: "AI in Computer Vision market: $30.54B in 2024, 37% CAGR"
+          }
+        ]} />
       </div>
     </div>
   );

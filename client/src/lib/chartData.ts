@@ -1,7 +1,7 @@
 export const dashboardMetrics = {
   ideasAnalyzed: 1247,
   successRate: 87.3,
-  marketOpportunities: 342,
+  marketOpportunities: 367,
   activeUsers: 8921,
 };
 
@@ -50,7 +50,7 @@ export const trendChartData = {
 export const marketAnalysisData = {
   marketTiming: {
     growing: { score: 9, items: [
-      { title: 'Growing Resale Market', description: 'The resale market is projected to grow for $80 billion by 2029' },
+      { title: 'Growing Resale Market', description: 'The global resale market is projected to reach $367 billion by 2029' },
       { title: 'AI & ML Advancements', description: 'AI advancements enable automatic pricing and listing optimization' }
     ]},
     technological: { score: 8, items: [
@@ -67,7 +67,7 @@ export const marketAnalysisData = {
       { title: 'Open Strategic Gap', description: 'Current platforms lack seamless cross-listing capabilities' }
     ]},
     supporting: { score: 9, items: [
-      { title: 'Secondhand Market Size', description: 'The U.S. secondhand market was valued at $43 billion in 2022' }
+      { title: 'Secondhand Market Size', description: 'The U.S. secondhand market reached $43 billion in 2023, growing 11% annually' }
     ]},
     timing: { score: 5, items: [
       { title: 'API Restrictions', description: 'Potential changes to marketplace API policies could affect platform integrations' }

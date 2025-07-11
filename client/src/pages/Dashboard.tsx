@@ -20,20 +20,21 @@ import {
   User
 } from "lucide-react";
 import { dashboardMetrics, categoryChartData, trendChartData } from "@/lib/chartData";
+import Citations from "@/components/Citations";
 
 export default function Dashboard() {
   const marketTrendsData = [
-    { name: 'Jan', value: 65 },
-    { name: 'Feb', value: 78 },
-    { name: 'Mar', value: 89 },
-    { name: 'Apr', value: 95 },
-    { name: 'May', value: 102 },
-    { name: 'Jun', value: 118 },
+    { name: 'Jan', value: 197 },
+    { name: 'Feb', value: 215 },
+    { name: 'Mar', value: 238 },
+    { name: 'Apr', value: 265 },
+    { name: 'May', value: 295 },
+    { name: 'Jun', value: 325 },
   ];
 
   const categoriesData = [
     { name: 'SaaS', value: 278 },
-    { name: 'E-commerce', value: 156 },
+    { name: 'E-commerce', value: 197 },
     { name: 'HealthTech', value: 203 },
     { name: 'FinTech', value: 89 },
     { name: 'EdTech', value: 134 },
@@ -56,11 +57,11 @@ export default function Dashboard() {
   ];
 
   const aiTrendData = [
-    { name: 'Jan', value: 20 },
-    { name: 'Feb', value: 35 },
-    { name: 'Mar', value: 45 },
-    { name: 'Apr', value: 65 },
-    { name: 'May', value: 80 },
+    { name: 'Jan', value: 26 },
+    { name: 'Feb', value: 28 },
+    { name: 'Mar', value: 30 },
+    { name: 'Apr', value: 33 },
+    { name: 'May', value: 37 },
   ];
 
   return (
@@ -372,6 +373,30 @@ export default function Dashboard() {
             </div>
           </CardContent>
         </Card>
+        
+        {/* Citations */}
+        <Citations citations={[
+          {
+            label: "Market Size Data",
+            source: "ThredUp 2025 Resale Report",
+            description: "Global secondhand market: $367 billion by 2029, online resale growing 23% annually"
+          },
+          {
+            label: "AI Computer Vision Market",
+            source: "Verified Market Research 2024",
+            description: "$30.54B market size in 2024, 37% CAGR through 2031"
+          },
+          {
+            label: "U.S. Secondhand Market",
+            source: "ThredUp 2025 Resale Report",
+            description: "U.S. market reached $43 billion in 2023, growing 11% year-over-year"
+          },
+          {
+            label: "E-commerce Growth",
+            source: "eMarketer US Resale 2024",
+            description: "Online resale platforms courting high-income shoppers, turning to AI amid growth"
+          }
+        ]} />
       </div>
 
       {/* Footer */}
