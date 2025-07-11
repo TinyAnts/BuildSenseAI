@@ -1,6 +1,6 @@
-import { users, ideas, marketData, type User, type InsertUser, type Idea, type InsertIdea, type MarketData, type InsertMarketData } from "@shared/schema";
+import { users, ideas, marketData, userValidations, type User, type InsertUser, type Idea, type InsertIdea, type MarketData, type InsertMarketData, type UserValidation, type InsertUserValidation } from "@shared/schema";
 import { db } from "./db";
-import { eq, sql } from "drizzle-orm";
+import { eq, sql, desc } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -13,6 +13,10 @@ export interface IStorage {
   unsetCurrentIdeaOfTheDay(): Promise<void>;
   getMarketData(): Promise<MarketData[]>;
   createMarketData(data: InsertMarketData): Promise<MarketData>;
+  createUserValidation(validation: InsertUserValidation): Promise<UserValidation>;
+  getUserValidations(userId: number): Promise<UserValidation[]>;
+  getUserValidation(id: number): Promise<UserValidation | undefined>;
+  updateUserValidationsUsed(userId: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -93,6 +97,41 @@ export class DatabaseStorage implements IStorage {
       .values(insertMarketData)
       .returning();
     return data;
+  }
+
+  async createUserValidation(insertValidation: InsertUserValidation): Promise<UserValidation> {
+    const [validation] = await db
+      .insert(userValidations)
+      .values(insertValidation)
+      .returning();
+    return validation;
+  }
+
+  async getUserValidations(userId: number): Promise<UserValidation[]> {
+    const validations = await db
+      .select()
+      .from(userValidations)
+      .where(eq(userValidations.userId, userId))
+      .orderBy(desc(userValidations.createdAt));
+    return validations;
+  }
+
+  async getUserValidation(id: number): Promise<UserValidation | undefined> {
+    const [validation] = await db
+      .select()
+      .from(userValidations)
+      .where(eq(userValidations.id, id));
+    return validation || undefined;
+  }
+
+  async updateUserValidationsUsed(userId: number): Promise<void> {
+    await db
+      .update(users)
+      .set({ 
+        validationsUsed: sql`${users.validationsUsed} + 1`,
+        updatedAt: new Date()
+      })
+      .where(eq(users.id, userId));
   }
 }
 

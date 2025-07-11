@@ -159,6 +159,91 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // User validation routes
+  app.post("/api/validate-idea", async (req, res) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { ideaText } = req.body;
+      if (!ideaText || typeof ideaText !== 'string' || ideaText.trim().length < 50) {
+        return res.status(400).json({ error: "Please provide a detailed idea description (at least 50 characters)" });
+      }
+
+      // Check if user has remaining validations
+      const user = await storage.getUser(req.user.id);
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      if (user.subscriptionTier === 'free') {
+        return res.status(403).json({ error: "Upgrade to Hustle Pro to validate ideas" });
+      }
+
+      if (user.validationsUsed >= user.validationsLimit) {
+        return res.status(403).json({ error: "Validation limit reached. Upgrade or purchase additional validations." });
+      }
+
+      // Validate the idea using AI
+      const validationData = await aiService.validateUserIdea(user.id, ideaText.trim());
+      
+      // Save validation to database
+      const validation = await storage.createUserValidation(validationData);
+      
+      // Update user's validation count
+      await storage.updateUserValidationsUsed(user.id);
+
+      res.json({ 
+        success: true, 
+        validation: validation,
+        remainingValidations: user.validationsLimit - user.validationsUsed - 1
+      });
+    } catch (error) {
+      console.error("Error validating idea:", error);
+      res.status(500).json({ error: "Failed to validate idea" });
+    }
+  });
+
+  app.get("/api/user-validations", async (req, res) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const validations = await storage.getUserValidations(req.user.id);
+      res.json(validations);
+    } catch (error) {
+      console.error("Error fetching user validations:", error);
+      res.status(500).json({ error: "Failed to fetch validations" });
+    }
+  });
+
+  app.get("/api/user-validations/:id", async (req, res) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const validationId = parseInt(req.params.id);
+      const validation = await storage.getUserValidation(validationId);
+      
+      if (!validation) {
+        return res.status(404).json({ error: "Validation not found" });
+      }
+
+      // Check if validation belongs to current user
+      if (validation.userId !== req.user.id) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+
+      res.json(validation);
+    } catch (error) {
+      console.error("Error fetching validation:", error);
+      res.status(500).json({ error: "Failed to fetch validation" });
+    }
+  });
+
   // Trend analysis API
   app.post("/api/analyze-trend", async (req, res) => {
     try {

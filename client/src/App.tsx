@@ -11,6 +11,7 @@ import IdeaDetail from "@/pages/IdeaDetail";
 import Trends from "@/pages/Trends";
 import TrendDetail from "@/pages/TrendDetail";
 import IdeaAgent from "@/pages/IdeaAgent";
+import ValidationDetail from "@/pages/ValidationDetail";
 import Pricing from "@/pages/Pricing";
 import MarketAnalysis from "@/pages/MarketAnalysis";
 import PricingStrategy from "@/pages/PricingStrategy";
@@ -34,6 +35,7 @@ function Router() {
           <Route path="/trends" component={Trends} />
           <Route path="/trend/:slug" component={TrendDetail} />
           <Route path="/idea-agent" component={IdeaAgent} />
+          <Route path="/validation/:id" component={ValidationDetail} />
           <Route path="/pricing" component={Pricing} />
           <Route path="/market-analysis" component={MarketAnalysis} />
           <Route path="/pricing-strategy" component={PricingStrategy} />

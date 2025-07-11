@@ -1,6 +1,6 @@
 import OpenAI from "openai";
 import { storage } from "./storage";
-import { InsertIdea } from "@shared/schema";
+import { InsertIdea, InsertUserValidation } from "@shared/schema";
 
 // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
@@ -334,6 +334,148 @@ export class AIService {
     } catch (error) {
       console.error("Error analyzing trend:", error);
       throw error;
+    }
+  }
+
+  async validateUserIdea(userId: number, ideaText: string): Promise<InsertUserValidation> {
+    try {
+      const prompt = `Analyze and validate this business idea with comprehensive market research and strategic assessment. Provide detailed, professional analysis based on current market conditions.
+
+      Business Idea: "${ideaText}"
+
+      ANALYSIS REQUIREMENTS:
+      1. Thorough market research with real data and trends
+      2. Competitive landscape analysis with actual companies
+      3. Market timing and opportunity assessment
+      4. Revenue potential with realistic projections
+      5. Implementation difficulty and resource requirements
+      6. Strengths, concerns, and strategic recommendations
+      7. Industry-specific insights and market positioning
+
+      Provide authentic market data from sources like:
+      - McKinsey & Company industry reports
+      - Statista market research
+      - PwC industry analysis
+      - Gartner technology forecasts
+      - Crunchbase funding data
+      - Grand View Research market sizing
+
+      Respond with JSON in this exact format:
+      {
+        "title": "Clear, professional title for the business idea",
+        "description": "Detailed 3-4 paragraph description with market context, opportunity, and strategic insights",
+        "category": "Primary business category (SaaS, E-commerce, HealthTech, FinTech, EdTech, AI/ML, etc.)",
+        "marketSize": number_in_millions,
+        "competitionLevel": number_1_to_10,
+        "implementationDifficulty": number_1_to_10,
+        "potentialRevenue": number_in_millions,
+        "trendingScore": number_1_to_100,
+        "overallScore": number_1_to_10_with_decimals,
+        "tags": ["relevant", "market", "tags"],
+        "hookType": "arr|mrr|market|revenue",
+        "hookValue": number_for_hook,
+        "strengths": ["key", "competitive", "advantages"],
+        "concerns": ["potential", "challenges", "risks"],
+        "recommendations": ["strategic", "action", "items"],
+        "marketAnalysis": {
+          "marketSizeData": "Specific market size data with sources",
+          "growthRate": "Annual growth rate with timeframe",
+          "keyTrends": ["major", "industry", "trends"],
+          "targetMarket": "Primary target market description"
+        },
+        "pricingStrategy": {
+          "model": "Revenue model description",
+          "tiers": [
+            {
+              "name": "Tier name",
+              "price": price_number,
+              "features": ["key", "features"]
+            }
+          ],
+          "competitorComparison": [
+            {
+              "name": "Competitor name",
+              "price": price_number
+            }
+          ]
+        },
+        "competitorAnalysis": {
+          "mainCompetitors": [
+            {
+              "name": "Company name",
+              "marketShare": percentage_number,
+              "strengths": ["key", "strengths"],
+              "weaknesses": ["potential", "weaknesses"]
+            }
+          ],
+          "competitiveAdvantage": "Unique value proposition"
+        },
+        "sourcesCitations": [
+          {
+            "label": "Source label",
+            "source": "Organization/Report name",
+            "description": "Brief description of the data source"
+          }
+        ]
+      }`;
+
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o", // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+        messages: [
+          {
+            role: "system",
+            content: "You are an expert business analyst and market researcher. Provide comprehensive, data-driven analysis of business ideas with authentic market research and strategic insights."
+          },
+          {
+            role: "user",
+            content: prompt
+          }
+        ],
+        response_format: { type: "json_object" },
+      });
+
+      const aiResponse = JSON.parse(response.choices[0].message.content || "{}") as AIValidationResponse;
+      
+      // Convert AI response to InsertUserValidation format
+      const validationData: InsertUserValidation = {
+        userId: userId,
+        originalText: ideaText,
+        title: aiResponse.title,
+        description: aiResponse.description,
+        category: aiResponse.category,
+        marketSize: aiResponse.marketSize,
+        competitionLevel: aiResponse.competitionLevel,
+        implementationDifficulty: aiResponse.implementationDifficulty,
+        potentialRevenue: aiResponse.potentialRevenue,
+        trendingScore: aiResponse.trendingScore,
+        overallScore: aiResponse.overallScore,
+        tags: aiResponse.tags,
+        hookType: aiResponse.hookType,
+        hookValue: aiResponse.hookValue,
+        strengths: aiResponse.strengths,
+        concerns: aiResponse.concerns,
+        recommendations: aiResponse.recommendations,
+        analysisData: {
+          keyMetrics: {
+            marketSize: aiResponse.marketSize,
+            competition: aiResponse.competitionLevel,
+            difficulty: aiResponse.implementationDifficulty,
+            revenue: aiResponse.potentialRevenue,
+            trending: aiResponse.trendingScore,
+            overallScore: aiResponse.overallScore
+          }
+        },
+        sourcesCitations: aiResponse.sourcesCitations,
+        marketAnalysis: aiResponse.marketAnalysis,
+        pricingStrategy: aiResponse.pricingStrategy,
+        competitorAnalysis: aiResponse.competitorAnalysis,
+        validationStatus: "completed"
+      };
+
+      return validationData;
+    } catch (error) {
+      console.error('Error validating user idea:', error);
+      throw new Error('Failed to validate user idea');
     }
   }
 }
