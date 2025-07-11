@@ -212,8 +212,8 @@ export default function IdeaDetail() {
 
         {/* Analysis Sections */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <Link href="/market-analysis" className="block group">
-            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+          <Link href="/market-analysis">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative group">
               <CardContent className="p-4 text-center">
                 <TrendingUp className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-slate-800 mb-1">Market Analysis</h3>
@@ -225,8 +225,8 @@ export default function IdeaDetail() {
             </Card>
           </Link>
           
-          <Link href="/pricing-strategy" className="block group">
-            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+          <Link href="/pricing-strategy">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative group">
               <CardContent className="p-4 text-center">
                 <DollarSign className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-slate-800 mb-1">Pricing Strategy</h3>
@@ -238,8 +238,8 @@ export default function IdeaDetail() {
             </Card>
           </Link>
           
-          <Link href="/market-timing" className="block group">
-            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+          <Link href="/market-timing">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative group">
               <CardContent className="p-4 text-center">
                 <Clock className="w-8 h-8 text-amber-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-slate-800 mb-1">Market Timing</h3>
@@ -251,8 +251,8 @@ export default function IdeaDetail() {
             </Card>
           </Link>
           
-          <Link href="/proof-signals" className="block group">
-            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+          <Link href="/proof-signals">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative group">
               <CardContent className="p-4 text-center">
                 <CheckCircle className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-slate-800 mb-1">Proof Signals</h3>
@@ -264,8 +264,8 @@ export default function IdeaDetail() {
             </Card>
           </Link>
           
-          <Link href="/market-gap" className="block group">
-            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+          <Link href="/market-gap">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative group">
               <CardContent className="p-4 text-center">
                 <Target className="w-8 h-8 text-orange-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-slate-800 mb-1">Market Gap</h3>
@@ -277,8 +277,8 @@ export default function IdeaDetail() {
             </Card>
           </Link>
           
-          <Link href="/execution-plan" className="block group">
-            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+          <Link href="/execution-plan">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative group">
               <CardContent className="p-4 text-center">
                 <FileText className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-slate-800 mb-1">Execution Plan</h3>
@@ -290,8 +290,8 @@ export default function IdeaDetail() {
             </Card>
           </Link>
           
-          <Link href="/founder-assessment" className="block group">
-            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+          <Link href="/founder-assessment">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative group">
               <CardContent className="p-4 text-center">
                 <User className="w-8 h-8 text-amber-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-slate-800 mb-1">Founder Assessment</h3>
@@ -303,8 +303,8 @@ export default function IdeaDetail() {
             </Card>
           </Link>
           
-          <Link href="/community-signals" className="block group">
-            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+          <Link href="/community-signals">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative group">
               <CardContent className="p-4 text-center">
                 <Users className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
                 <h3 className="font-semibold text-slate-800 mb-1">Community Signals</h3>
