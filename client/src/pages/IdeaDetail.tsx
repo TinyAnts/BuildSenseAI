@@ -353,8 +353,11 @@ export default function IdeaDetail() {
                 </div>
               </div>
               
-              <div className="mt-4">
-                <CustomLineChart data={trendData} height={200} />
+              <div className="mt-6 bg-white p-4 rounded-lg border">
+                <div className="text-center mb-3">
+                  <h4 className="text-sm font-medium text-gray-800">Market Value Trend</h4>
+                </div>
+                <CustomLineChart data={trendData} height={220} />
               </div>
             </CardContent>
           </Card>
@@ -363,37 +366,34 @@ export default function IdeaDetail() {
             <CardContent className="p-6">
               <h3 className="text-lg font-semibold text-slate-800 mb-4">Supporting Market Data</h3>
               
-              <div className="space-y-3">
-                <div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-gray-700">Market Size</span>
-                    <span className="text-sm font-semibold text-gray-900">
-                      McKinsey Global Institute 2024: Projected growth of digital health tools market to $659 million by 2025
-                    </span>
+              <div className="space-y-4">
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <div className="text-sm font-medium text-gray-700 mb-1">Market Size</div>
+                  <div className="text-sm text-gray-900">
+                    McKinsey Global Institute 2024: Projected growth of digital health tools market to $659 million by 2025
                   </div>
                 </div>
                 
-                <div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-gray-700">Competitor Funding</span>
-                    <span className="text-sm font-semibold text-gray-900">
-                      Crunchbase: HealthifyMe raised $75 million in Series D funding in Q3 2023
-                    </span>
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <div className="text-sm font-medium text-gray-700 mb-1">Competitor Funding</div>
+                  <div className="text-sm text-gray-900">
+                    Crunchbase: HealthifyMe raised $75 million in Series D funding in Q3 2023
                   </div>
                 </div>
                 
-                <div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-medium text-gray-700">Consumer Health</span>
-                    <span className="text-sm font-semibold text-gray-900">
-                      Gartner: 75% of health interactions will be managed by AI by 2025
-                    </span>
+                <div className="bg-gray-50 p-3 rounded-lg">
+                  <div className="text-sm font-medium text-gray-700 mb-1">Consumer Health</div>
+                  <div className="text-sm text-gray-900">
+                    Gartner: 75% of health interactions will be managed by AI by 2025
                   </div>
                 </div>
               </div>
               
-              <div className="mt-4">
-                <DoughnutChart data={competitorData} height={200} />
+              <div className="mt-6 bg-white p-4 rounded-lg border">
+                <div className="text-center mb-3">
+                  <h4 className="text-sm font-medium text-gray-800">Market Competition Analysis</h4>
+                </div>
+                <DoughnutChart data={competitorData} height={220} />
               </div>
             </CardContent>
           </Card>
