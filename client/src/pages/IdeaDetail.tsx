@@ -15,7 +15,7 @@ import {
   ExternalLink
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { useRoute } from "wouter";
+import { useRoute, Link } from "wouter";
 import { type Idea } from "@shared/schema";
 import Citations from "@/components/Citations";
 import CustomLineChart from "@/components/charts/LineChart";
@@ -212,7 +212,7 @@ export default function IdeaDetail() {
 
         {/* Analysis Sections */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <a href="/market-analysis" className="block group">
+          <Link href="/market-analysis" className="block group">
             <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
               <CardContent className="p-4 text-center">
                 <TrendingUp className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
@@ -223,9 +223,9 @@ export default function IdeaDetail() {
                 </div>
               </CardContent>
             </Card>
-          </a>
+          </Link>
           
-          <a href="/pricing-strategy" className="block group">
+          <Link href="/pricing-strategy" className="block group">
             <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
               <CardContent className="p-4 text-center">
                 <DollarSign className="w-8 h-8 text-teal-600 mx-auto mb-2" />
@@ -236,9 +236,9 @@ export default function IdeaDetail() {
                 </div>
               </CardContent>
             </Card>
-          </a>
+          </Link>
           
-          <a href="/market-timing" className="block group">
+          <Link href="/market-timing" className="block group">
             <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
               <CardContent className="p-4 text-center">
                 <Clock className="w-8 h-8 text-amber-600 mx-auto mb-2" />
@@ -249,9 +249,9 @@ export default function IdeaDetail() {
                 </div>
               </CardContent>
             </Card>
-          </a>
+          </Link>
           
-          <a href="/proof-signals" className="block group">
+          <Link href="/proof-signals" className="block group">
             <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
               <CardContent className="p-4 text-center">
                 <CheckCircle className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
@@ -262,9 +262,9 @@ export default function IdeaDetail() {
                 </div>
               </CardContent>
             </Card>
-          </a>
+          </Link>
           
-          <a href="/market-gap" className="block group">
+          <Link href="/market-gap" className="block group">
             <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
               <CardContent className="p-4 text-center">
                 <Target className="w-8 h-8 text-orange-600 mx-auto mb-2" />
@@ -275,9 +275,9 @@ export default function IdeaDetail() {
                 </div>
               </CardContent>
             </Card>
-          </a>
+          </Link>
           
-          <a href="/execution-plan" className="block group">
+          <Link href="/execution-plan" className="block group">
             <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
               <CardContent className="p-4 text-center">
                 <FileText className="w-8 h-8 text-teal-600 mx-auto mb-2" />
@@ -288,9 +288,9 @@ export default function IdeaDetail() {
                 </div>
               </CardContent>
             </Card>
-          </a>
+          </Link>
           
-          <a href="/founder-assessment" className="block group">
+          <Link href="/founder-assessment" className="block group">
             <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
               <CardContent className="p-4 text-center">
                 <User className="w-8 h-8 text-amber-600 mx-auto mb-2" />
@@ -301,9 +301,9 @@ export default function IdeaDetail() {
                 </div>
               </CardContent>
             </Card>
-          </a>
+          </Link>
           
-          <a href="/community-signals" className="block group">
+          <Link href="/community-signals" className="block group">
             <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
               <CardContent className="p-4 text-center">
                 <Users className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
@@ -314,7 +314,7 @@ export default function IdeaDetail() {
                 </div>
               </CardContent>
             </Card>
-          </a>
+          </Link>
         </div>
 
         {/* Market Analysis & Supporting Data */}
