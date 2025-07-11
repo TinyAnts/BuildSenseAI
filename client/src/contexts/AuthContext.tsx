@@ -1,0 +1,143 @@
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+
+export interface User {
+  id: number;
+  username: string;
+  email: string;
+  subscriptionTier: 'free' | 'pro' | 'enterprise';
+  validationsUsed: number;
+  validationsLimit: number;
+  subscriptionStartDate?: string;
+  subscriptionEndDate?: string;
+}
+
+interface AuthContextType {
+  user: User | null;
+  login: (username: string, password: string) => Promise<boolean>;
+  logout: () => void;
+  signup: (username: string, email: string, password: string) => Promise<boolean>;
+  isAuthenticated: boolean;
+  canAccessPage: (page: string) => boolean;
+  canValidateIdea: () => boolean;
+  remainingValidations: number;
+}
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+}
+
+interface AuthProviderProps {
+  children: ReactNode;
+}
+
+export function AuthProvider({ children }: AuthProviderProps) {
+  const [user, setUser] = useState<User | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    // Check for existing session
+    const savedUser = localStorage.getItem('user');
+    if (savedUser) {
+      const parsedUser = JSON.parse(savedUser);
+      setUser(parsedUser);
+      setIsAuthenticated(true);
+    }
+  }, []);
+
+  const login = async (username: string, password: string): Promise<boolean> => {
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ username, password }),
+      });
+
+      if (response.ok) {
+        const userData = await response.json();
+        setUser(userData);
+        setIsAuthenticated(true);
+        localStorage.setItem('user', JSON.stringify(userData));
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error('Login error:', error);
+      return false;
+    }
+  };
+
+  const signup = async (username: string, email: string, password: string): Promise<boolean> => {
+    try {
+      const response = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ username, email, password }),
+      });
+
+      if (response.ok) {
+        const userData = await response.json();
+        setUser(userData);
+        setIsAuthenticated(true);
+        localStorage.setItem('user', JSON.stringify(userData));
+        return true;
+      }
+      return false;
+    } catch (error) {
+      console.error('Signup error:', error);
+      return false;
+    }
+  };
+
+  const logout = () => {
+    setUser(null);
+    setIsAuthenticated(false);
+    localStorage.removeItem('user');
+  };
+
+  const canAccessPage = (page: string): boolean => {
+    // Free tier only gets the main dashboard page
+    if (!user || user.subscriptionTier === 'free') {
+      return page === 'dashboard';
+    }
+    
+    // Pro and Enterprise get access to all pages
+    return true;
+  };
+
+  const canValidateIdea = (): boolean => {
+    if (!user) return false;
+    
+    if (user.subscriptionTier === 'free') return false;
+    if (user.subscriptionTier === 'enterprise') return true;
+    
+    // Pro tier check
+    return user.validationsUsed < user.validationsLimit;
+  };
+
+  const remainingValidations = user ? Math.max(0, user.validationsLimit - user.validationsUsed) : 0;
+
+  return (
+    <AuthContext.Provider value={{
+      user,
+      login,
+      logout,
+      signup,
+      isAuthenticated,
+      canAccessPage,
+      canValidateIdea,
+      remainingValidations
+    }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}

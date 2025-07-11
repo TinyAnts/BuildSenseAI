@@ -7,6 +7,11 @@ export const users = pgTable("users", {
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
   email: text("email").notNull().unique(),
+  subscriptionTier: text("subscription_tier").notNull().default("free"), // free, pro, enterprise
+  validationsUsed: integer("validations_used").default(0),
+  validationsLimit: integer("validations_limit").default(0), // 0 for free (view only), 3 for pro, 15 for enterprise
+  subscriptionStartDate: timestamp("subscription_start_date"),
+  subscriptionEndDate: timestamp("subscription_end_date"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -47,6 +52,11 @@ export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
   email: true,
+  subscriptionTier: true,
+  validationsUsed: true,
+  validationsLimit: true,
+  subscriptionStartDate: true,
+  subscriptionEndDate: true,
 });
 
 export const insertIdeaSchema = createInsertSchema(ideas).pick({

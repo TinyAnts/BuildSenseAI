@@ -1,11 +1,13 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Search, Filter, TrendingUp, Users, DollarSign, Target } from "lucide-react";
+import { Search, Filter, TrendingUp, Users, DollarSign, Target, Lock } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { type Idea } from "@shared/schema";
+import { useAuth } from "@/contexts/AuthContext";
+import { AuthModal } from "@/components/AuthModal";
 
 interface IdeaCardProps {
   idea: Idea;
@@ -13,6 +15,7 @@ interface IdeaCardProps {
 
 function IdeaCard({ idea }: IdeaCardProps) {
   const [, navigate] = useLocation();
+  const { user, isAuthenticated } = useAuth();
   
   const getHookText = (idea: Idea) => {
     if (idea.hookType === 'arr') {
@@ -31,17 +34,37 @@ function IdeaCard({ idea }: IdeaCardProps) {
   };
 
   const handleClick = () => {
+    // Check if user has access to idea details
+    if (!isAuthenticated || (user && user.subscriptionTier === 'free')) {
+      return; // Do nothing, show upgrade prompt instead
+    }
     navigate(`/idea/${idea.id}`);
   };
 
+  const canAccess = isAuthenticated && user && user.subscriptionTier !== 'free';
+
   return (
-    <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={handleClick}>
+    <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group relative" onClick={handleClick}>
       <CardContent className="p-4">
         <div className="space-y-3">
           {/* Hook - Catchy headline */}
           <div className="text-sm font-medium text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full inline-block">
             {getHookText(idea)}
           </div>
+          
+          {/* Access Control Overlay */}
+          {!canAccess && (
+            <div className="absolute inset-0 bg-white/80 backdrop-blur-sm rounded-lg flex items-center justify-center">
+              <div className="text-center">
+                <Lock className="w-8 h-8 text-gray-400 mx-auto mb-2" />
+                <AuthModal defaultTab="signup">
+                  <Button size="sm" className="bg-teal-600 hover:bg-teal-700 text-white">
+                    Get Hustle Pro - $7/month
+                  </Button>
+                </AuthModal>
+              </div>
+            </div>
+          )}
           
           {/* Title */}
           <h3 className="font-semibold text-slate-800 text-lg group-hover:text-teal-600 transition-colors line-clamp-2">

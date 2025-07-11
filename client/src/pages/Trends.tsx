@@ -2,11 +2,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import TrendChart from "@/components/charts/TrendChart";
-import { Search, Filter, TrendingUp, ArrowUpRight, Loader2 } from "lucide-react";
+import { Search, Filter, TrendingUp, ArrowUpRight, Loader2, Lock } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "wouter";
 import { apiRequest } from "@/lib/queryClient";
+import { useAuth } from "@/contexts/AuthContext";
+import { AuthModal } from "@/components/AuthModal";
 
 interface TrendData {
   title: string;
@@ -214,6 +216,96 @@ const trendingTopics: TrendData[] = [
   }
 ];
 
+// TrendCard component with access control
+interface TrendCardProps {
+  trend: TrendData;
+}
+
+function TrendCard({ trend }: TrendCardProps) {
+  const { user, isAuthenticated } = useAuth();
+  const canAccess = isAuthenticated && user && user.subscriptionTier !== 'free';
+  
+  const trendSlug = trend.title.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+
+  return (
+    <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group h-full relative">
+      <CardContent className="p-6">
+        <div className="space-y-4">
+          {/* Title and Growth */}
+          <div className="flex items-start justify-between">
+            <div className="flex items-center gap-2">
+              <span className="text-2xl">{trend.emoji}</span>
+              <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors">
+                {trend.title}
+              </h3>
+            </div>
+            <div className="flex items-center gap-1">
+              <Badge 
+                variant="secondary" 
+                className="bg-emerald-100 text-emerald-600 font-medium"
+              >
+                {trend.growth}
+              </Badge>
+              <ArrowUpRight className="w-4 h-4 text-emerald-600" />
+            </div>
+          </div>
+          
+          {/* Score */}
+          <div className="flex items-center gap-2">
+            <span className="text-2xl font-bold text-teal-600">{trend.score}</span>
+            <div className="flex items-center gap-1 text-sm text-gray-500">
+              <TrendingUp className="w-4 h-4" />
+              <span>trending score</span>
+            </div>
+          </div>
+          
+          {/* Chart */}
+          <div className="h-32">
+            <TrendChart 
+              data={trend.data} 
+              height={128}
+              color="hsl(173, 80%, 35%)"
+            />
+          </div>
+          
+          {/* Hook */}
+          <div className="bg-gray-50 p-3 rounded-lg">
+            <p className="text-sm text-gray-700 font-medium">
+              {trend.hook}
+            </p>
+          </div>
+          
+          {/* Description */}
+          <p className="text-sm text-gray-600 line-clamp-2">
+            {trend.description}
+          </p>
+          
+          {/* Click to view more */}
+          <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+            <span className="text-xs text-gray-500">Click for detailed analysis</span>
+            <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
+          </div>
+        </div>
+        
+        {/* Access Control Overlay */}
+        {!canAccess && (
+          <div className="absolute inset-0 bg-white/80 backdrop-blur-sm rounded-lg flex items-center justify-center">
+            <div className="text-center">
+              <Lock className="w-8 h-8 text-gray-400 mx-auto mb-2" />
+              <p className="text-sm text-gray-600 mb-3">Detailed trend analysis requires</p>
+              <AuthModal defaultTab="signup">
+                <Button size="sm" className="bg-teal-600 hover:bg-teal-700 text-white">
+                  Get Hustle Pro - $7/month
+                </Button>
+              </AuthModal>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 
 
 export default function Trends() {
@@ -359,68 +451,7 @@ export default function Trends() {
         {/* Trending Topics Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTrends.map((trend, index) => (
-            <Link key={index} href={`/trend/${trend.title.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '')}`}>
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group h-full">
-                <CardContent className="p-6">
-                  <div className="space-y-4">
-                  {/* Title and Growth */}
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="text-2xl">{trend.emoji}</span>
-                      <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors">
-                        {trend.title}
-                      </h3>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Badge 
-                        variant="secondary" 
-                        className="bg-emerald-100 text-emerald-600 font-medium"
-                      >
-                        {trend.growth}
-                      </Badge>
-                      <ArrowUpRight className="w-4 h-4 text-emerald-600" />
-                    </div>
-                  </div>
-                  
-                  {/* Score */}
-                  <div className="flex items-center gap-2">
-                    <span className="text-2xl font-bold text-teal-600">{trend.score}</span>
-                    <div className="flex items-center gap-1 text-sm text-gray-500">
-                      <TrendingUp className="w-4 h-4" />
-                      <span>trending score</span>
-                    </div>
-                  </div>
-                  
-                  {/* Chart */}
-                  <div className="h-32">
-                    <TrendChart 
-                      data={trend.data} 
-                      height={128}
-                      color="hsl(173, 80%, 35%)"
-                    />
-                  </div>
-                  
-                  {/* Hook */}
-                  <div className="bg-gray-50 p-3 rounded-lg">
-                    <p className="text-sm text-gray-700 font-medium">
-                      {trend.hook}
-                    </p>
-                  </div>
-                  
-                  {/* Description */}
-                  <p className="text-sm text-gray-600 line-clamp-2">
-                    {trend.description}
-                  </p>
-                  
-                  {/* Click to view more */}
-                  <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                    <span className="text-xs text-gray-500">Click for detailed analysis</span>
-                    <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            </Link>
+            <TrendCard key={index} trend={trend} />
           ))}
         </div>
 

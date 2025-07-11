@@ -1,11 +1,15 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Zap, Menu, X } from "lucide-react";
+import { Zap, Menu, X, User, LogOut } from "lucide-react";
 import { useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
+import { AuthModal } from "@/components/AuthModal";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export default function Navigation() {
   const [location] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { user, logout, isAuthenticated } = useAuth();
 
   return (
     <nav className="bg-white/95 backdrop-blur-sm border-b border-gray-100 sticky top-0 z-50">
@@ -77,17 +81,51 @@ export default function Navigation() {
           
           {/* Desktop Auth Buttons */}
           <div className="hidden md:flex items-center space-x-3">
-            <Button 
-              variant="ghost" 
-              className="text-slate-600 hover:text-teal-600 hover:bg-teal-50 font-medium"
-            >
-              Login
-            </Button>
-            <Button 
-              className="bg-teal-600 hover:bg-teal-700 text-white font-medium px-6 py-2 rounded-lg shadow-sm transition-all duration-200"
-            >
-              Sign Up
-            </Button>
+            {isAuthenticated ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    className="text-slate-600 hover:text-teal-600 hover:bg-teal-50 font-medium"
+                  >
+                    <User className="w-4 h-4 mr-2" />
+                    {user?.username}
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem className="text-sm">
+                    <span className="font-medium">{user?.subscriptionTier} plan</span>
+                  </DropdownMenuItem>
+                  {user?.subscriptionTier === 'pro' && (
+                    <DropdownMenuItem className="text-sm">
+                      <span>{user.validationsLimit - user.validationsUsed} validations left</span>
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem onClick={logout} className="text-red-600">
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Logout
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <>
+                <AuthModal>
+                  <Button 
+                    variant="ghost" 
+                    className="text-slate-600 hover:text-teal-600 hover:bg-teal-50 font-medium"
+                  >
+                    Login
+                  </Button>
+                </AuthModal>
+                <AuthModal defaultTab="signup">
+                  <Button 
+                    className="bg-teal-600 hover:bg-teal-700 text-white font-medium px-6 py-2 rounded-lg shadow-sm transition-all duration-200"
+                  >
+                    Sign Up
+                  </Button>
+                </AuthModal>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -164,17 +202,40 @@ export default function Navigation() {
               </Link>
             </div>
             <div className="px-2 pt-2 pb-3 border-t border-gray-100 space-y-2">
-              <Button 
-                variant="ghost" 
-                className="w-full text-left text-slate-600 hover:text-teal-600 hover:bg-teal-50 font-medium justify-start"
-              >
-                Login
-              </Button>
-              <Button 
-                className="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium rounded-lg shadow-sm transition-all duration-200"
-              >
-                Sign Up
-              </Button>
+              {isAuthenticated ? (
+                <>
+                  <div className="px-3 py-2 text-sm text-gray-600">
+                    <div className="font-medium">{user?.username}</div>
+                    <div className="text-xs text-gray-500">{user?.subscriptionTier} plan</div>
+                  </div>
+                  <Button 
+                    variant="ghost" 
+                    className="w-full text-left text-red-600 hover:text-red-700 hover:bg-red-50 font-medium justify-start"
+                    onClick={logout}
+                  >
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Logout
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <AuthModal>
+                    <Button 
+                      variant="ghost" 
+                      className="w-full text-left text-slate-600 hover:text-teal-600 hover:bg-teal-50 font-medium justify-start"
+                    >
+                      Login
+                    </Button>
+                  </AuthModal>
+                  <AuthModal defaultTab="signup">
+                    <Button 
+                      className="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium rounded-lg shadow-sm transition-all duration-200"
+                    >
+                      Sign Up
+                    </Button>
+                  </AuthModal>
+                </>
+              )}
             </div>
           </div>
         )}

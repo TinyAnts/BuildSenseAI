@@ -37,7 +37,8 @@ const pricingTiers = [
     description: "For broke & hungry entrepreneurs",
     tagline: "Bootstrap special",
     features: [
-      "Unlimited idea analyses",
+      "Everything in Free Tier",
+      "Validate 3 ideas per month",
       "Advanced market intelligence",
       "Full report exports",
       "Priority email support",
@@ -46,7 +47,8 @@ const pricingTiers = [
       "API access",
       "Competitor analysis",
       "Market timing insights",
-      "Pricing strategy tools"
+      "Pricing strategy tools",
+      "Extra idea validation: $3/idea"
     ],
     limitations: [],
     popular: true,
@@ -62,6 +64,7 @@ const pricingTiers = [
     tagline: "Scale your success",
     features: [
       "Everything in Hustle Pro",
+      "Validate up to 15 ideas per month",
       "Multi-user accounts (up to 25)",
       "Custom integrations",
       "Dedicated support manager",
@@ -70,7 +73,8 @@ const pricingTiers = [
       "Advanced analytics dashboard",
       "Custom reports",
       "Priority feature requests",
-      "SLA guarantee"
+      "SLA guarantee",
+      "Unlimited additional validations"
     ],
     limitations: [],
     popular: false,
@@ -112,7 +116,8 @@ const featureComparison = [
   {
     category: "Support & Limits",
     features: [
-      { name: "Monthly Analyses", free: "5", pro: "Unlimited", enterprise: "Unlimited" },
+      { name: "Monthly Idea Validations", free: "View only", pro: "3 ideas", enterprise: "15 ideas" },
+      { name: "Extra Validations", free: "Sign up required", pro: "$3/idea", enterprise: "Unlimited" },
       { name: "Users", free: "1", pro: "1", enterprise: "25" },
       { name: "Support", free: "Email", pro: "Priority Email", enterprise: "Dedicated Manager" },
       { name: "SLA", free: false, pro: false, enterprise: "99.9%" },

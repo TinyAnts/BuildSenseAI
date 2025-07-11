@@ -27,9 +27,17 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
+    // Set default subscription tier to free with proper limits
+    const userToCreate = {
+      ...insertUser,
+      subscriptionTier: insertUser.subscriptionTier || 'free',
+      validationsUsed: insertUser.validationsUsed || 0,
+      validationsLimit: insertUser.validationsLimit || 0, // Free tier gets 0 validations
+    };
+    
     const [user] = await db
       .insert(users)
-      .values(insertUser)
+      .values(userToCreate)
       .returning();
     return user;
   }
