@@ -121,6 +121,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Trend analysis API
+  app.post("/api/analyze-trend", async (req, res) => {
+    try {
+      const { query } = req.body;
+      if (!query) {
+        return res.status(400).json({ error: "Query is required" });
+      }
+      
+      const trendAnalysis = await aiService.analyzeTrend(query);
+      res.json(trendAnalysis);
+    } catch (error) {
+      console.error("Error analyzing trend:", error);
+      res.status(500).json({ error: "Failed to analyze trend" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

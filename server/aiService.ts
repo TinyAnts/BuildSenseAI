@@ -253,6 +253,82 @@ export class AIService {
       throw error;
     }
   }
+
+  async analyzeTrend(query: string): Promise<any> {
+    try {
+      const prompt = `Analyze the trending topic: "${query}". 
+
+      Provide a comprehensive analysis including:
+      1. Current trend status and growth percentage
+      2. Trending score (0-100) based on search volume and momentum
+      3. Market opportunity size in millions
+      4. Business opportunity description with catchy hook
+      5. Target market and key demographics
+      6. Implementation difficulty (1-10 scale)
+      7. Time series data showing growth over last 6 months
+      8. Three key insights about market opportunities
+      9. Competitive landscape overview
+      10. Citations from real market research sources
+
+      Format the response as JSON with this structure:
+      {
+        "title": "trend name",
+        "emoji": "relevant emoji",
+        "growth": "+X%",
+        "score": 0-100,
+        "hook": "catchy business opportunity description",
+        "marketSize": number in millions,
+        "description": "detailed analysis",
+        "implementationDifficulty": 1-10,
+        "targetMarket": "description",
+        "data": [
+          {"name": "Jan", "value": number},
+          {"name": "Feb", "value": number},
+          ... (6 months)
+        ],
+        "insights": [
+          "key insight 1",
+          "key insight 2", 
+          "key insight 3"
+        ],
+        "competitors": [
+          {"name": "Company", "description": "what they do"}
+        ],
+        "citations": [
+          {
+            "label": "source type",
+            "source": "actual source name", 
+            "description": "what data it provides"
+          }
+        ]
+      }
+
+      Make sure all data is realistic and based on actual market trends. Use real company names and market research sources.`;
+
+      const response = await this.openai.chat.completions.create({
+        model: "gpt-4o", // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+        messages: [
+          {
+            role: "system",
+            content: "You are a market research analyst with access to real-time trend data and market intelligence. Provide accurate, data-driven analysis based on current market conditions."
+          },
+          {
+            role: "user",
+            content: prompt
+          }
+        ],
+        response_format: { type: "json_object" },
+        temperature: 0.7,
+        max_tokens: 2000
+      });
+
+      const analysis = JSON.parse(response.choices[0].message.content || "{}");
+      return analysis;
+    } catch (error) {
+      console.error("Error analyzing trend:", error);
+      throw error;
+    }
+  }
 }
 
 export const aiService = new AIService();

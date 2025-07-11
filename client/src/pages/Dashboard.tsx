@@ -18,7 +18,8 @@ import {
   Clock,
   CheckCircle,
   FileText,
-  User
+  User,
+  ArrowUpRight
 } from "lucide-react";
 import { dashboardMetrics, categoryChartData, trendChartData } from "@/lib/chartData";
 import Citations from "@/components/Citations";
@@ -447,7 +448,7 @@ export default function Dashboard() {
               </a>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group">
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.open('/trends', '_blank')}>
                 <CardContent className="p-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -468,11 +469,15 @@ export default function Dashboard() {
                         AI is revolutionizing education with personalized learning paths
                       </p>
                     </div>
+                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                      <span className="text-xs text-gray-500">Click to explore trends</span>
+                      <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover:text-teal-600 transition-colors" />
+                    </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group">
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.open('/trends', '_blank')}>
                 <CardContent className="p-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -493,11 +498,15 @@ export default function Dashboard() {
                         Businesses are desperately seeking AI transformation guidance
                       </p>
                     </div>
+                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                      <span className="text-xs text-gray-500">Click to explore trends</span>
+                      <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover:text-teal-600 transition-colors" />
+                    </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group">
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.open('/trends', '_blank')}>
                 <CardContent className="p-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -517,6 +526,10 @@ export default function Dashboard() {
                       <p className="text-xs text-gray-700 font-medium">
                         Affordable housing solutions are desperately needed
                       </p>
+                    </div>
+                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                      <span className="text-xs text-gray-500">Click to explore trends</span>
+                      <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover:text-teal-600 transition-colors" />
                     </div>
                   </div>
                 </CardContent>

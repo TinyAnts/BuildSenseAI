@@ -2,9 +2,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import TrendChart from "@/components/charts/TrendChart";
-import { Search, Filter, TrendingUp, ArrowUpRight } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
+import { Search, Filter, TrendingUp, ArrowUpRight, Loader2 } from "lucide-react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { apiRequest } from "@/lib/queryClient";
 
 interface TrendData {
   title: string;
@@ -216,11 +217,35 @@ const trendingTopics: TrendData[] = [
 
 export default function Trends() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [customQuery, setCustomQuery] = useState("");
+  const [customAnalysis, setCustomAnalysis] = useState<TrendData | null>(null);
+  const queryClient = useQueryClient();
   
   const filteredTrends = trendingTopics.filter(trend => 
     trend.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
     trend.hook.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const analyzeTrendMutation = useMutation({
+    mutationFn: async (query: string) => {
+      return await apiRequest("/api/analyze-trend", {
+        method: "POST",
+        body: { query }
+      });
+    },
+    onSuccess: (data) => {
+      setCustomAnalysis(data);
+    },
+    onError: (error) => {
+      console.error("Error analyzing trend:", error);
+    }
+  });
+
+  const handleAnalyzeTrend = () => {
+    if (customQuery.trim()) {
+      analyzeTrendMutation.mutate(customQuery.trim());
+    }
+  };
 
   return (
     <div className="min-h-screen">
@@ -259,10 +284,81 @@ export default function Trends() {
           </div>
         </div>
 
+        {/* Custom Analysis Result */}
+        {customAnalysis && (
+          <Card className="border border-teal-200 shadow-lg mb-8 bg-gradient-to-r from-teal-50 to-emerald-50">
+            <CardContent className="p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <span className="text-2xl">{customAnalysis.emoji}</span>
+                <h3 className="text-xl font-bold text-teal-800">Custom Analysis: {customAnalysis.title}</h3>
+                <Badge className="bg-teal-100 text-teal-700">{customAnalysis.growth}</Badge>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2">
+                    <span className="text-3xl font-bold text-teal-600">{customAnalysis.score}</span>
+                    <div className="flex items-center gap-1 text-sm text-gray-600">
+                      <TrendingUp className="w-4 h-4" />
+                      <span>trending score</span>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-white p-4 rounded-lg border">
+                    <h4 className="font-semibold text-slate-800 mb-2">Market Opportunity</h4>
+                    <p className="text-sm text-gray-700 font-medium">{customAnalysis.hook}</p>
+                  </div>
+                  
+                  <div className="bg-white p-4 rounded-lg border">
+                    <h4 className="font-semibold text-slate-800 mb-2">Key Insights</h4>
+                    <ul className="text-sm text-gray-700 space-y-1">
+                      {customAnalysis.insights?.map((insight, index) => (
+                        <li key={index} className="flex items-start gap-2">
+                          <span className="text-teal-600 mt-1">•</span>
+                          <span>{insight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="h-48">
+                    <TrendChart 
+                      data={customAnalysis.data} 
+                      height={192}
+                      color="hsl(173, 80%, 35%)"
+                    />
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="bg-white p-3 rounded-lg border text-center">
+                      <p className="text-sm text-gray-600">Market Size</p>
+                      <p className="text-lg font-bold text-teal-600">${customAnalysis.marketSize}M</p>
+                    </div>
+                    <div className="bg-white p-3 rounded-lg border text-center">
+                      <p className="text-sm text-gray-600">Difficulty</p>
+                      <p className="text-lg font-bold text-amber-600">{customAnalysis.implementationDifficulty}/10</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <Button 
+                variant="outline" 
+                className="mt-4" 
+                onClick={() => setCustomAnalysis(null)}
+              >
+                Close Analysis
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Trending Topics Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTrends.map((trend, index) => (
-            <Card key={index} className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group">
+            <Card key={index} className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.open(`/trends/${trend.title.toLowerCase().replace(/\s+/g, '-')}`, '_blank')}>
               <CardContent className="p-6">
                 <div className="space-y-4">
                   {/* Title and Growth */}
@@ -313,30 +409,56 @@ export default function Trends() {
                   <p className="text-sm text-gray-600 line-clamp-2">
                     {trend.description}
                   </p>
+                  
+                  {/* Click to view more */}
+                  <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                    <span className="text-xs text-gray-500">Click for detailed analysis</span>
+                    <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
+                  </div>
                 </div>
               </CardContent>
             </Card>
           ))}
         </div>
 
-        {/* Pagination */}
-        <div className="flex justify-center mt-8">
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm">Previous</Button>
-            <div className="flex items-center gap-1">
-              <button className="w-8 h-8 bg-teal-600 text-white rounded text-sm">1</button>
-              <button className="w-8 h-8 hover:bg-gray-100 rounded text-sm">2</button>
-              <button className="w-8 h-8 hover:bg-gray-100 rounded text-sm">3</button>
-              <button className="w-8 h-8 hover:bg-gray-100 rounded text-sm">4</button>
-              <button className="w-8 h-8 hover:bg-gray-100 rounded text-sm">5</button>
+        {/* Custom Search Analysis */}
+        <Card className="border border-gray-100 shadow-sm mt-8">
+          <CardContent className="p-6">
+            <h3 className="text-xl font-bold text-slate-custom mb-4">Analyze Any Trend</h3>
+            <p className="text-gray-600 mb-6">
+              Want to analyze a specific trend? Search for any topic and get real-time Google Trends data with detailed insights.
+            </p>
+            <div className="flex gap-4">
+              <div className="flex-1">
+                <input
+                  type="text"
+                  placeholder="Enter any trend to analyze (e.g., 'sustainable fashion', 'remote work tools')..."
+                  value={customQuery}
+                  onChange={(e) => setCustomQuery(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && handleAnalyzeTrend()}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-primary focus:border-transparent"
+                />
+              </div>
+              <Button 
+                className="bg-teal-primary hover:bg-teal-secondary text-white px-6"
+                onClick={handleAnalyzeTrend}
+                disabled={analyzeTrendMutation.isPending || !customQuery.trim()}
+              >
+                {analyzeTrendMutation.isPending ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                    Analyzing...
+                  </>
+                ) : (
+                  'Analyze Trend'
+                )}
+              </Button>
             </div>
-            <Button variant="outline" size="sm">Next</Button>
-          </div>
-        </div>
-        
-        <div className="text-center mt-4">
-          <p className="text-sm text-gray-600">Page 1 of 15</p>
-        </div>
+            <p className="text-sm text-gray-500 mt-3">
+              Get instant access to search volume, growth patterns, geographic data, and market opportunities
+            </p>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
