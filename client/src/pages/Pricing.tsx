@@ -320,76 +320,119 @@ export default function Pricing() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mb-16">
-          <h2 className="text-2xl font-bold text-slate-800 mb-8 text-center">Frequently Asked Questions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="space-y-6">
-              <div>
-                <h4 className="font-semibold text-slate-800 mb-3">Why is the Hustle Pro plan so affordable?</h4>
-                <p className="text-gray-600 leading-relaxed">We believe every entrepreneur deserves access to premium business intelligence tools, regardless of their budget. Our $7/month pricing is specifically designed for bootstrapped founders who need professional features without the enterprise price tag.</p>
-              </div>
-              
-              <div>
-                <h4 className="font-semibold text-slate-800 mb-3">Can I change plans anytime?</h4>
-                <p className="text-gray-600 leading-relaxed">Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect immediately, and we'll prorate any billing adjustments.</p>
-              </div>
-              
-              <div>
-                <h4 className="font-semibold text-slate-800 mb-3">What payment methods do you accept?</h4>
-                <p className="text-gray-600 leading-relaxed">We accept all major credit cards, PayPal, and even crypto payments. Enterprise plans can pay via bank transfer or invoice.</p>
-              </div>
-              
-              <div>
-                <h4 className="font-semibold text-slate-800 mb-3">Is there a free trial for paid plans?</h4>
-                <p className="text-gray-600 leading-relaxed">Yes! All paid plans include a 14-day free trial. No credit card required to start, and you can cancel anytime.</p>
-              </div>
-            </div>
-            
-            <div className="space-y-6">
-              <div>
-                <h4 className="font-semibold text-slate-800 mb-3">Do you offer refunds?</h4>
-                <p className="text-gray-600 leading-relaxed">Yes, we offer a 30-day money-back guarantee for all paid plans. If you're not satisfied, we'll refund your payment, no questions asked.</p>
-              </div>
-              
-              <div>
-                <h4 className="font-semibold text-slate-800 mb-3">Can I get custom features?</h4>
-                <p className="text-gray-600 leading-relaxed">Enterprise plans include custom development and integrations. For smaller requests, we often implement popular feature requests for all users.</p>
-              </div>
-              
-              <div>
-                <h4 className="font-semibold text-slate-800 mb-3">Is my data secure?</h4>
-                <p className="text-gray-600 leading-relaxed">Absolutely. We use enterprise-grade security, encryption, and compliance measures to protect your data. Your business intelligence stays private.</p>
-              </div>
-              
-              <div>
-                <h4 className="font-semibold text-slate-800 mb-3">What if I need more than 25 Enterprise users?</h4>
-                <p className="text-gray-600 leading-relaxed">No problem! Contact our sales team for custom Enterprise plans that scale with your organization. We offer volume discounts for larger teams.</p>
-              </div>
+        <div className="mb-20">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-slate-800 mb-4">Questions? We've got answers.</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">Everything you need to know about our pricing and plans.</p>
+          </div>
+          
+          <div className="max-w-4xl mx-auto">
+            <div className="space-y-1">
+              {[
+                {
+                  question: "Why is the Hustle Pro plan so affordable?",
+                  answer: "We believe every entrepreneur deserves access to premium business intelligence tools, regardless of their budget. Our $7/month pricing is specifically designed for bootstrapped founders who need professional features without the enterprise price tag."
+                },
+                {
+                  question: "Can I change plans anytime?",
+                  answer: "Absolutely! You can upgrade or downgrade your plan at any time. Changes take effect immediately, and we'll prorate any billing adjustments."
+                },
+                {
+                  question: "What payment methods do you accept?",
+                  answer: "We accept all major credit cards, PayPal, and even crypto payments. Enterprise plans can pay via bank transfer or invoice."
+                },
+                {
+                  question: "Is there a free trial for paid plans?",
+                  answer: "Yes! All paid plans include a 14-day free trial. No credit card required to start, and you can cancel anytime."
+                },
+                {
+                  question: "Do you offer refunds?",
+                  answer: "Yes, we offer a 30-day money-back guarantee for all paid plans. If you're not satisfied, we'll refund your payment, no questions asked."
+                },
+                {
+                  question: "Can I get custom features?",
+                  answer: "Enterprise plans include custom development and integrations. For smaller requests, we often implement popular feature requests for all users."
+                },
+                {
+                  question: "Is my data secure?",
+                  answer: "Absolutely. We use enterprise-grade security, encryption, and compliance measures to protect your data. Your business intelligence stays private."
+                },
+                {
+                  question: "What if I need more than 25 Enterprise users?",
+                  answer: "No problem! Contact our sales team for custom Enterprise plans that scale with your organization. We offer volume discounts for larger teams."
+                }
+              ].map((faq, index) => (
+                <div key={index} className="border-b border-gray-100 last:border-b-0">
+                  <details className="group">
+                    <summary className="flex items-center justify-between py-6 cursor-pointer text-left hover:text-teal-600 transition-colors">
+                      <h4 className="font-semibold text-slate-800 group-hover:text-teal-600">{faq.question}</h4>
+                      <div className="ml-6 flex-shrink-0">
+                        <svg className="w-5 h-5 text-gray-400 group-hover:text-teal-600 transition-all duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </div>
+                    </summary>
+                    <div className="pb-6 pr-12">
+                      <p className="text-gray-600 leading-relaxed">{faq.answer}</p>
+                    </div>
+                  </details>
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
         {/* CTA Section */}
-        <Card className="bg-gradient-to-r from-teal-500 to-emerald-500 text-white border-0">
-          <CardContent className="p-12 text-center">
-            <h3 className="text-3xl font-bold mb-4">Ready to Find Your Next Big Idea?</h3>
-            <p className="text-teal-100 mb-8 max-w-2xl mx-auto text-lg">
-              Join thousands of entrepreneurs who use Build Sense AI to validate and develop successful business ideas. 
-              Start free, upgrade when you're ready.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button className="bg-white text-teal-600 hover:bg-gray-50 font-semibold px-8 py-3 h-auto">
-                Start Free Today
-              </Button>
-              <Button variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-teal-600 font-semibold px-8 py-3 h-auto">
-                Try Hustle Pro Free
-              </Button>
+        <div className="relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-teal-500 via-emerald-500 to-teal-600"></div>
+          <div className="relative bg-white/5 backdrop-blur-sm">
+            <div className="px-8 py-20 text-center">
+              <div className="max-w-3xl mx-auto">
+                <h3 className="text-4xl font-bold text-white mb-6">Ready to Find Your Next Big Idea?</h3>
+                <p className="text-teal-100/90 mb-10 text-xl leading-relaxed">
+                  Join thousands of entrepreneurs who use Build Sense AI to validate and develop successful business ideas.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                  <Button className="bg-white text-teal-600 hover:bg-gray-50 font-semibold px-10 py-4 h-auto rounded-full text-lg shadow-lg hover:shadow-xl transition-all">
+                    Start Free Today
+                  </Button>
+                  <Button variant="outline" className="border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm font-semibold px-10 py-4 h-auto rounded-full text-lg">
+                    Try Hustle Pro Free
+                  </Button>
+                </div>
+                <div className="flex items-center justify-center gap-8 text-teal-100/80 text-sm">
+                  <span className="flex items-center gap-2">
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                    </svg>
+                    No credit card required
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                    </svg>
+                    Cancel anytime
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                    </svg>
+                    30-day money-back guarantee
+                  </span>
+                </div>
+              </div>
             </div>
-            <p className="text-teal-100 text-sm mt-6">
-              No credit card required • Cancel anytime • 30-day money-back guarantee
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="mt-16 pt-12 border-t border-gray-200">
+          <div className="text-center">
+            <p className="text-gray-500 text-sm">
+              Questions about pricing? <a href="#" className="text-teal-600 hover:text-teal-700 font-medium">Contact our sales team</a>
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   );
