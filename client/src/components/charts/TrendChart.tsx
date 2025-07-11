@@ -1,4 +1,4 @@
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 interface TrendChartProps {
   data: Array<{
@@ -24,12 +24,14 @@ export default function TrendChart({ data, color = "hsl(38, 92%, 50%)", height =
             boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
           }}
         />
+        <Legend />
         <Area 
           type="monotone" 
           dataKey="value" 
           stroke={color} 
           fill={color}
           fillOpacity={0.6}
+          name="Trend Analysis"
         />
       </AreaChart>
     </ResponsiveContainer>

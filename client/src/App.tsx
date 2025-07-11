@@ -4,7 +4,6 @@ import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navigation from "@/components/Navigation";
-import Sidebar from "@/components/Sidebar";
 import Dashboard from "@/pages/Dashboard";
 import IdeaDatabase from "@/pages/IdeaDatabase";
 import Trends from "@/pages/Trends";
@@ -24,27 +23,24 @@ function Router() {
   return (
     <div className="min-h-screen bg-cream">
       <Navigation />
-      <div className="flex">
-        <Sidebar />
-        <main className="flex-1 overflow-y-auto">
-          <Switch>
-            <Route path="/" component={Dashboard} />
-            <Route path="/idea-database" component={IdeaDatabase} />
-            <Route path="/trends" component={Trends} />
-            <Route path="/idea-agent" component={IdeaAgent} />
-            <Route path="/pricing" component={Pricing} />
-            <Route path="/market-analysis" component={MarketAnalysis} />
-            <Route path="/pricing-strategy" component={PricingStrategy} />
-            <Route path="/market-timing" component={MarketTiming} />
-            <Route path="/proof-signals" component={ProofSignals} />
-            <Route path="/market-gap" component={MarketGap} />
-            <Route path="/execution-plan" component={ExecutionPlan} />
-            <Route path="/founder-assessment" component={FounderAssessment} />
-            <Route path="/community-signals" component={CommunitySignals} />
-            <Route component={NotFound} />
-          </Switch>
-        </main>
-      </div>
+      <main className="overflow-y-auto">
+        <Switch>
+          <Route path="/" component={Dashboard} />
+          <Route path="/idea-database" component={IdeaDatabase} />
+          <Route path="/trends" component={Trends} />
+          <Route path="/idea-agent" component={IdeaAgent} />
+          <Route path="/pricing" component={Pricing} />
+          <Route path="/market-analysis" component={MarketAnalysis} />
+          <Route path="/pricing-strategy" component={PricingStrategy} />
+          <Route path="/market-timing" component={MarketTiming} />
+          <Route path="/proof-signals" component={ProofSignals} />
+          <Route path="/market-gap" component={MarketGap} />
+          <Route path="/execution-plan" component={ExecutionPlan} />
+          <Route path="/founder-assessment" component={FounderAssessment} />
+          <Route path="/community-signals" component={CommunitySignals} />
+          <Route component={NotFound} />
+        </Switch>
+      </main>
     </div>
   );
 }

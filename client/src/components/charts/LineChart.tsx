@@ -32,6 +32,7 @@ export default function CustomLineChart({ data, color = "hsl(173, 80%, 25%)", he
           strokeWidth={2}
           dot={{ r: 4 }}
           activeDot={{ r: 6 }}
+          name="Market Value"
         />
       </LineChart>
     </ResponsiveContainer>

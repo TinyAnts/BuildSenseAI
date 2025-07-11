@@ -25,7 +25,7 @@ export default function CustomBarChart({ data, color = "hsl(153, 94%, 20%)", hei
           }}
         />
         <Legend />
-        <Bar dataKey="value" fill={color} radius={[4, 4, 0, 0]} />
+        <Bar dataKey="value" fill={color} radius={[4, 4, 0, 0]} name="Market Data" />
       </BarChart>
     </ResponsiveContainer>
   );

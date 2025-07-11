@@ -21,6 +21,16 @@ export default function Navigation() {
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-4">
               <Link 
+                href="/" 
+                className={`px-3 py-2 text-sm font-medium ${
+                  location === '/' 
+                    ? 'text-teal-primary' 
+                    : 'text-slate-custom hover:text-teal-primary'
+                }`}
+              >
+                Idea of the Day
+              </Link>
+              <Link 
                 href="/idea-database" 
                 className={`px-3 py-2 text-sm font-medium ${
                   location.startsWith('/idea-database') 

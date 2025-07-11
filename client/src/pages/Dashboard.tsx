@@ -75,9 +75,62 @@ export default function Dashboard() {
           </div>
           <h1 className="text-4xl font-bold mb-4">Idea of the Day</h1>
           <p className="text-emerald-100 text-lg max-w-3xl">
-            AI-powered platform that automatically analyzes your business ideas and provides comprehensive market intelligence, competitive analysis, and strategic insights.
+            Today's featured business opportunity: AI-powered platform that automatically analyzes your business ideas and provides comprehensive market intelligence.
           </p>
         </div>
+      </div>
+
+      {/* Detailed Idea Description */}
+      <div className="max-w-6xl mx-auto p-8">
+        <Card className="border border-gray-100 shadow-sm mb-8">
+          <CardContent className="p-8">
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-gradient-to-br from-teal-400 to-emerald-500 rounded-xl flex items-center justify-center">
+                <Lightbulb className="w-8 h-8 text-white" />
+              </div>
+              <div className="flex-1">
+                <h2 className="text-2xl font-bold text-slate-custom mb-4">AI-Powered Automatic Resale Platform</h2>
+                <div className="prose prose-gray max-w-none">
+                  <p className="text-gray-700 mb-4">
+                    A revolutionary platform that leverages artificial intelligence to automatically list, price, and sell your unused items across multiple online marketplaces. 
+                    The system uses computer vision to identify products, AI algorithms to determine optimal pricing, and automated posting to maximize your selling potential.
+                  </p>
+                  <h3 className="text-lg font-semibold text-slate-custom mb-3">Key Features:</h3>
+                  <ul className="space-y-2 text-gray-700 mb-4">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-4 h-4 text-emerald-primary mt-1" />
+                      <span>AI-powered image recognition for automatic product identification</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-4 h-4 text-emerald-primary mt-1" />
+                      <span>Dynamic pricing algorithms based on market demand and competition</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-4 h-4 text-emerald-primary mt-1" />
+                      <span>Cross-platform integration with eBay, Facebook Marketplace, Poshmark, and more</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-4 h-4 text-emerald-primary mt-1" />
+                      <span>Automated listing management and inventory tracking</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-4 h-4 text-emerald-primary mt-1" />
+                      <span>Smart analytics and performance insights</span>
+                    </li>
+                  </ul>
+                  <div className="bg-emerald-50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-emerald-800 mb-2">Market Opportunity</h4>
+                    <p className="text-emerald-700 text-sm">
+                      The global online resale market is projected to reach $80 billion by 2029, with 73% of consumers 
+                      interested in buying second-hand items. This platform addresses the key pain point of time-consuming 
+                      manual listing processes that prevent people from monetizing their unused items.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Main Content */}
