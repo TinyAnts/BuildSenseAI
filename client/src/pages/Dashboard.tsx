@@ -87,14 +87,25 @@ export default function Dashboard() {
       {/* Header Section */}
       <div className="gradient-bg text-white p-8">
         <div className="max-w-6xl mx-auto">
-          <div className="flex items-center text-sm text-emerald-100 mb-4">
-            <a href="#" className="hover:text-white">Build Sense AI</a>
-            <ChevronRight className="w-4 h-4 mx-2" />
-            <span>AI-Powered Business Intelligence</span>
-          </div>
           <h1 className="text-4xl font-bold mb-4">Somebody build this app!</h1>
           <p className="text-emerald-100 text-lg max-w-3xl">
-            {ideaLoading ? 'Loading today\'s opportunity...' : (ideaOfTheDay?.title || 'AI-powered business intelligence platform')}
+            {ideaLoading ? 'Loading today\'s opportunity...' : (
+              ideaOfTheDay ? (
+                ideaOfTheDay.hookType === 'arr' ? 
+                  `💰 Build a $${ideaOfTheDay.hookValue}M ARR business with this opportunity` :
+                  ideaOfTheDay.hookType === 'mrr' ? 
+                    `🚀 Generate $${ideaOfTheDay.hookValue}K monthly recurring revenue` :
+                    ideaOfTheDay.hookType === 'market' ? 
+                      `📈 Tap into a $${ideaOfTheDay.hookValue}M market waiting to be disrupted` :
+                      ideaOfTheDay.hookType === 'revenue' ? 
+                        `💵 Create a revenue stream worth $${ideaOfTheDay.hookValue}M annually` :
+                        ideaOfTheDay.potentialRevenue && ideaOfTheDay.potentialRevenue > 0 ? 
+                          `💰 $${ideaOfTheDay.potentialRevenue}M market opportunity waiting to be captured` :
+                          ideaOfTheDay.marketSize && ideaOfTheDay.marketSize > 0 ? 
+                            `🚀 Tap into a $${ideaOfTheDay.marketSize}M market with this breakthrough idea` :
+                            'Transform your next big idea into reality'
+              ) : 'Transform your next big idea into reality'
+            )}
           </p>
         </div>
       </div>

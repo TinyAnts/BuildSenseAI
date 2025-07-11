@@ -15,6 +15,8 @@ interface AIIdeaResponse {
   potentialRevenue: number;
   trendingScore: number;
   tags: string[];
+  hookType: "arr" | "mrr" | "market" | "revenue";
+  hookValue: number;
   marketAnalysis: {
     marketSizeData: string;
     growthRate: string;
@@ -65,6 +67,12 @@ export class AIService {
       
       Please provide comprehensive data including market size, competition level (1-10), implementation difficulty (1-10), potential revenue, and trending score (1-100).
       
+      For potential revenue, consider different revenue models:
+      - Annual Recurring Revenue (ARR) potential for SaaS businesses
+      - Monthly Recurring Revenue (MRR) potential for subscription models
+      - Total market size for marketplace or platform businesses
+      - Revenue per user/customer for service businesses
+      
       Include realistic citations that could be from sources like: McKinsey reports, Statista, PwC industry reports, Gartner studies, TechCrunch analysis, etc.
       
       Respond with JSON in this exact format:
@@ -78,6 +86,8 @@ export class AIService {
         "potentialRevenue": number_in_millions,
         "trendingScore": number_1_to_100,
         "tags": ["array", "of", "relevant", "tags"],
+        "hookType": "arr|mrr|market|revenue",
+        "hookValue": number_for_hook_display,
         "marketAnalysis": {
           "marketSizeData": "detailed market size information",
           "growthRate": "specific growth rate with timeframe",
@@ -150,6 +160,8 @@ export class AIService {
         potentialRevenue: aiResponse.potentialRevenue,
         trendingScore: aiResponse.trendingScore,
         tags: aiResponse.tags,
+        hookType: aiResponse.hookType,
+        hookValue: aiResponse.hookValue,
         analysisData: {
           keyMetrics: {
             marketSize: aiResponse.marketSize,
