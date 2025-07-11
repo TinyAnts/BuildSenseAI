@@ -214,11 +214,12 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Detailed Idea Description */}
+      {/* Unified Idea Section */}
       <div className="max-w-6xl mx-auto p-8">
-        <Card className="border border-emerald-200 shadow-sm mb-8 bg-gradient-to-r from-emerald-50 to-teal-50">
+        <Card className="border border-emerald-200 shadow-sm bg-gradient-to-r from-emerald-50 to-teal-50">
           <CardContent className="p-8">
-            <div className="flex items-start gap-6">
+            {/* Header with Icon and Badges */}
+            <div className="flex items-start gap-6 mb-8">
               <div className="w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl flex items-center justify-center">
                 <Lightbulb className="w-8 h-8 text-white" />
               </div>
@@ -234,125 +235,211 @@ export default function Dashboard() {
                 <h2 className="text-3xl font-bold text-slate-900 mb-4">
                   {ideaLoading ? 'Loading...' : (ideaOfTheDay?.title || 'AI-Powered Automatic Resale Platform')}
                 </h2>
-                <div className="prose prose-gray max-w-none">
-                  <div className="text-gray-800 text-lg leading-relaxed mb-6">
-                    {ideaLoading ? 'Loading idea details...' : (
-                      ideaOfTheDay?.description ? (
-                        ideaOfTheDay.description.split('\n\n').map((paragraph, index) => (
-                          <p key={index} className={`mb-4 ${index === 0 ? 'font-semibold text-emerald-800' : ''}`}>
-                            {paragraph}
-                          </p>
-                        ))
-                      ) : (
-                        <div>
-                          <p className="font-semibold text-emerald-800 mb-4">
-                            The $80 billion resale market is experiencing rapid growth, creating significant opportunities for automation platforms.
-                          </p>
-                          <p className="mb-4">
-                            A revolutionary platform that leverages artificial intelligence to automatically list, price, and sell your unused items across multiple online marketplaces. The system uses computer vision to identify products, AI algorithms to determine optimal pricing, and automated posting to maximize your selling potential.
-                          </p>
-                          <p className="mb-4">
-                            With Poshmark's IPO at $3.5B and ThredUp raising $168M, the market is validated and growing. There's strong demand for comprehensive automation solutions that can streamline the selling process.
-                          </p>
-                        </div>
-                      )
-                    )}
-                  </div>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <div className="bg-white p-4 rounded-lg border border-emerald-200">
-                      <h4 className="font-semibold text-emerald-800 mb-2">Market Size</h4>
-                      <p className="text-2xl font-bold text-emerald-600">
-                        ${ideaOfTheDay?.marketSize || 367}M
-                      </p>
-                      <p className="text-sm text-gray-600">Total addressable market</p>
-                    </div>
-                    <div className="bg-white p-4 rounded-lg border border-teal-200">
-                      <h4 className="font-semibold text-teal-800 mb-2">Revenue Potential</h4>
-                      <p className="text-2xl font-bold text-teal-600">
-                        ${ideaOfTheDay?.potentialRevenue || 75}M
-                      </p>
-                      <p className="text-sm text-gray-600">Annual opportunity</p>
-                    </div>
-                    <div className="bg-white p-4 rounded-lg border border-blue-200">
-                      <h4 className="font-semibold text-blue-800 mb-2">Trending Score</h4>
-                      <p className="text-2xl font-bold text-blue-600">
-                        {ideaOfTheDay?.trendingScore || 85}/100
-                      </p>
-                      <p className="text-sm text-gray-600">Market momentum</p>
-                    </div>
-                  </div>
+                <div className="text-gray-800 text-lg leading-relaxed">
+                  {ideaLoading ? 'Loading idea details...' : (
+                    ideaOfTheDay?.description ? (
+                      ideaOfTheDay.description.split('\n\n').map((paragraph, index) => (
+                        <p key={index} className={`mb-4 ${index === 0 ? 'font-semibold text-emerald-800' : ''}`}>
+                          {paragraph}
+                        </p>
+                      ))
+                    ) : (
+                      <div>
+                        <p className="font-semibold text-emerald-800 mb-4">
+                          The $80 billion resale market is experiencing rapid growth, creating significant opportunities for automation platforms.
+                        </p>
+                        <p className="mb-4">
+                          A revolutionary platform that leverages artificial intelligence to automatically list, price, and sell your unused items across multiple online marketplaces. The system uses computer vision to identify products, AI algorithms to determine optimal pricing, and automated posting to maximize your selling potential.
+                        </p>
+                        <p className="mb-4">
+                          With Poshmark's IPO at $3.5B and ThredUp raising $168M, the market is validated and growing. There's strong demand for comprehensive automation solutions that can streamline the selling process.
+                        </p>
+                      </div>
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div className="bg-white p-6 rounded-lg border border-gray-200">
-                      <h4 className="font-semibold text-slate-800 mb-4 flex items-center gap-2">
-                        <TrendingUp className="w-5 h-5 text-emerald-600" />
-                        Market Analysis
-                      </h4>
-                      <div className="space-y-3 text-sm">
-                        <div className="flex items-center justify-between">
-                          <span className="text-gray-600">Market Growth</span>
-                          <span className="font-semibold text-emerald-600">
-                            {ideaOfTheDay?.marketAnalysis?.growthRate || '23% CAGR'}
-                          </span>
+            {/* Key Metrics */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+              <div className="bg-white p-6 rounded-lg border border-emerald-200 text-center">
+                <Lightbulb className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                <p className="text-sm text-gray-600 mb-1">Today's Opportunity</p>
+                <p className="text-2xl font-bold text-emerald-600">
+                  ${ideaOfTheDay?.potentialRevenue || 150}M
+                </p>
+                <p className="text-xs text-gray-500">ARR</p>
+                <p className="text-xs text-emerald-600">AI-generated today</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border border-teal-200 text-center">
+                <Target className="w-8 h-8 text-teal-600 mx-auto mb-2" />
+                <p className="text-sm text-gray-600 mb-1">Market Size</p>
+                <p className="text-2xl font-bold text-teal-600">
+                  ${ideaOfTheDay?.marketSize || 600}M
+                </p>
+                <p className="text-xs text-gray-500">Target addressable market</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border border-amber-200 text-center">
+                <TrendingUp className="w-8 h-8 text-amber-600 mx-auto mb-2" />
+                <p className="text-sm text-gray-600 mb-1">Trending Score</p>
+                <p className="text-2xl font-bold text-amber-600">
+                  {ideaOfTheDay?.trendingScore || 85}/100
+                </p>
+                <p className="text-xs text-gray-500">Market momentum</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border border-slate-200 text-center">
+                <Zap className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+                <p className="text-sm text-gray-600 mb-1">Implementation</p>
+                <p className="text-2xl font-bold text-slate-600">
+                  {ideaOfTheDay?.implementationDifficulty || 7}/10
+                </p>
+                <p className="text-xs text-gray-500">Difficulty level</p>
+              </div>
+            </div>
+
+            {/* Analysis Sections */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+              <a href="/market-analysis" className="block">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+                  <CardContent className="p-4 text-center">
+                    <TrendingUp className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                    <h3 className="font-semibold text-slate-800 mb-1">Market Analysis</h3>
+                    <p className="text-xs text-gray-600">Comprehensive market intelligence</p>
+                  </CardContent>
+                </Card>
+              </a>
+              
+              <a href="/pricing-strategy" className="block">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+                  <CardContent className="p-4 text-center">
+                    <DollarSign className="w-8 h-8 text-teal-600 mx-auto mb-2" />
+                    <h3 className="font-semibold text-slate-800 mb-1">Pricing Strategy</h3>
+                    <p className="text-xs text-gray-600">Optimal pricing models</p>
+                  </CardContent>
+                </Card>
+              </a>
+              
+              <a href="/market-timing" className="block">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+                  <CardContent className="p-4 text-center">
+                    <Clock className="w-8 h-8 text-amber-600 mx-auto mb-2" />
+                    <h3 className="font-semibold text-slate-800 mb-1">Market Timing</h3>
+                    <p className="text-xs text-gray-600">Perfect entry timing</p>
+                  </CardContent>
+                </Card>
+              </a>
+              
+              <a href="/proof-signals" className="block">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+                  <CardContent className="p-4 text-center">
+                    <CheckCircle className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                    <h3 className="font-semibold text-slate-800 mb-1">Proof Signals</h3>
+                    <p className="text-xs text-gray-600">Market validation evidence</p>
+                  </CardContent>
+                </Card>
+              </a>
+              
+              <a href="/market-gap" className="block">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+                  <CardContent className="p-4 text-center">
+                    <Target className="w-8 h-8 text-orange-600 mx-auto mb-2" />
+                    <h3 className="font-semibold text-slate-800 mb-1">Market Gap</h3>
+                    <p className="text-xs text-gray-600">Opportunity identification</p>
+                  </CardContent>
+                </Card>
+              </a>
+              
+              <a href="/execution-plan" className="block">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+                  <CardContent className="p-4 text-center">
+                    <FileText className="w-8 h-8 text-teal-600 mx-auto mb-2" />
+                    <h3 className="font-semibold text-slate-800 mb-1">Execution Plan</h3>
+                    <p className="text-xs text-gray-600">Strategic roadmap</p>
+                  </CardContent>
+                </Card>
+              </a>
+              
+              <a href="/founder-assessment" className="block">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+                  <CardContent className="p-4 text-center">
+                    <User className="w-8 h-8 text-amber-600 mx-auto mb-2" />
+                    <h3 className="font-semibold text-slate-800 mb-1">Founder Assessment</h3>
+                    <p className="text-xs text-gray-600">Capability evaluation</p>
+                  </CardContent>
+                </Card>
+              </a>
+              
+              <a href="/community-signals" className="block">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+                  <CardContent className="p-4 text-center">
+                    <Users className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                    <h3 className="font-semibold text-slate-800 mb-1">Community Signals</h3>
+                    <p className="text-xs text-gray-600">Social validation metrics</p>
+                  </CardContent>
+                </Card>
+              </a>
+            </div>
+
+            {/* Market Data and Citations */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h4 className="font-semibold text-slate-800 mb-4 flex items-center gap-2">
+                  <TrendingUp className="w-5 h-5 text-emerald-600" />
+                  Market Analysis
+                </h4>
+                <div className="space-y-3 text-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-600">Market Growth</span>
+                    <span className="font-semibold text-emerald-600">
+                      {ideaOfTheDay?.marketAnalysis?.growthRate || '23% CAGR'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-600">Competition Level</span>
+                    <span className="font-semibold text-slate-600">
+                      {ideaOfTheDay?.competitionLevel || 6}/10
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-600">Market Timing</span>
+                    <span className="font-semibold text-emerald-600">Excellent</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg border border-gray-200">
+                <h4 className="font-semibold text-slate-800 mb-3">Supporting Market Data</h4>
+                <div className="space-y-3 text-sm">
+                  {ideaOfTheDay?.sourcesCitations?.map((citation, index) => (
+                    <div key={index} className="flex items-start gap-3">
+                      <Badge variant="outline" className="text-xs">{citation.label}</Badge>
+                      <div>
+                        <p className="font-medium text-slate-700">{citation.source}</p>
+                        <p className="text-gray-600">{citation.description}</p>
+                      </div>
+                    </div>
+                  )) || (
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-3">
+                        <Badge variant="outline" className="text-xs">Market Research</Badge>
+                        <div>
+                          <p className="font-medium text-slate-700">ThredUp 2025 Resale Report</p>
+                          <p className="text-gray-600">Global secondhand market: $367 billion by 2029, growing 23% annually</p>
                         </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-gray-600">Competition Level</span>
-                          <span className="font-semibold text-slate-600">
-                            {ideaOfTheDay?.competitionLevel || 0}/10
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-gray-600">Implementation</span>
-                          <span className="font-semibold text-amber-600">
-                            {ideaOfTheDay?.implementationDifficulty || 0}/10
-                          </span>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <Badge variant="outline" className="text-xs">Industry Analysis</Badge>
+                        <div>
+                          <p className="font-medium text-slate-700">McKinsey Global Institute</p>
+                          <p className="text-gray-600">Automation platforms show strong growth potential in resale markets</p>
                         </div>
                       </div>
                     </div>
-
-                    <div className="bg-gradient-to-r from-emerald-100 to-teal-100 p-6 rounded-lg border border-emerald-200">
-                      <h4 className="font-semibold text-emerald-800 mb-2 flex items-center gap-2">
-                        <Clock className="w-5 h-5" />
-                        Market Timing
-                      </h4>
-                      <p className="text-emerald-700 text-sm">
-                        Strong market momentum with increasing consumer adoption of secondhand shopping. Early automation solutions have competitive advantages in this growing market.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="bg-white p-6 rounded-lg border border-gray-200">
-                    <h4 className="font-semibold text-slate-800 mb-3">Supporting Market Data:</h4>
-                    <div className="space-y-3 text-sm">
-                      {ideaOfTheDay?.sourcesCitations?.map((citation, index) => (
-                        <div key={index} className="flex items-start gap-3">
-                          <Badge variant="outline" className="text-xs">{citation.label}</Badge>
-                          <div>
-                            <p className="font-medium text-slate-700">{citation.source}</p>
-                            <p className="text-gray-600">{citation.description}</p>
-                          </div>
-                        </div>
-                      )) || (
-                        <div className="space-y-3">
-                          <div className="flex items-start gap-3">
-                            <Badge variant="outline" className="text-xs">Market Research</Badge>
-                            <div>
-                              <p className="font-medium text-slate-700">ThredUp 2025 Resale Report</p>
-                              <p className="text-gray-600">Global secondhand market: $367 billion by 2029, online resale growing 23% annually</p>
-                            </div>
-                          </div>
-                          <div className="flex items-start gap-3">
-                            <Badge variant="outline" className="text-xs">Industry Analysis</Badge>
-                            <div>
-                              <p className="font-medium text-slate-700">McKinsey Global Institute</p>
-                              <p className="text-gray-600">Resale platforms show strong growth potential with automation being a key differentiator</p>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -360,180 +447,14 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* Main Content */}
+      {/* Trending Topics Section */}
       <div className="max-w-6xl mx-auto p-8">
-        
-        {/* Navigation Cards for App Analysis */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <a href="/market-analysis" className="block">
-            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
-              <CardContent className="p-4 text-center">
-                <TrendingUp className="w-8 h-8 text-emerald-primary mx-auto mb-2" />
-                <h3 className="font-semibold text-slate-custom mb-1">Market Analysis</h3>
-                <p className="text-xs text-gray-600">Comprehensive market intelligence</p>
-              </CardContent>
-            </Card>
-          </a>
-          
-          <a href="/pricing-strategy" className="block">
-            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
-              <CardContent className="p-4 text-center">
-                <DollarSign className="w-8 h-8 text-teal-primary mx-auto mb-2" />
-                <h3 className="font-semibold text-slate-custom mb-1">Pricing Strategy</h3>
-                <p className="text-xs text-gray-600">Optimal pricing models</p>
-              </CardContent>
-            </Card>
-          </a>
-          
-          <a href="/market-timing" className="block">
-            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
-              <CardContent className="p-4 text-center">
-                <Clock className="w-8 h-8 text-amber-primary mx-auto mb-2" />
-                <h3 className="font-semibold text-slate-custom mb-1">Market Timing</h3>
-                <p className="text-xs text-gray-600">Perfect entry timing</p>
-              </CardContent>
-            </Card>
-          </a>
-          
-          <a href="/proof-signals" className="block">
-            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
-              <CardContent className="p-4 text-center">
-                <CheckCircle className="w-8 h-8 text-emerald-primary mx-auto mb-2" />
-                <h3 className="font-semibold text-slate-custom mb-1">Proof Signals</h3>
-                <p className="text-xs text-gray-600">Market validation evidence</p>
-              </CardContent>
-            </Card>
-          </a>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <a href="/market-gap" className="block">
-            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
-              <CardContent className="p-4 text-center">
-                <Target className="w-8 h-8 text-copper-primary mx-auto mb-2" />
-                <h3 className="font-semibold text-slate-custom mb-1">Market Gap</h3>
-                <p className="text-xs text-gray-600">Opportunity identification</p>
-              </CardContent>
-            </Card>
-          </a>
-          
-          <a href="/execution-plan" className="block">
-            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
-              <CardContent className="p-4 text-center">
-                <FileText className="w-8 h-8 text-teal-primary mx-auto mb-2" />
-                <h3 className="font-semibold text-slate-custom mb-1">Execution Plan</h3>
-                <p className="text-xs text-gray-600">Strategic roadmap</p>
-              </CardContent>
-            </Card>
-          </a>
-          
-          <a href="/founder-assessment" className="block">
-            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
-              <CardContent className="p-4 text-center">
-                <User className="w-8 h-8 text-amber-primary mx-auto mb-2" />
-                <h3 className="font-semibold text-slate-custom mb-1">Founder Assessment</h3>
-                <p className="text-xs text-gray-600">Capability evaluation</p>
-              </CardContent>
-            </Card>
-          </a>
-          
-          <a href="/community-signals" className="block">
-            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
-              <CardContent className="p-4 text-center">
-                <Users className="w-8 h-8 text-emerald-primary mx-auto mb-2" />
-                <h3 className="font-semibold text-slate-custom mb-1">Community Signals</h3>
-                <p className="text-xs text-gray-600">Social validation metrics</p>
-              </CardContent>
-            </Card>
-          </a>
-        </div>
-
-        {/* Real-time Metrics */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <Card className="border border-gray-100 shadow-sm">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-600 mb-1">Today's Opportunity</p>
-                  <p className="text-2xl font-bold text-emerald-600">
-                    {ideaLoading ? '...' : (
-                      ideaOfTheDay?.hookType === 'arr' ? `$${ideaOfTheDay?.hookValue}M ARR` :
-                      ideaOfTheDay?.hookType === 'mrr' ? `$${ideaOfTheDay?.hookValue}K MRR` :
-                      ideaOfTheDay?.hookType === 'market' ? `$${ideaOfTheDay?.hookValue}M Market` :
-                      ideaOfTheDay?.hookType === 'revenue' ? `$${ideaOfTheDay?.hookValue}M Revenue` :
-                      'New Idea'
-                    )}
-                  </p>
-                  <p className="text-xs text-emerald-600 mt-1">AI-generated today</p>
-                </div>
-                <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center">
-                  <Lightbulb className="w-6 h-6 text-emerald-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card className="border border-gray-100 shadow-sm">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-600 mb-1">Market Size</p>
-                  <p className="text-2xl font-bold text-teal-600">
-                    {ideaLoading ? '...' : `$${ideaOfTheDay?.marketSize || 0}M`}
-                  </p>
-                  <p className="text-xs text-teal-600 mt-1">Target addressable market</p>
-                </div>
-                <div className="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center">
-                  <Target className="w-6 h-6 text-teal-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card className="border border-gray-100 shadow-sm">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-600 mb-1">Trending Score</p>
-                  <p className="text-2xl font-bold text-amber-600">
-                    {ideaLoading ? '...' : `${ideaOfTheDay?.trendingScore || 0}/100`}
-                  </p>
-                  <p className="text-xs text-amber-600 mt-1">Market momentum</p>
-                </div>
-                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-amber-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-          
-          <Card className="border border-gray-100 shadow-sm">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-600 mb-1">Implementation</p>
-                  <p className="text-2xl font-bold text-copper-600">
-                    {ideaLoading ? '...' : `${ideaOfTheDay?.implementationDifficulty || 0}/10`}
-                  </p>
-                  <p className="text-xs text-copper-600 mt-1">Difficulty level</p>
-                </div>
-                <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
-                  <Zap className="w-6 h-6 text-copper-600" />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-
-
-        {/* Trending Topics Section */}
         <Card className="border border-gray-100 shadow-sm mb-8">
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold text-slate-custom">🔥 Trending Now</h2>
+              <h2 className="text-xl font-bold text-slate-800">🔥 Trending Now</h2>
               <a href="/trends">
-                <Button variant="ghost" className="text-teal-primary hover:text-teal-secondary">
+                <Button variant="ghost" className="text-teal-600 hover:text-teal-700">
                   View All Trends
                 </Button>
               </a>
@@ -633,230 +554,17 @@ export default function Dashboard() {
         <Card className="border border-gray-100 shadow-sm mb-8">
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-2xl font-bold text-slate-custom">The Idea Database</h3>
-              <Button className="bg-teal-primary hover:bg-teal-secondary text-white">
+              <h3 className="text-2xl font-bold text-slate-800">The Idea Database</h3>
+              <Button className="bg-teal-600 hover:bg-teal-700 text-white">
                 <a href="/idea-database" className="text-white">Explore Database</a>
               </Button>
             </div>
-            <p className="text-gray-600 mb-8">Dive into our extensive collection of AI-analyzed business ideas.</p>
-            
             <IdeaCards />
           </CardContent>
         </Card>
-
-        {/* Trends Section */}
-        <Card className="border border-gray-100 shadow-sm">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-2xl font-bold text-slate-custom">Market Trends</h3>
-              <Button className="bg-teal-primary hover:bg-teal-secondary text-white" onClick={() => window.location.href = '/trends'}>
-                View Trends
-              </Button>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
-                <CardContent className="p-6">
-                  <div className="space-y-4">
-                    <div className="flex items-start justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl">🌍</span>
-                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors">
-                          Climate Tech
-                        </h3>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Badge 
-                          variant="secondary" 
-                          className="bg-emerald-100 text-emerald-600 font-medium"
-                        >
-                          +423%
-                        </Badge>
-                        <ArrowUpRight className="w-4 h-4 text-emerald-600" />
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center gap-2">
-                      <span className="text-2xl font-bold text-teal-600">88.2</span>
-                      <div className="flex items-center gap-1 text-sm text-gray-500">
-                        <TrendingUp className="w-4 h-4" />
-                        <span>trending score</span>
-                      </div>
-                    </div>
-                    
-                    <div className="bg-gray-50 p-3 rounded-lg">
-                      <p className="text-sm text-gray-700 font-medium">
-                        Build carbon tracking solutions for $2.1B market
-                      </p>
-                    </div>
-                    
-                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                      <span className="text-xs text-gray-500">Click for detailed analysis</span>
-                      <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
-                <CardContent className="p-6">
-                  <div className="space-y-4">
-                    <div className="flex items-start justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl">🏢</span>
-                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors">
-                          Virtual Offices
-                        </h3>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Badge 
-                          variant="secondary" 
-                          className="bg-emerald-100 text-emerald-600 font-medium"
-                        >
-                          +673%
-                        </Badge>
-                        <ArrowUpRight className="w-4 h-4 text-emerald-600" />
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center gap-2">
-                      <span className="text-2xl font-bold text-teal-600">79.8</span>
-                      <div className="flex items-center gap-1 text-sm text-gray-500">
-                        <TrendingUp className="w-4 h-4" />
-                        <span>trending score</span>
-                      </div>
-                    </div>
-                    
-                    <div className="bg-gray-50 p-3 rounded-lg">
-                      <p className="text-sm text-gray-700 font-medium">
-                        Remote work solutions reaching $16.4B market
-                      </p>
-                    </div>
-                    
-                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                      <span className="text-xs text-gray-500">Click for detailed analysis</span>
-                      <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
-                <CardContent className="p-6">
-                  <div className="space-y-4">
-                    <div className="flex items-start justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-2xl">💊</span>
-                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors">
-                          Digital Health
-                        </h3>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Badge 
-                          variant="secondary" 
-                          className="bg-emerald-100 text-emerald-600 font-medium"
-                        >
-                          +298%
-                        </Badge>
-                        <ArrowUpRight className="w-4 h-4 text-emerald-600" />
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-center gap-2">
-                      <span className="text-2xl font-bold text-teal-600">84.3</span>
-                      <div className="flex items-center gap-1 text-sm text-gray-500">
-                        <TrendingUp className="w-4 h-4" />
-                        <span>trending score</span>
-                      </div>
-                    </div>
-                    
-                    <div className="bg-gray-50 p-3 rounded-lg">
-                      <p className="text-sm text-gray-700 font-medium">
-                        AI health diagnostics in $350B healthcare market
-                      </p>
-                    </div>
-                    
-                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                      <span className="text-xs text-gray-500">Click for detailed analysis</span>
-                      <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </CardContent>
-        </Card>
-        
-        {/* Citations */}
-        <Citations citations={ideaOfTheDay?.sourcesCitations || [
-          {
-            label: "Market Size Data",
-            source: "ThredUp 2025 Resale Report",
-            description: "Global secondhand market: $367 billion by 2029, online resale growing 23% annually"
-          },
-          {
-            label: "AI Computer Vision Market",
-            source: "Verified Market Research 2024",
-            description: "$30.54B market size in 2024, 37% CAGR through 2031"
-          },
-          {
-            label: "U.S. Secondhand Market",
-            source: "ThredUp 2025 Resale Report",
-            description: "U.S. market reached $43 billion in 2023, growing 11% year-over-year"
-          },
-          {
-            label: "E-commerce Growth",
-            source: "eMarketer US Resale 2024",
-            description: "Online resale platforms courting high-income shoppers, turning to AI amid growth"
-          }
-        ]} />
       </div>
-
-      {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
-              <div className="flex items-center mb-4">
-                <div className="w-8 h-8 rounded-lg gradient-bg flex items-center justify-center">
-                  <Zap className="w-5 h-5 text-white" />
-                </div>
-                <span className="ml-2 text-lg font-bold text-slate-custom">Build Sense AI</span>
-              </div>
-              <p className="text-gray-600 text-sm">
-                AI-powered business intelligence for strategic decision making and market analysis.
-              </p>
-            </div>
-            <div>
-              <h5 className="font-semibold text-slate-custom mb-4">Links</h5>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li><a href="#" className="hover:text-teal-primary">Somebody build this app!</a></li>
-                <li><a href="#" className="hover:text-teal-primary">Database</a></li>
-                <li><a href="#" className="hover:text-teal-primary">Trends</a></li>
-              </ul>
-            </div>
-            <div>
-              <h5 className="font-semibold text-slate-custom mb-4">Legal</h5>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li><a href="#" className="hover:text-teal-primary">Terms of Service</a></li>
-                <li><a href="#" className="hover:text-teal-primary">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-teal-primary">Data Protection</a></li>
-              </ul>
-            </div>
-            <div>
-              <h5 className="font-semibold text-slate-custom mb-4">Company</h5>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li><a href="#" className="hover:text-teal-primary">About</a></li>
-                <li><a href="#" className="hover:text-teal-primary">Contact</a></li>
-                <li><a href="#" className="hover:text-teal-primary">Support</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-gray-200 mt-8 pt-8 text-center text-sm text-gray-600">
-            © 2024 Build Sense AI. All rights reserved.
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
+
+      {/* Other Sections */}
