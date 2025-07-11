@@ -14,7 +14,6 @@ import {
 
 const sidebarItems = [
   { path: "/", icon: BarChart3, label: "Idea of the Day" },
-  { path: "/idea-database", icon: Database, label: "Idea Database" },
   { path: "/market-analysis", icon: TrendingUp, label: "Market Analysis" },
   { path: "/pricing-strategy", icon: DollarSign, label: "Pricing Strategy" },
   { path: "/market-timing", icon: Clock, label: "Market Timing" },

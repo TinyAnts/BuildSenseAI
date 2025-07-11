@@ -31,24 +31,35 @@ export default function Navigation() {
                 Idea Database
               </Link>
               <Link 
-                href="/market-analysis" 
+                href="/trends" 
                 className={`px-3 py-2 text-sm font-medium ${
-                  location.startsWith('/market-analysis') 
+                  location.startsWith('/trends') 
                     ? 'text-teal-primary' 
                     : 'text-slate-custom hover:text-teal-primary'
                 }`}
               >
                 Trends
               </Link>
-              <a href="#" className="text-slate-custom hover:text-teal-primary px-3 py-2 text-sm font-medium">
+              <Link 
+                href="/idea-agent" 
+                className={`px-3 py-2 text-sm font-medium ${
+                  location.startsWith('/idea-agent') 
+                    ? 'text-teal-primary' 
+                    : 'text-slate-custom hover:text-teal-primary'
+                }`}
+              >
                 Idea Agent
-              </a>
-              <a href="#" className="text-slate-custom hover:text-teal-primary px-3 py-2 text-sm font-medium">
+              </Link>
+              <Link 
+                href="/pricing" 
+                className={`px-3 py-2 text-sm font-medium ${
+                  location.startsWith('/pricing') 
+                    ? 'text-teal-primary' 
+                    : 'text-slate-custom hover:text-teal-primary'
+                }`}
+              >
                 Pricing
-              </a>
-              <a href="#" className="text-slate-custom hover:text-teal-primary px-3 py-2 text-sm font-medium">
-                More
-              </a>
+              </Link>
             </div>
           </div>
           

@@ -11,7 +11,13 @@ import {
   Zap, 
   Target, 
   Users, 
-  ChevronRight 
+  ChevronRight,
+  TrendingUp,
+  DollarSign,
+  Clock,
+  CheckCircle,
+  FileText,
+  User
 } from "lucide-react";
 import { dashboardMetrics, categoryChartData, trendChartData } from "@/lib/chartData";
 
@@ -76,6 +82,92 @@ export default function Dashboard() {
 
       {/* Main Content */}
       <div className="max-w-6xl mx-auto p-8">
+        
+        {/* Navigation Cards for Idea Analysis */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <a href="/market-analysis" className="block">
+            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
+              <CardContent className="p-4 text-center">
+                <TrendingUp className="w-8 h-8 text-emerald-primary mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-custom mb-1">Market Analysis</h3>
+                <p className="text-xs text-gray-600">Comprehensive market intelligence</p>
+              </CardContent>
+            </Card>
+          </a>
+          
+          <a href="/pricing-strategy" className="block">
+            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
+              <CardContent className="p-4 text-center">
+                <DollarSign className="w-8 h-8 text-teal-primary mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-custom mb-1">Pricing Strategy</h3>
+                <p className="text-xs text-gray-600">Optimal pricing models</p>
+              </CardContent>
+            </Card>
+          </a>
+          
+          <a href="/market-timing" className="block">
+            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
+              <CardContent className="p-4 text-center">
+                <Clock className="w-8 h-8 text-amber-primary mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-custom mb-1">Market Timing</h3>
+                <p className="text-xs text-gray-600">Perfect entry timing</p>
+              </CardContent>
+            </Card>
+          </a>
+          
+          <a href="/proof-signals" className="block">
+            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
+              <CardContent className="p-4 text-center">
+                <CheckCircle className="w-8 h-8 text-emerald-primary mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-custom mb-1">Proof Signals</h3>
+                <p className="text-xs text-gray-600">Market validation evidence</p>
+              </CardContent>
+            </Card>
+          </a>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <a href="/market-gap" className="block">
+            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
+              <CardContent className="p-4 text-center">
+                <Target className="w-8 h-8 text-copper-primary mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-custom mb-1">Market Gap</h3>
+                <p className="text-xs text-gray-600">Opportunity identification</p>
+              </CardContent>
+            </Card>
+          </a>
+          
+          <a href="/execution-plan" className="block">
+            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
+              <CardContent className="p-4 text-center">
+                <FileText className="w-8 h-8 text-teal-primary mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-custom mb-1">Execution Plan</h3>
+                <p className="text-xs text-gray-600">Strategic roadmap</p>
+              </CardContent>
+            </Card>
+          </a>
+          
+          <a href="/founder-assessment" className="block">
+            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
+              <CardContent className="p-4 text-center">
+                <User className="w-8 h-8 text-amber-primary mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-custom mb-1">Founder Assessment</h3>
+                <p className="text-xs text-gray-600">Capability evaluation</p>
+              </CardContent>
+            </Card>
+          </a>
+          
+          <a href="/community-signals" className="block">
+            <Card className="border border-gray-200 hover:shadow-md transition-shadow cursor-pointer h-full">
+              <CardContent className="p-4 text-center">
+                <Users className="w-8 h-8 text-emerald-primary mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-custom mb-1">Community Signals</h3>
+                <p className="text-xs text-gray-600">Social validation metrics</p>
+              </CardContent>
+            </Card>
+          </a>
+        </div>
+
         {/* Key Metrics Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <MetricCard

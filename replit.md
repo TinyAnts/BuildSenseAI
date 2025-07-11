@@ -8,6 +8,14 @@ Build Sense AI is a comprehensive idea management and market analysis platform t
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes (January 2025)
+
+### Navigation Restructuring
+- Simplified main navigation to 5 core sections: Idea of the Day, Idea Database, Trends, Idea Agent, and Pricing
+- Moved detailed analysis components (Market Analysis, Pricing Strategy, Market Timing, Proof Signals, Market Gap, Execution Plan, Founder Assessment, Community Signals) to be sub-sections under "Idea of the Day"
+- Updated routing structure to reflect macro-level design requirements
+- Added navigation cards in Dashboard for easy access to analysis components
+
 ## System Architecture
 
 ### Frontend Architecture

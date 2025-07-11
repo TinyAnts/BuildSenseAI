@@ -62,7 +62,7 @@ const pricingTiers = [
   }
 ];
 
-export default function PricingStrategy() {
+export default function Pricing() {
   const competitorPricing = [
     { name: 'Our Platform', value: 29 },
     { name: 'Competitor A', value: 49 },
@@ -82,9 +82,9 @@ export default function PricingStrategy() {
       {/* Header */}
       <div className="gradient-bg text-white p-8">
         <div className="max-w-6xl mx-auto">
-          <h1 className="text-4xl font-bold mb-4">Pricing Strategy</h1>
+          <h1 className="text-4xl font-bold mb-4">Pricing</h1>
           <p className="text-emerald-100 text-lg max-w-3xl">
-            Strategic pricing analysis and competitive positioning for optimal market penetration and revenue growth.
+            Transparent, competitive pricing for entrepreneurs and businesses of all sizes.
           </p>
         </div>
       </div>
