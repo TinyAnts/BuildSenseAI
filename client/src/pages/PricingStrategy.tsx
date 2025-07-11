@@ -65,10 +65,10 @@ const pricingTiers = [
 export default function Pricing() {
   const competitorPricing = [
     { name: 'Our Platform', value: 29 },
-    { name: 'Competitor A', value: 49 },
-    { name: 'Competitor B', value: 39 },
-    { name: 'Competitor C', value: 59 },
-    { name: 'Competitor D', value: 35 },
+    { name: 'Poshmark Pro', value: 49 },
+    { name: 'Vendoo', value: 39 },
+    { name: 'Crosslist', value: 59 },
+    { name: 'List Perfectly', value: 35 },
   ];
 
   const revenueProjection = [
@@ -82,9 +82,9 @@ export default function Pricing() {
       {/* Header */}
       <div className="gradient-bg text-white p-8">
         <div className="max-w-6xl mx-auto">
-          <h1 className="text-4xl font-bold mb-4">Pricing</h1>
+          <h1 className="text-4xl font-bold mb-4">Pricing Strategy</h1>
           <p className="text-emerald-100 text-lg max-w-3xl">
-            Transparent, competitive pricing for entrepreneurs and businesses of all sizes.
+            Pricing model for AI-Powered Automatic Resale Platform - designed to maximize user acquisition and revenue growth.
           </p>
         </div>
       </div>
@@ -92,8 +92,8 @@ export default function Pricing() {
       <div className="max-w-6xl mx-auto p-8">
         {/* Pricing Tiers */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-slate-custom mb-2 text-center">Choose Your Plan</h2>
-          <p className="text-gray-600 text-center mb-8">Select the perfect plan for your business needs</p>
+          <h2 className="text-2xl font-bold text-slate-custom mb-2 text-center">AI-Powered Resale Platform Pricing</h2>
+          <p className="text-gray-600 text-center mb-8">Choose the right plan for your automated resale business</p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {pricingTiers.map((tier, index) => (
@@ -158,7 +158,7 @@ export default function Pricing() {
               <h3 className="text-lg font-semibold text-slate-custom mb-4">Competitive Pricing Analysis</h3>
               <CustomBarChart data={competitorPricing} height={300} />
               <p className="text-sm text-gray-600 mt-4">
-                Our pricing is positioned competitively in the market, offering superior value compared to alternatives.
+                Our AI-powered platform is competitively priced against existing resale tools, offering superior automation and cross-platform integration.
               </p>
             </CardContent>
           </Card>
