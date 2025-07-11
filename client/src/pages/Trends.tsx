@@ -5,6 +5,7 @@ import TrendChart from "@/components/charts/TrendChart";
 import { Search, Filter, TrendingUp, ArrowUpRight, Loader2 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { Link } from "wouter";
 import { apiRequest } from "@/lib/queryClient";
 
 interface TrendData {
@@ -358,9 +359,10 @@ export default function Trends() {
         {/* Trending Topics Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTrends.map((trend, index) => (
-            <Card key={index} className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.open(`/trends/${trend.title.toLowerCase().replace(/\s+/g, '-')}`, '_blank')}>
-              <CardContent className="p-6">
-                <div className="space-y-4">
+            <Link key={index} href={`/idea-agent?query=${encodeURIComponent(trend.title)}`}>
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group h-full">
+                <CardContent className="p-6">
+                  <div className="space-y-4">
                   {/* Title and Growth */}
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-2">
@@ -418,6 +420,7 @@ export default function Trends() {
                 </div>
               </CardContent>
             </Card>
+            </Link>
           ))}
         </div>
 
