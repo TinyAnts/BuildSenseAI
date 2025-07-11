@@ -7,20 +7,21 @@ import { Check, X, Star, TrendingUp, Users, DollarSign } from "lucide-react";
 
 const pricingTiers = [
   {
-    name: "Free",
+    name: "Starter",
     price: "$0",
     period: "forever",
-    description: "Perfect for getting started",
+    description: "Perfect for casual resellers",
     features: [
-      "5 listings per month",
-      "Basic AI pricing",
-      "2 platform integrations",
-      "Community support"
+      "10 AI-powered listings per month",
+      "Basic product recognition",
+      "2 marketplace integrations (eBay, Facebook)",
+      "Standard pricing suggestions",
+      "Email support"
     ],
     limitations: [
-      "Limited analytics",
-      "No priority support",
-      "Basic templates only"
+      "Limited to 2 platforms",
+      "Basic analytics only",
+      "No bulk operations"
     ],
     popular: false
   },
@@ -28,15 +29,16 @@ const pricingTiers = [
     name: "Professional",
     price: "$29",
     period: "per month",
-    description: "For serious sellers",
+    description: "For serious resale entrepreneurs",
     features: [
-      "Unlimited listings",
-      "Advanced AI pricing",
-      "All platform integrations",
+      "Unlimited AI listings",
+      "Advanced computer vision recognition",
+      "All marketplace integrations (eBay, Poshmark, Mercari, Facebook, Depop)",
+      "Dynamic pricing optimization",
+      "Inventory management",
+      "Performance analytics",
       "Priority support",
-      "Advanced analytics",
-      "Custom templates",
-      "Bulk operations"
+      "Bulk listing tools"
     ],
     limitations: [
       "Single user account"
@@ -44,18 +46,19 @@ const pricingTiers = [
     popular: true
   },
   {
-    name: "Enterprise",
+    name: "Business",
     price: "$99",
     period: "per month",
-    description: "For teams and businesses",
+    description: "For resale businesses & teams",
     features: [
       "Everything in Professional",
-      "Multi-user accounts",
-      "API access",
-      "Custom integrations",
-      "Dedicated support",
-      "Training sessions",
-      "Advanced reporting"
+      "Multi-user team access",
+      "Custom marketplace integrations",
+      "API access for automation",
+      "Advanced reporting & insights",
+      "Dedicated account manager",
+      "White-label options",
+      "Custom AI training"
     ],
     limitations: [],
     popular: false
@@ -72,9 +75,9 @@ export default function Pricing() {
   ];
 
   const revenueProjection = [
-    { name: 'Free', value: 0 },
-    { name: 'Professional', value: 65 },
-    { name: 'Enterprise', value: 35 },
+    { name: 'Starter', value: 0 },
+    { name: 'Professional', value: 70 },
+    { name: 'Business', value: 30 },
   ];
 
   return (
@@ -84,7 +87,7 @@ export default function Pricing() {
         <div className="max-w-6xl mx-auto">
           <h1 className="text-4xl font-bold mb-4">Pricing Strategy</h1>
           <p className="text-emerald-100 text-lg max-w-3xl">
-            Pricing model for AI-Powered Automatic Resale Platform - designed to maximize user acquisition and revenue growth.
+            Strategic pricing for the AI-Powered Automatic Resale Platform - optimized for different seller segments from casual users to professional resale businesses.
           </p>
         </div>
       </div>
@@ -92,8 +95,8 @@ export default function Pricing() {
       <div className="max-w-6xl mx-auto p-8">
         {/* Pricing Tiers */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-slate-custom mb-2 text-center">AI-Powered Resale Platform Pricing</h2>
-          <p className="text-gray-600 text-center mb-8">Choose the right plan for your automated resale business</p>
+          <h2 className="text-2xl font-bold text-slate-custom mb-2 text-center">Resale Platform Pricing Tiers</h2>
+          <p className="text-gray-600 text-center mb-8">Flexible pricing designed for different resale business models and volumes</p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {pricingTiers.map((tier, index) => (
@@ -158,7 +161,7 @@ export default function Pricing() {
               <h3 className="text-lg font-semibold text-slate-custom mb-4">Competitive Pricing Analysis</h3>
               <CustomBarChart data={competitorPricing} height={300} />
               <p className="text-sm text-gray-600 mt-4">
-                Our AI-powered platform is competitively priced against existing resale tools, offering superior automation and cross-platform integration.
+                Pricing comparison with major resale automation platforms shows our AI-powered solution offers the best value for comprehensive marketplace integration.
               </p>
             </CardContent>
           </Card>
@@ -179,15 +182,15 @@ export default function Pricing() {
           <Card className="border border-gray-100 shadow-sm">
             <CardContent className="p-6 text-center">
               <TrendingUp className="w-8 h-8 text-emerald-primary mx-auto mb-3" />
-              <h3 className="text-2xl font-bold text-slate-custom mb-1">23%</h3>
-              <p className="text-sm text-gray-600">Expected Conversion Rate</p>
+              <h3 className="text-2xl font-bold text-slate-custom mb-1">18%</h3>
+              <p className="text-sm text-gray-600">Free to Paid Conversion Rate</p>
             </CardContent>
           </Card>
 
           <Card className="border border-gray-100 shadow-sm">
             <CardContent className="p-6 text-center">
               <Users className="w-8 h-8 text-teal-primary mx-auto mb-3" />
-              <h3 className="text-2xl font-bold text-slate-custom mb-1">$87</h3>
+              <h3 className="text-2xl font-bold text-slate-custom mb-1">$42</h3>
               <p className="text-sm text-gray-600">Average Revenue Per User</p>
             </CardContent>
           </Card>
@@ -195,8 +198,8 @@ export default function Pricing() {
           <Card className="border border-gray-100 shadow-sm">
             <CardContent className="p-6 text-center">
               <DollarSign className="w-8 h-8 text-amber-primary mx-auto mb-3" />
-              <h3 className="text-2xl font-bold text-slate-custom mb-1">$1.2M</h3>
-              <p className="text-sm text-gray-600">Projected Annual Revenue</p>
+              <h3 className="text-2xl font-bold text-slate-custom mb-1">$850K</h3>
+              <p className="text-sm text-gray-600">Projected Year 1 Revenue</p>
             </CardContent>
           </Card>
         </div>
@@ -211,15 +214,15 @@ export default function Pricing() {
                 <ul className="space-y-2 text-sm text-gray-600">
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-primary mt-0.5" />
-                    <span>Freemium model drives user acquisition</span>
+                    <span>Free tier attracts casual resellers and drives platform adoption</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-primary mt-0.5" />
-                    <span>Professional tier captures majority of revenue</span>
+                    <span>Professional tier targets serious resellers generating primary revenue</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-emerald-primary mt-0.5" />
-                    <span>Enterprise pricing allows for premium positioning</span>
+                    <span>Business tier captures enterprise resale operations</span>
                   </li>
                 </ul>
               </div>
@@ -229,15 +232,15 @@ export default function Pricing() {
                 <ul className="space-y-2 text-sm text-gray-600">
                   <li className="flex items-start gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-primary mt-0.5" />
-                    <span>20% lower than premium competitors</span>
+                    <span>40% lower than Crosslist while offering superior AI features</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-primary mt-0.5" />
-                    <span>Superior value proposition in mid-market</span>
+                    <span>Competitive with Vendoo but includes advanced automation</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <TrendingUp className="w-4 h-4 text-emerald-primary mt-0.5" />
-                    <span>Scalable pricing model for growth</span>
+                    <span>Value-based pricing reflects ROI from automated sales</span>
                   </li>
                 </ul>
               </div>
