@@ -18,7 +18,7 @@ Preferred communication style: Simple, everyday language.
 - Updated database schema with subscription tiers, validation counts, and subscription dates
 - Added authentication API endpoints for login/signup with proper password handling
 - Enhanced navigation with user account dropdown showing subscription status and remaining validations
-- Implemented card-level access control with lock overlays for non-subscribed users
+- Removed blur overlays from Trends and Idea Database pages - access control now only appears when users click cards
 
 ### AI-Powered Daily Idea System Implementation
 - Implemented complete daily AI-generated idea system using OpenAI GPT-4o

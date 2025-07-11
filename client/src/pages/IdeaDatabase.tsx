@@ -36,7 +36,12 @@ function IdeaCard({ idea }: IdeaCardProps) {
   const handleClick = () => {
     // Check if user has access to idea details
     if (!isAuthenticated || (user && user.subscriptionTier === 'free')) {
-      return; // Do nothing, show upgrade prompt instead
+      // Show upgrade modal when clicking
+      const modal = document.querySelector('[data-upgrade-modal]');
+      if (modal) {
+        (modal as HTMLElement).click();
+      }
+      return;
     }
     navigate(`/idea/${idea.id}`);
   };
@@ -44,27 +49,13 @@ function IdeaCard({ idea }: IdeaCardProps) {
   const canAccess = isAuthenticated && user && user.subscriptionTier !== 'free';
 
   return (
-    <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group relative" onClick={handleClick}>
+    <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={handleClick}>
       <CardContent className="p-4">
         <div className="space-y-3">
           {/* Hook - Catchy headline */}
           <div className="text-sm font-medium text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full inline-block">
             {getHookText(idea)}
           </div>
-          
-          {/* Access Control Overlay */}
-          {!canAccess && (
-            <div className="absolute inset-0 bg-white/80 backdrop-blur-sm rounded-lg flex items-center justify-center">
-              <div className="text-center">
-                <Lock className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                <AuthModal defaultTab="signup">
-                  <Button size="sm" className="bg-teal-600 hover:bg-teal-700 text-white">
-                    Get Hustle Pro - $7/month
-                  </Button>
-                </AuthModal>
-              </div>
-            </div>
-          )}
           
           {/* Title */}
           <h3 className="font-semibold text-slate-800 text-lg group-hover:text-teal-600 transition-colors line-clamp-2">
@@ -92,6 +83,13 @@ function IdeaCard({ idea }: IdeaCardProps) {
           <div className="text-xs text-teal-600 font-medium group-hover:text-teal-700">
             Click to read full analysis →
           </div>
+          
+          {/* Hidden upgrade modal trigger */}
+          {!canAccess && (
+            <AuthModal defaultTab="signup">
+              <button data-upgrade-modal className="hidden" />
+            </AuthModal>
+          )}
         </div>
       </CardContent>
     </Card>
