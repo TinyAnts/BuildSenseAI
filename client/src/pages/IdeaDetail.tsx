@@ -26,23 +26,17 @@ export default function IdeaDetail() {
   const [match, params] = useRoute('/idea/:id');
   const id = params?.id;
   
-  console.log('Route match:', match, 'params:', params, 'id:', id);
-  
   const { data: idea, isLoading, error } = useQuery({
     queryKey: ['/api/ideas', id],
     queryFn: async () => {
       if (!id) throw new Error('No idea ID provided');
-      console.log('Fetching idea with ID:', id);
       const response = await fetch(`/api/ideas/${id}`);
       if (!response.ok) throw new Error('Failed to fetch idea');
       const data = await response.json() as Idea;
-      console.log('Fetched idea:', data);
       return data;
     },
     enabled: !!id
   });
-  
-  console.log('Query state:', { idea, isLoading, error });
 
   if (isLoading) {
     return (
@@ -92,10 +86,14 @@ export default function IdeaDetail() {
     }
   };
 
-  const marketAnalysisData = idea.marketAnalysis ? JSON.parse(idea.marketAnalysis) : null;
-  const pricingStrategyData = idea.pricingStrategy ? JSON.parse(idea.pricingStrategy) : null;
-  const competitorAnalysisData = idea.competitorAnalysis ? JSON.parse(idea.competitorAnalysis) : null;
-  const sourcesCitations = idea.sourcesCitations ? JSON.parse(idea.sourcesCitations) : [];
+  const marketAnalysisData = idea.marketAnalysis ? 
+    (typeof idea.marketAnalysis === 'string' ? JSON.parse(idea.marketAnalysis) : idea.marketAnalysis) : null;
+  const pricingStrategyData = idea.pricingStrategy ? 
+    (typeof idea.pricingStrategy === 'string' ? JSON.parse(idea.pricingStrategy) : idea.pricingStrategy) : null;
+  const competitorAnalysisData = idea.competitorAnalysis ? 
+    (typeof idea.competitorAnalysis === 'string' ? JSON.parse(idea.competitorAnalysis) : idea.competitorAnalysis) : null;
+  const sourcesCitations = idea.sourcesCitations ? 
+    (typeof idea.sourcesCitations === 'string' ? JSON.parse(idea.sourcesCitations) : idea.sourcesCitations) : [];
 
   // Sample chart data based on idea metrics
   const trendData = [
@@ -214,37 +212,109 @@ export default function IdeaDetail() {
 
         {/* Analysis Sections */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer">
-            <CardContent className="p-4 text-center">
-              <TrendingUp className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
-              <h3 className="font-semibold text-slate-800 mb-1">Market Analysis</h3>
-              <p className="text-xs text-gray-600">Comprehensive market intelligence</p>
-            </CardContent>
-          </Card>
+          <a href="/market-analysis" className="block group">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+              <CardContent className="p-4 text-center">
+                <TrendingUp className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-800 mb-1">Market Analysis</h3>
+                <p className="text-xs text-gray-600">Comprehensive market intelligence</p>
+                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-xs text-gray-400">Learn more</span>
+                </div>
+              </CardContent>
+            </Card>
+          </a>
           
-          <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer">
-            <CardContent className="p-4 text-center">
-              <DollarSign className="w-8 h-8 text-teal-600 mx-auto mb-2" />
-              <h3 className="font-semibold text-slate-800 mb-1">Pricing Strategy</h3>
-              <p className="text-xs text-gray-600">Optimal pricing models</p>
-            </CardContent>
-          </Card>
+          <a href="/pricing-strategy" className="block group">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+              <CardContent className="p-4 text-center">
+                <DollarSign className="w-8 h-8 text-teal-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-800 mb-1">Pricing Strategy</h3>
+                <p className="text-xs text-gray-600">Optimal pricing models</p>
+                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-xs text-gray-400">Learn more</span>
+                </div>
+              </CardContent>
+            </Card>
+          </a>
           
-          <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer">
-            <CardContent className="p-4 text-center">
-              <Clock className="w-8 h-8 text-amber-600 mx-auto mb-2" />
-              <h3 className="font-semibold text-slate-800 mb-1">Market Timing</h3>
-              <p className="text-xs text-gray-600">Perfect entry timing</p>
-            </CardContent>
-          </Card>
+          <a href="/market-timing" className="block group">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+              <CardContent className="p-4 text-center">
+                <Clock className="w-8 h-8 text-amber-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-800 mb-1">Market Timing</h3>
+                <p className="text-xs text-gray-600">Perfect entry timing</p>
+                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-xs text-gray-400">Learn more</span>
+                </div>
+              </CardContent>
+            </Card>
+          </a>
           
-          <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer">
-            <CardContent className="p-4 text-center">
-              <CheckCircle className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
-              <h3 className="font-semibold text-slate-800 mb-1">Proof Signals</h3>
-              <p className="text-xs text-gray-600">Market validation evidence</p>
-            </CardContent>
-          </Card>
+          <a href="/proof-signals" className="block group">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+              <CardContent className="p-4 text-center">
+                <CheckCircle className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-800 mb-1">Proof Signals</h3>
+                <p className="text-xs text-gray-600">Market validation evidence</p>
+                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-xs text-gray-400">Learn more</span>
+                </div>
+              </CardContent>
+            </Card>
+          </a>
+          
+          <a href="/market-gap" className="block group">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+              <CardContent className="p-4 text-center">
+                <Target className="w-8 h-8 text-orange-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-800 mb-1">Market Gap</h3>
+                <p className="text-xs text-gray-600">Opportunity identification</p>
+                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-xs text-gray-400">Learn more</span>
+                </div>
+              </CardContent>
+            </Card>
+          </a>
+          
+          <a href="/execution-plan" className="block group">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+              <CardContent className="p-4 text-center">
+                <FileText className="w-8 h-8 text-teal-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-800 mb-1">Execution Plan</h3>
+                <p className="text-xs text-gray-600">Strategic roadmap</p>
+                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-xs text-gray-400">Learn more</span>
+                </div>
+              </CardContent>
+            </Card>
+          </a>
+          
+          <a href="/founder-assessment" className="block group">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+              <CardContent className="p-4 text-center">
+                <User className="w-8 h-8 text-amber-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-800 mb-1">Founder Assessment</h3>
+                <p className="text-xs text-gray-600">Capability evaluation</p>
+                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-xs text-gray-400">Learn more</span>
+                </div>
+              </CardContent>
+            </Card>
+          </a>
+          
+          <a href="/community-signals" className="block group">
+            <Card className="border border-gray-200 hover:shadow-md transition-all cursor-pointer h-full bg-white hover:bg-gray-50 relative">
+              <CardContent className="p-4 text-center">
+                <Users className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                <h3 className="font-semibold text-slate-800 mb-1">Community Signals</h3>
+                <p className="text-xs text-gray-600">Social validation metrics</p>
+                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-xs text-gray-400">Learn more</span>
+                </div>
+              </CardContent>
+            </Card>
+          </a>
         </div>
 
         {/* Market Analysis & Supporting Data */}
