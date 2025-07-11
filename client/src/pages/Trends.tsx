@@ -359,7 +359,7 @@ export default function Trends() {
         {/* Trending Topics Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTrends.map((trend, index) => (
-            <Link key={index} href={`/idea-agent?query=${encodeURIComponent(trend.title)}`}>
+            <Link key={index} href={`/trend/${trend.title.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '')}`}>
               <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group h-full">
                 <CardContent className="p-6">
                   <div className="space-y-4">

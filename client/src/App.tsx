@@ -8,6 +8,7 @@ import Dashboard from "@/pages/Dashboard";
 import IdeaDatabase from "@/pages/IdeaDatabase";
 import IdeaDetail from "@/pages/IdeaDetail";
 import Trends from "@/pages/Trends";
+import TrendDetail from "@/pages/TrendDetail";
 import IdeaAgent from "@/pages/IdeaAgent";
 import Pricing from "@/pages/Pricing";
 import MarketAnalysis from "@/pages/MarketAnalysis";
@@ -30,6 +31,7 @@ function Router() {
           <Route path="/idea-database" component={IdeaDatabase} />
           <Route path="/idea/:id" component={IdeaDetail} />
           <Route path="/trends" component={Trends} />
+          <Route path="/trend/:slug" component={TrendDetail} />
           <Route path="/idea-agent" component={IdeaAgent} />
           <Route path="/pricing" component={Pricing} />
           <Route path="/market-analysis" component={MarketAnalysis} />
