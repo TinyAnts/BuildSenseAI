@@ -22,6 +22,13 @@ export const ideas = pgTable("ideas", {
   trendingScore: integer("trending_score"),
   tags: text("tags").array(),
   analysisData: jsonb("analysis_data"),
+  isIdeaOfTheDay: boolean("is_idea_of_the_day").default(false),
+  ideaOfTheDayDate: timestamp("idea_of_the_day_date"),
+  aiGenerated: boolean("ai_generated").default(false),
+  sourcesCitations: jsonb("sources_citations"),
+  marketAnalysis: jsonb("market_analysis"),
+  pricingStrategy: jsonb("pricing_strategy"),
+  competitorAnalysis: jsonb("competitor_analysis"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
@@ -51,6 +58,13 @@ export const insertIdeaSchema = createInsertSchema(ideas).pick({
   trendingScore: true,
   tags: true,
   analysisData: true,
+  isIdeaOfTheDay: true,
+  ideaOfTheDayDate: true,
+  aiGenerated: true,
+  sourcesCitations: true,
+  marketAnalysis: true,
+  pricingStrategy: true,
+  competitorAnalysis: true,
 });
 
 export const insertMarketDataSchema = createInsertSchema(marketData).pick({

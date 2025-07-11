@@ -1,6 +1,6 @@
 import { users, ideas, marketData, type User, type InsertUser, type Idea, type InsertIdea, type MarketData, type InsertMarketData } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -9,6 +9,8 @@ export interface IStorage {
   getIdea(id: number): Promise<Idea | undefined>;
   getIdeas(): Promise<Idea[]>;
   createIdea(idea: InsertIdea): Promise<Idea>;
+  getTodaysIdea(): Promise<Idea | undefined>;
+  unsetCurrentIdeaOfTheDay(): Promise<void>;
   getMarketData(): Promise<MarketData[]>;
   createMarketData(data: InsertMarketData): Promise<MarketData>;
 }
@@ -47,6 +49,30 @@ export class DatabaseStorage implements IStorage {
       .values(insertIdea)
       .returning();
     return idea;
+  }
+
+  async getTodaysIdea(): Promise<Idea | undefined> {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const [idea] = await db
+      .select()
+      .from(ideas)
+      .where(
+        sql`${ideas.isIdeaOfTheDay} = true AND ${ideas.ideaOfTheDayDate} >= ${today} AND ${ideas.ideaOfTheDayDate} < ${tomorrow}`
+      )
+      .limit(1);
+    
+    return idea || undefined;
+  }
+
+  async unsetCurrentIdeaOfTheDay(): Promise<void> {
+    await db
+      .update(ideas)
+      .set({ isIdeaOfTheDay: false })
+      .where(sql`${ideas.isIdeaOfTheDay} = true`);
   }
 
   async getMarketData(): Promise<MarketData[]> {

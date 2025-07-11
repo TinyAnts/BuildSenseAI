@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { insertUserSchema, insertIdeaSchema, insertMarketDataSchema } from "@shared/schema";
 import { storage } from "./storage";
+import { aiService } from "./aiService";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // User routes
@@ -76,6 +77,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(data);
     } catch (error) {
       res.status(400).json({ error: "Invalid market data" });
+    }
+  });
+
+  // Daily idea routes
+  app.get("/api/idea-of-the-day", async (req, res) => {
+    try {
+      const todaysIdea = await storage.getTodaysIdea();
+      if (!todaysIdea) {
+        return res.status(404).json({ error: "No idea of the day found" });
+      }
+      res.json(todaysIdea);
+    } catch (error) {
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  app.post("/api/generate-daily-idea", async (req, res) => {
+    try {
+      await aiService.generateAndSetDailyIdea();
+      const newIdea = await storage.getTodaysIdea();
+      res.json({ success: true, idea: newIdea });
+    } catch (error) {
+      console.error("Error generating daily idea:", error);
+      res.status(500).json({ error: "Failed to generate daily idea" });
+    }
+  });
+
+  // Initialize daily idea if needed
+  app.post("/api/initialize-daily-idea", async (req, res) => {
+    try {
+      const existingIdea = await storage.getTodaysIdea();
+      if (existingIdea) {
+        return res.json({ success: true, message: "Daily idea already exists", idea: existingIdea });
+      }
+      
+      await aiService.generateAndSetDailyIdea();
+      const newIdea = await storage.getTodaysIdea();
+      res.json({ success: true, message: "Daily idea generated", idea: newIdea });
+    } catch (error) {
+      console.error("Error initializing daily idea:", error);
+      res.status(500).json({ error: "Failed to initialize daily idea" });
     }
   });
 
