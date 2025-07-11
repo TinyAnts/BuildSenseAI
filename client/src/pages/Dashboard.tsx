@@ -24,6 +24,7 @@ import {
 import { dashboardMetrics, categoryChartData, trendChartData } from "@/lib/chartData";
 import Citations from "@/components/Citations";
 import { useQuery } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { type Idea } from "@shared/schema";
 
 interface IdeaCardProps {
@@ -31,6 +32,8 @@ interface IdeaCardProps {
 }
 
 function IdeaCard({ idea }: IdeaCardProps) {
+  const [, navigate] = useLocation();
+  
   const getHookText = (idea: Idea) => {
     if (idea.hookType === 'arr') {
       return `💰 Build a $${idea.hookValue}M ARR business`;
@@ -47,8 +50,12 @@ function IdeaCard({ idea }: IdeaCardProps) {
     }
   };
 
+  const handleClick = () => {
+    navigate(`/idea/${idea.id}`);
+  };
+
   return (
-    <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group">
+    <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={handleClick}>
       <CardContent className="p-4">
         <div className="space-y-3">
           {/* Hook - Catchy headline */}
@@ -119,9 +126,7 @@ function IdeaCards() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {recentIdeas.map((idea) => (
-        <a key={idea.id} href="/idea-database" className="block">
-          <IdeaCard idea={idea} />
-        </a>
+        <IdeaCard key={idea.id} idea={idea} />
       ))}
     </div>
   );
