@@ -392,34 +392,7 @@ export default function Dashboard() {
           />
         </div>
 
-        {/* Main Chart Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-          <Card className="border border-gray-100 shadow-sm">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-slate-custom">Market Analysis Trends</h3>
-                <select className="text-sm border border-gray-200 rounded-lg px-3 py-2">
-                  <option>Last 30 days</option>
-                  <option>Last 90 days</option>
-                  <option>Last year</option>
-                </select>
-              </div>
-              <CustomLineChart data={marketTrendsData} />
-            </CardContent>
-          </Card>
 
-          <Card className="border border-gray-100 shadow-sm">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h3 className="text-lg font-semibold text-slate-custom">Idea Categories</h3>
-                <Button variant="ghost" className="text-sm text-teal-primary hover:text-teal-secondary">
-                  View All
-                </Button>
-              </div>
-              <DoughnutChart data={categoriesData} />
-            </CardContent>
-          </Card>
-        </div>
 
         {/* Idea Database Section */}
         <Card className="border border-gray-100 shadow-sm mb-8">
