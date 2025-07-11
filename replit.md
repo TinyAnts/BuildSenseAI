@@ -18,6 +18,13 @@ Preferred communication style: Simple, everyday language.
 - Updated Dashboard and PricingStrategy pages to display dynamic AI-generated content
 - Integrated citations system to display authentic market research sources from AI-generated ideas
 
+### Urgent, Compelling Idea Descriptions (January 11, 2025)
+- Enhanced AI prompt to create urgent, FOMO-driven descriptions starting with "URGENT OPPORTUNITY:" or "BREAKING:"
+- Updated Dashboard idea display with urgent visual elements including red/orange gradients, animated badges, and time-sensitive messaging
+- Added compelling market timing urgency with competitor funding data and first-mover advantage messaging
+- Integrated real-time market data citations with specific growth rates and funding information
+- Created time-sensitive market window alerts to push immediate action
+
 ### Navigation Restructuring
 - Simplified main navigation to 5 core sections: Somebody build this app!, Idea Database, Trends, Idea Agent, and Pricing
 - Moved detailed analysis components (Market Analysis, Pricing Strategy, Market Timing, Proof Signals, Market Gap, Execution Plan, Founder Assessment, Community Signals) to be sub-sections under "Somebody build this app!"

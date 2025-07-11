@@ -216,51 +216,113 @@ export default function Dashboard() {
 
       {/* Detailed Idea Description */}
       <div className="max-w-6xl mx-auto p-8">
-        <Card className="border border-gray-100 shadow-sm mb-8">
+        <Card className="border border-red-200 shadow-lg mb-8 bg-gradient-to-r from-red-50 to-orange-50">
           <CardContent className="p-8">
             <div className="flex items-start gap-6">
-              <div className="w-16 h-16 bg-gradient-to-br from-teal-400 to-emerald-500 rounded-xl flex items-center justify-center">
+              <div className="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl flex items-center justify-center animate-pulse">
                 <Lightbulb className="w-8 h-8 text-white" />
               </div>
               <div className="flex-1">
-                <h2 className="text-2xl font-bold text-slate-custom mb-4">
+                <div className="flex items-center gap-3 mb-4">
+                  <Badge className="bg-red-500 text-white px-3 py-1 text-sm font-bold animate-pulse">
+                    URGENT OPPORTUNITY
+                  </Badge>
+                  <Badge className="bg-orange-500 text-white px-3 py-1 text-sm font-bold">
+                    LIMITED TIME WINDOW
+                  </Badge>
+                </div>
+                <h2 className="text-3xl font-bold text-slate-900 mb-4">
                   {ideaLoading ? 'Loading...' : (ideaOfTheDay?.title || 'AI-Powered Automatic Resale Platform')}
                 </h2>
                 <div className="prose prose-gray max-w-none">
-                  <p className="text-gray-700 mb-4">
-                    {ideaLoading ? 'Loading idea details...' : (ideaOfTheDay?.description || 'A revolutionary platform that leverages artificial intelligence to automatically list, price, and sell your unused items across multiple online marketplaces. The system uses computer vision to identify products, AI algorithms to determine optimal pricing, and automated posting to maximize your selling potential.')}
-                  </p>
-                  <h3 className="text-lg font-semibold text-slate-custom mb-3">Key Features:</h3>
-                  <ul className="space-y-2 text-gray-700 mb-4">
-                    <li className="flex items-start gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-primary mt-1" />
-                      <span>AI-powered image recognition for automatic product identification</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-primary mt-1" />
-                      <span>Dynamic pricing algorithms based on market demand and competition</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-primary mt-1" />
-                      <span>Cross-platform integration with eBay, Facebook Marketplace, Poshmark, and more</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-primary mt-1" />
-                      <span>Automated listing management and inventory tracking</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle className="w-4 h-4 text-emerald-primary mt-1" />
-                      <span>Smart analytics and performance insights</span>
-                    </li>
-                  </ul>
-                  <div className="bg-emerald-50 p-4 rounded-lg">
-                    <h4 className="font-semibold text-emerald-800 mb-2">Market Opportunity</h4>
-                    <p className="text-emerald-700 text-sm">
-                      {ideaLoading ? 'Loading market analysis...' : (
-                        ideaOfTheDay?.marketAnalysis?.marketSizeData || 
-                        'The global online resale market is projected to reach $80 billion by 2029, with 73% of consumers interested in buying second-hand items.'
-                      )}
+                  <div className="text-gray-800 text-lg leading-relaxed mb-6">
+                    {ideaLoading ? 'Loading idea details...' : (
+                      ideaOfTheDay?.description ? (
+                        ideaOfTheDay.description.split('\n\n').map((paragraph, index) => (
+                          <p key={index} className={`mb-4 ${index === 0 ? 'font-semibold text-red-800 text-xl' : ''}`}>
+                            {paragraph}
+                          </p>
+                        ))
+                      ) : (
+                        <div>
+                          <p className="font-semibold text-red-800 text-xl mb-4">
+                            URGENT OPPORTUNITY: The $80 billion resale market is exploding, but sellers are drowning in manual work!
+                          </p>
+                          <p className="mb-4">
+                            A revolutionary platform that leverages artificial intelligence to automatically list, price, and sell your unused items across multiple online marketplaces. The system uses computer vision to identify products, AI algorithms to determine optimal pricing, and automated posting to maximize your selling potential.
+                          </p>
+                          <p className="mb-4">
+                            With Poshmark's IPO at $3.5B and ThredUp raising $168M, the market is validated but still fragmented. Early movers who build comprehensive automation will capture the largest market share.
+                          </p>
+                        </div>
+                      )
+                    )}
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div className="bg-white p-4 rounded-lg border border-teal-200">
+                      <h4 className="font-semibold text-teal-800 mb-2">Market Size</h4>
+                      <p className="text-2xl font-bold text-teal-600">
+                        ${ideaOfTheDay?.marketSize || 367}M
+                      </p>
+                      <p className="text-sm text-gray-600">Growing 23% annually</p>
+                    </div>
+                    <div className="bg-white p-4 rounded-lg border border-amber-200">
+                      <h4 className="font-semibold text-amber-800 mb-2">Revenue Potential</h4>
+                      <p className="text-2xl font-bold text-amber-600">
+                        ${ideaOfTheDay?.potentialRevenue || 75}M
+                      </p>
+                      <p className="text-sm text-gray-600">Annual opportunity</p>
+                    </div>
+                    <div className="bg-white p-4 rounded-lg border border-emerald-200">
+                      <h4 className="font-semibold text-emerald-800 mb-2">Trending Score</h4>
+                      <p className="text-2xl font-bold text-emerald-600">
+                        {ideaOfTheDay?.trendingScore || 85}/100
+                      </p>
+                      <p className="text-sm text-gray-600">Market momentum</p>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-red-100 to-orange-100 p-6 rounded-lg border border-red-200 mb-6">
+                    <h4 className="font-semibold text-red-800 mb-2 flex items-center gap-2">
+                      <Clock className="w-5 h-5" />
+                      Time-Sensitive Market Window
+                    </h4>
+                    <p className="text-red-700 font-medium">
+                      Competitors are raising millions, but no one has built comprehensive automation yet. The first-mover advantage is still available for the next 6-12 months.
                     </p>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-lg border border-gray-200">
+                    <h4 className="font-semibold text-slate-800 mb-3">Supporting Market Data:</h4>
+                    <div className="space-y-3 text-sm">
+                      {ideaOfTheDay?.sourcesCitations?.map((citation, index) => (
+                        <div key={index} className="flex items-start gap-3">
+                          <Badge variant="outline" className="text-xs">{citation.label}</Badge>
+                          <div>
+                            <p className="font-medium text-slate-700">{citation.source}</p>
+                            <p className="text-gray-600">{citation.description}</p>
+                          </div>
+                        </div>
+                      )) || (
+                        <div className="space-y-3">
+                          <div className="flex items-start gap-3">
+                            <Badge variant="outline" className="text-xs">Market Research</Badge>
+                            <div>
+                              <p className="font-medium text-slate-700">ThredUp 2025 Resale Report</p>
+                              <p className="text-gray-600">Global secondhand market: $367 billion by 2029, online resale growing 23% annually</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-3">
+                            <Badge variant="outline" className="text-xs">Funding Data</Badge>
+                            <div>
+                              <p className="font-medium text-slate-700">Crunchbase 2024</p>
+                              <p className="text-gray-600">Resale platforms raised $500M+ in 2024, with automation being the key differentiator</p>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>

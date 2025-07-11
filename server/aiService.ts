@@ -54,18 +54,25 @@ interface AIIdeaResponse {
 export class AIService {
   async generateDailyIdea(): Promise<InsertIdea> {
     try {
-      const prompt = `Generate a comprehensive, realistic business idea for today's "Idea of the Day" feature. 
+      const prompt = `Generate a COMPELLING, URGENT business idea that creates immediate excitement and FOMO. This should make the reader think "I need to build this RIGHT NOW before someone else does!"
+
+      CRITICAL REQUIREMENTS for the description:
+      1. Start with "URGENT OPPORTUNITY:" or "BREAKING:" or "RIGHT NOW:"
+      2. Create immediate urgency with phrases like "market window closing", "competitors raising millions", "perfect timing"
+      3. Include specific recent events, funding rounds, or market shifts
+      4. Use exact numbers, growth rates, and market data
+      5. Reference specific competitor funding amounts and market gaps
+      6. Create urgency around market timing and competitive threats
+      7. Must be 3-4 compelling paragraphs that push the reader to act immediately
       
       The idea should be:
-      1. Innovative but achievable
-      2. Based on current market trends and real opportunities
-      3. Backed by realistic market data and analysis
-      4. Include specific competitor analysis with real company names
-      5. Have a detailed pricing strategy with actual market comparisons
+      - Based on current market trends and real opportunities
+      - Backed by realistic market data with specific numbers
+      - Include specific competitor analysis with real company names and funding amounts
+      - Have detailed pricing strategy with actual market comparisons
+      - Create urgency around market timing and competitive landscape
       
       Categories to consider: SaaS, E-commerce, HealthTech, FinTech, EdTech, AI/ML, Sustainability, Consumer Apps
-      
-      Please provide comprehensive data including market size, competition level (1-10), implementation difficulty (1-10), potential revenue, and trending score (1-100).
       
       For potential revenue, consider different revenue models:
       - Annual Recurring Revenue (ARR) potential for SaaS businesses
@@ -73,12 +80,12 @@ export class AIService {
       - Total market size for marketplace or platform businesses
       - Revenue per user/customer for service businesses
       
-      Include realistic citations that could be from sources like: McKinsey reports, Statista, PwC industry reports, Gartner studies, TechCrunch analysis, etc.
+      Include realistic citations from sources like: McKinsey reports, Statista, PwC industry reports, Gartner studies, Crunchbase funding data, etc.
       
       Respond with JSON in this exact format:
       {
         "title": "string",
-        "description": "detailed description of the business idea",
+        "description": "URGENT, compelling 3-4 paragraph description starting with 'URGENT OPPORTUNITY:' or 'BREAKING:' that creates immediate FOMO with specific market data, recent funding rounds, competitor gaps, and time-sensitive opportunities",
         "category": "string",
         "marketSize": number_in_millions,
         "competitionLevel": number_1_to_10,
