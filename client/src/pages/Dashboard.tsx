@@ -303,82 +303,106 @@ export default function Dashboard() {
 
             {/* Analysis Sections */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-              <a href="/market-analysis" className="block">
-                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+              <a href="/market-analysis" className="block group">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
                     <TrendingUp className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Market Analysis</h3>
                     <p className="text-xs text-gray-600">Comprehensive market intelligence</p>
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-xs text-gray-400">Learn more</span>
+                    </div>
                   </CardContent>
                 </Card>
               </a>
               
-              <a href="/pricing-strategy" className="block">
-                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+              <a href="/pricing-strategy" className="block group">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
                     <DollarSign className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Pricing Strategy</h3>
                     <p className="text-xs text-gray-600">Optimal pricing models</p>
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-xs text-gray-400">Learn more</span>
+                    </div>
                   </CardContent>
                 </Card>
               </a>
               
-              <a href="/market-timing" className="block">
-                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+              <a href="/market-timing" className="block group">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
                     <Clock className="w-8 h-8 text-amber-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Market Timing</h3>
                     <p className="text-xs text-gray-600">Perfect entry timing</p>
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-xs text-gray-400">Learn more</span>
+                    </div>
                   </CardContent>
                 </Card>
               </a>
               
-              <a href="/proof-signals" className="block">
-                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+              <a href="/proof-signals" className="block group">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
                     <CheckCircle className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Proof Signals</h3>
                     <p className="text-xs text-gray-600">Market validation evidence</p>
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-xs text-gray-400">Learn more</span>
+                    </div>
                   </CardContent>
                 </Card>
               </a>
               
-              <a href="/market-gap" className="block">
-                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+              <a href="/market-gap" className="block group">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
                     <Target className="w-8 h-8 text-orange-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Market Gap</h3>
                     <p className="text-xs text-gray-600">Opportunity identification</p>
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-xs text-gray-400">Learn more</span>
+                    </div>
                   </CardContent>
                 </Card>
               </a>
               
-              <a href="/execution-plan" className="block">
-                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+              <a href="/execution-plan" className="block group">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
                     <FileText className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Execution Plan</h3>
                     <p className="text-xs text-gray-600">Strategic roadmap</p>
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-xs text-gray-400">Learn more</span>
+                    </div>
                   </CardContent>
                 </Card>
               </a>
               
-              <a href="/founder-assessment" className="block">
-                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+              <a href="/founder-assessment" className="block group">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
                     <User className="w-8 h-8 text-amber-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Founder Assessment</h3>
                     <p className="text-xs text-gray-600">Capability evaluation</p>
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-xs text-gray-400">Learn more</span>
+                    </div>
                   </CardContent>
                 </Card>
               </a>
               
-              <a href="/community-signals" className="block">
-                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50">
+              <a href="/community-signals" className="block group">
+                <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
                     <Users className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Community Signals</h3>
                     <p className="text-xs text-gray-600">Social validation metrics</p>
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-xs text-gray-400">Learn more</span>
+                    </div>
                   </CardContent>
                 </Card>
               </a>
