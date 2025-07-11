@@ -448,7 +448,7 @@ export default function Dashboard() {
               </a>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.open('/trends', '_blank')}>
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
                 <CardContent className="p-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -477,7 +477,7 @@ export default function Dashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.open('/trends', '_blank')}>
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
                 <CardContent className="p-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -506,7 +506,7 @@ export default function Dashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.open('/trends', '_blank')}>
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
                 <CardContent className="p-4">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -558,32 +558,140 @@ export default function Dashboard() {
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-2xl font-bold text-slate-custom">Market Trends</h3>
-              <Button className="bg-teal-primary hover:bg-teal-secondary text-white">
+              <Button className="bg-teal-primary hover:bg-teal-secondary text-white" onClick={() => window.location.href = '/trends'}>
                 View Trends
               </Button>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="text-center">
-                <TrendChart data={aiTrendData} height={200} />
-                <h4 className="font-semibold text-slate-custom mb-2 mt-4">AI & Machine Learning</h4>
-                <p className="text-sm text-gray-600">Trending upward</p>
-              </div>
-              <div className="text-center">
-                <TrendChart data={aiTrendData} height={200} />
-                <h4 className="font-semibold text-slate-custom mb-2 mt-4">Blockchain & Web3</h4>
-                <p className="text-sm text-gray-600">Steady growth</p>
-              </div>
-              <div className="text-center">
-                <TrendChart data={aiTrendData} height={200} />
-                <h4 className="font-semibold text-slate-custom mb-2 mt-4">Remote Work Tools</h4>
-                <p className="text-sm text-gray-600">High demand</p>
-              </div>
-              <div className="text-center">
-                <TrendChart data={aiTrendData} height={200} />
-                <h4 className="font-semibold text-slate-custom mb-2 mt-4">Green Tech</h4>
-                <p className="text-sm text-gray-600">Rapid expansion</p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
+                <CardContent className="p-6">
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl">🌍</span>
+                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors">
+                          Climate Tech
+                        </h3>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Badge 
+                          variant="secondary" 
+                          className="bg-emerald-100 text-emerald-600 font-medium"
+                        >
+                          +423%
+                        </Badge>
+                        <ArrowUpRight className="w-4 h-4 text-emerald-600" />
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl font-bold text-teal-600">88.2</span>
+                      <div className="flex items-center gap-1 text-sm text-gray-500">
+                        <TrendingUp className="w-4 h-4" />
+                        <span>trending score</span>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-gray-50 p-3 rounded-lg">
+                      <p className="text-sm text-gray-700 font-medium">
+                        Build carbon tracking solutions for $2.1B market
+                      </p>
+                    </div>
+                    
+                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                      <span className="text-xs text-gray-500">Click for detailed analysis</span>
+                      <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
+                <CardContent className="p-6">
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl">🏢</span>
+                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors">
+                          Virtual Offices
+                        </h3>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Badge 
+                          variant="secondary" 
+                          className="bg-emerald-100 text-emerald-600 font-medium"
+                        >
+                          +673%
+                        </Badge>
+                        <ArrowUpRight className="w-4 h-4 text-emerald-600" />
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl font-bold text-teal-600">79.8</span>
+                      <div className="flex items-center gap-1 text-sm text-gray-500">
+                        <TrendingUp className="w-4 h-4" />
+                        <span>trending score</span>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-gray-50 p-3 rounded-lg">
+                      <p className="text-sm text-gray-700 font-medium">
+                        Remote work solutions reaching $16.4B market
+                      </p>
+                    </div>
+                    
+                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                      <span className="text-xs text-gray-500">Click for detailed analysis</span>
+                      <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
+                <CardContent className="p-6">
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="text-2xl">💊</span>
+                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors">
+                          Digital Health
+                        </h3>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Badge 
+                          variant="secondary" 
+                          className="bg-emerald-100 text-emerald-600 font-medium"
+                        >
+                          +298%
+                        </Badge>
+                        <ArrowUpRight className="w-4 h-4 text-emerald-600" />
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl font-bold text-teal-600">84.3</span>
+                      <div className="flex items-center gap-1 text-sm text-gray-500">
+                        <TrendingUp className="w-4 h-4" />
+                        <span>trending score</span>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-gray-50 p-3 rounded-lg">
+                      <p className="text-sm text-gray-700 font-medium">
+                        AI health diagnostics in $350B healthcare market
+                      </p>
+                    </div>
+                    
+                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+                      <span className="text-xs text-gray-500">Click for detailed analysis</span>
+                      <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </CardContent>
         </Card>
