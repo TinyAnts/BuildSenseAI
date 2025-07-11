@@ -54,16 +54,16 @@ interface AIIdeaResponse {
 export class AIService {
   async generateDailyIdea(): Promise<InsertIdea> {
     try {
-      const prompt = `Generate a COMPELLING, URGENT business idea that creates immediate excitement and FOMO. This should make the reader think "I need to build this RIGHT NOW before someone else does!"
+      const prompt = `Generate a COMPELLING business idea that creates excitement and market opportunity awareness. This should make the reader think "This is a great opportunity to explore!"
 
       CRITICAL REQUIREMENTS for the description:
-      1. Start with "URGENT OPPORTUNITY:" or "BREAKING:" or "RIGHT NOW:"
-      2. Create immediate urgency with phrases like "market window closing", "competitors raising millions", "perfect timing"
-      3. Include specific recent events, funding rounds, or market shifts
-      4. Use exact numbers, growth rates, and market data
-      5. Reference specific competitor funding amounts and market gaps
-      6. Create urgency around market timing and competitive threats
-      7. Must be 3-4 compelling paragraphs that push the reader to act immediately
+      1. Start with a strong market opportunity statement that emphasizes growth potential
+      2. Create interest with market trends, growth data, and emerging opportunities
+      3. Include specific recent market developments and industry shifts
+      4. Use exact numbers, growth rates, and market data to support the opportunity
+      5. Reference competitor landscape and market positioning opportunities
+      6. Emphasize market timing and growth potential without excessive urgency
+      7. Must be 3-4 compelling paragraphs that inform and inspire action
       
       The idea should be:
       - Based on current market trends and real opportunities
@@ -85,7 +85,7 @@ export class AIService {
       Respond with JSON in this exact format:
       {
         "title": "string",
-        "description": "URGENT, compelling 3-4 paragraph description starting with 'URGENT OPPORTUNITY:' or 'BREAKING:' that creates immediate FOMO with specific market data, recent funding rounds, competitor gaps, and time-sensitive opportunities",
+        "description": "Compelling 3-4 paragraph description that starts with a strong market opportunity statement, includes specific market data, recent industry developments, competitor landscape, and growth potential without excessive urgency",
         "category": "string",
         "marketSize": number_in_millions,
         "competitionLevel": number_1_to_10,
