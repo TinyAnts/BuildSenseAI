@@ -44,22 +44,28 @@ export function AuthProvider({ children }: AuthProviderProps) {
     // Check for existing session with server
     const checkSession = async () => {
       try {
+        console.log('Checking session...');
         const response = await fetch('/api/auth/me', {
           credentials: 'include',
         });
         
+        console.log('Session check response:', response.status, response.ok);
+        
         if (response.ok) {
           const userData = await response.json();
+          console.log('Session valid, user:', userData);
           setUser(userData);
           setIsAuthenticated(true);
           localStorage.setItem('user', JSON.stringify(userData));
         } else {
+          console.log('Session invalid, clearing data');
           // Clear any stale local storage
           localStorage.removeItem('user');
           setUser(null);
           setIsAuthenticated(false);
         }
       } catch (error) {
+        console.error('Session check error:', error);
         // If session check fails, clear local storage
         localStorage.removeItem('user');
         setUser(null);
@@ -72,6 +78,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   const login = async (username: string, password: string): Promise<boolean> => {
     try {
+      console.log('Attempting login for:', username);
       const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: {
@@ -81,8 +88,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
         credentials: 'include', // Include cookies for session management
       });
 
+      console.log('Login response:', response.status, response.ok);
+
       if (response.ok) {
         const userData = await response.json();
+        console.log('Login successful, user:', userData);
         setUser(userData);
         setIsAuthenticated(true);
         localStorage.setItem('user', JSON.stringify(userData));

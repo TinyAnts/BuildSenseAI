@@ -24,6 +24,8 @@ declare module 'express-session' {
 // Authentication middleware
 async function requireAuth(req: Request, res: Response, next: NextFunction) {
   try {
+    console.log('Session check:', req.session?.userId, 'Session ID:', req.sessionID);
+    
     if (!req.session?.userId) {
       return res.status(401).json({ error: "Authentication required" });
     }

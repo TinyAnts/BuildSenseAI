@@ -20,7 +20,7 @@ app.use(session({
   cookie: {
     secure: false, // Set to true in production with HTTPS
     maxAge: 24 * 60 * 60 * 1000, // 24 hours
-    httpOnly: true,
+    httpOnly: false, // Allow JavaScript access for better debugging
     sameSite: 'lax'
   }
 }));
