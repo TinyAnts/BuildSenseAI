@@ -1,9 +1,44 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { insertUserSchema, insertIdeaSchema, insertMarketDataSchema } from "@shared/schema";
 import { storage } from "./storage";
 import { aiService } from "./aiService";
 import bcrypt from "bcrypt";
+
+// Extend Express Request type to include user
+declare global {
+  namespace Express {
+    interface Request {
+      user?: any;
+    }
+  }
+}
+
+// Extend Express Session type
+declare module 'express-session' {
+  interface SessionData {
+    userId: number;
+  }
+}
+
+// Authentication middleware
+async function requireAuth(req: Request, res: Response, next: NextFunction) {
+  try {
+    if (!req.session?.userId) {
+      return res.status(401).json({ error: "Authentication required" });
+    }
+    
+    const user = await storage.getUser(req.session.userId);
+    if (!user) {
+      return res.status(401).json({ error: "Authentication required" });
+    }
+    
+    req.user = user;
+    next();
+  } catch (error) {
+    res.status(500).json({ error: "Internal server error" });
+  }
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Authentication routes
@@ -21,6 +56,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!isPasswordValid) {
         return res.status(401).json({ error: "Invalid credentials" });
       }
+      
+      // Set user in session
+      req.session.userId = user.id;
       
       // Remove password from response
       const { password: _, ...userWithoutPassword } = user;
@@ -49,12 +87,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const user = await storage.createUser(userToCreate);
       
+      // Set user in session
+      req.session.userId = user.id;
+      
       // Remove password from response
       const { password: _, ...userWithoutPassword } = user;
       res.json(userWithoutPassword);
     } catch (error) {
       res.status(400).json({ error: "Invalid user data" });
     }
+  });
+
+  // Logout route
+  app.post("/api/auth/logout", (req, res) => {
+    req.session.destroy((err) => {
+      if (err) {
+        return res.status(500).json({ error: "Could not log out" });
+      }
+      res.json({ message: "Logged out successfully" });
+    });
   });
 
   // User routes
@@ -174,7 +225,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // User validation routes
-  app.post("/api/validate-idea", async (req, res) => {
+  app.post("/api/validate-idea", requireAuth, async (req, res) => {
     try {
       if (!req.user) {
         return res.status(401).json({ error: "Authentication required" });
@@ -219,7 +270,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/user-validations", async (req, res) => {
+  app.get("/api/user-validations", requireAuth, async (req, res) => {
     try {
       if (!req.user) {
         return res.status(401).json({ error: "Authentication required" });
@@ -233,7 +284,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/user-validations/:id", async (req, res) => {
+  app.get("/api/user-validations/:id", requireAuth, async (req, res) => {
     try {
       if (!req.user) {
         return res.status(401).json({ error: "Authentication required" });
