@@ -218,10 +218,10 @@ export default function Pricing() {
                   <Button 
                     className={`w-full h-12 font-semibold ${
                       tier.popular 
-                        ? 'bg-teal-600 hover:bg-teal-700 text-white' 
+                        ? 'bg-teal-600 hover:bg-teal-700 text-white border-0' 
                         : tier.buttonVariant === 'outline' 
-                          ? 'border-2 border-teal-600 text-teal-600 hover:bg-teal-50' 
-                          : 'bg-gray-900 hover:bg-gray-800 text-white'
+                          ? 'bg-white border-2 border-teal-600 text-teal-600 hover:bg-teal-50 hover:text-teal-700' 
+                          : 'bg-gray-900 hover:bg-gray-800 text-white border-0'
                     }`}
                     variant={tier.buttonVariant as any}
                   >
@@ -396,7 +396,7 @@ export default function Pricing() {
                   <Button className="bg-white text-teal-600 hover:bg-gray-50 font-semibold px-10 py-4 h-auto rounded-full text-lg shadow-lg hover:shadow-xl transition-all">
                     Start Free Today
                   </Button>
-                  <Button variant="outline" className="border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm font-semibold px-10 py-4 h-auto rounded-full text-lg">
+                  <Button variant="ghost" className="border-2 border-white/30 text-white hover:bg-white/10 backdrop-blur-sm font-semibold px-10 py-4 h-auto rounded-full text-lg bg-transparent">
                     Try Hustle Pro Free
                   </Button>
                 </div>
