@@ -237,6 +237,13 @@ export default function IdeaAgent() {
       setCurrentValidation(data.validation);
       queryClient.invalidateQueries({ queryKey: ['/api/user-validations'] });
       setIdeaText("");
+      // Scroll to results
+      setTimeout(() => {
+        const resultsSection = document.getElementById('validation-results');
+        if (resultsSection) {
+          resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
     },
     onError: (error: any) => {
       console.error('Validation error:', error);
@@ -283,80 +290,14 @@ export default function IdeaAgent() {
           </div>
         )}
 
-        {/* Current validation result */}
+        {/* Current validation result - Display as main page card format */}
         {currentValidation && (
-          <Card className="border border-gray-100 shadow-sm mb-8">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <h2 className="text-2xl font-bold text-slate-custom mb-2">Validation Results</h2>
-                  <p className="text-gray-600">AI-powered analysis of your business idea</p>
-                </div>
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-emerald-primary mb-2">{currentValidation.overallScore}/10</div>
-                  <Badge className="bg-emerald-100 text-emerald-primary">
-                    {currentValidation.overallScore >= 8 ? 'Strong Potential' : 
-                     currentValidation.overallScore >= 6 ? 'Good Potential' : 
-                     'Needs Improvement'}
-                  </Badge>
-                </div>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="text-center p-4 bg-gray-50 rounded-lg">
-                  <Target className="w-8 h-8 text-emerald-primary mx-auto mb-2" />
-                  <h3 className="font-semibold text-slate-custom mb-1">Market Size</h3>
-                  <p className="text-sm text-gray-600">${currentValidation.marketSize}M</p>
-                </div>
-                <div className="text-center p-4 bg-gray-50 rounded-lg">
-                  <TrendingUp className="w-8 h-8 text-teal-primary mx-auto mb-2" />
-                  <h3 className="font-semibold text-slate-custom mb-1">Revenue Potential</h3>
-                  <p className="text-sm text-gray-600">${currentValidation.potentialRevenue}M</p>
-                </div>
-                <div className="text-center p-4 bg-gray-50 rounded-lg">
-                  <Clock className="w-8 h-8 text-amber-primary mx-auto mb-2" />
-                  <h3 className="font-semibold text-slate-custom mb-1">Competition</h3>
-                  <p className="text-sm text-gray-600">{currentValidation.competitionLevel}/10</p>
-                </div>
-              </div>
-              
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div>
-                  <h4 className="font-semibold text-slate-custom mb-2 flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-500" />
-                    Strengths
-                  </h4>
-                  <ul className="text-sm text-gray-600 space-y-1">
-                    {currentValidation.strengths.map((strength, index) => (
-                      <li key={index}>• {strength}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-slate-custom mb-2 flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 text-orange-500" />
-                    Concerns
-                  </h4>
-                  <ul className="text-sm text-gray-600 space-y-1">
-                    {currentValidation.concerns.map((concern, index) => (
-                      <li key={index}>• {concern}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-slate-custom mb-2 flex items-center gap-2">
-                    <Lightbulb className="w-4 h-4 text-blue-500" />
-                    Recommendations
-                  </h4>
-                  <ul className="text-sm text-gray-600 space-y-1">
-                    {currentValidation.recommendations.map((rec, index) => (
-                      <li key={index}>• {rec}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <div id="validation-results" className="mt-8">
+            <h2 className="text-2xl font-semibold mb-6 text-slate-800">Validation Results</h2>
+            <div className="grid gap-6">
+              <ValidationCard validation={currentValidation} />
+            </div>
+          </div>
         )}
 
         {/* Analysis Progress */}
@@ -387,15 +328,15 @@ export default function IdeaAgent() {
 
         {/* Results are now shown via currentValidation above */}
 
-        {/* Recent Analyses */}
-        <Card className="border border-gray-100 shadow-sm">
-          <CardContent className="p-6">
+        {/* Recent Activity */}
+        {userValidations.length > 0 && (
+          <div className="mt-8">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="text-xl font-bold text-slate-custom">Recent Analyses</h3>
+                <h2 className="text-2xl font-semibold text-slate-800">Recent Activity</h2>
                 <p className="text-gray-600">Your validated business ideas</p>
               </div>
-              <Badge className="bg-blue-100 text-blue-primary">
+              <Badge className="bg-blue-100 text-blue-600">
                 {user ? `${user.validationsUsed}/${user.validationsLimit} Used` : '0/0 Used'}
               </Badge>
             </div>
@@ -407,34 +348,16 @@ export default function IdeaAgent() {
                   <div className="h-3 bg-gray-200 rounded w-2/3 mb-2"></div>
                   <div className="h-2 bg-gray-200 rounded w-1/3"></div>
                 </div>
-                <div className="border border-gray-200 rounded-lg p-4 animate-pulse">
-                  <div className="h-4 bg-gray-200 rounded mb-2"></div>
-                  <div className="h-3 bg-gray-200 rounded w-2/3 mb-2"></div>
-                  <div className="h-2 bg-gray-200 rounded w-1/3"></div>
-                </div>
-              </div>
-            ) : userValidations.length > 0 ? (
-              <div className="space-y-4">
-                {userValidations.slice(0, 3).map((validation) => (
-                  <ValidationCard key={validation.id} validation={validation} />
-                ))}
-                {userValidations.length > 3 && (
-                  <div className="text-center pt-4">
-                    <Button variant="outline" className="text-teal-primary border-teal-primary hover:bg-teal-50">
-                      View All {userValidations.length} Validations
-                    </Button>
-                  </div>
-                )}
               </div>
             ) : (
-              <div className="text-center py-12 text-gray-500">
-                <Brain className="w-16 h-16 mx-auto mb-4 text-gray-300" />
-                <p className="text-lg mb-2">No ideas validated yet</p>
-                <p className="text-sm">Start by describing your business idea above and click "Analyze Idea"</p>
+              <div className="grid gap-4">
+                {userValidations.map((validation) => (
+                  <ValidationCard key={validation.id} validation={validation} />
+                ))}
               </div>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        )}
       </div>
     </div>
   );
