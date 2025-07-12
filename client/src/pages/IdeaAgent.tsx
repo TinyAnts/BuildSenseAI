@@ -49,7 +49,7 @@ function IdeaInputSection({ ideaText, setIdeaText, handleAnalyze, validationMuta
   const inputSectionContent = (
     <Card className="border border-gray-100 shadow-sm mb-8">
       <CardContent className="p-6">
-        <h2 className="text-2xl font-bold text-slate-custom mb-4">Validate Your Business Idea</h2>
+        <h2 className="text-2xl font-bold text-slate-custom mb-4">Should I build this app?</h2>
         <p className="text-gray-600 mb-6">
           Describe your business idea and get comprehensive AI-powered analysis including market timing, 
           competition assessment, and strategic recommendations.
@@ -265,7 +265,7 @@ export default function IdeaAgent() {
               <Brain className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-bold">Idea Agent</h1>
+              <h1 className="text-4xl font-bold">Should I build this app?</h1>
               <p className="text-emerald-100 text-lg">
                 AI-powered business idea validation and analysis
               </p>

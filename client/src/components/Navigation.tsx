@@ -65,7 +65,7 @@ export default function Navigation() {
                   : 'text-slate-600 hover:text-teal-600'
               }`}
             >
-              Idea Agent
+              Should I build this app?
             </Link>
             <Link 
               href="/pricing" 
@@ -187,7 +187,7 @@ export default function Navigation() {
                 }`}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                Idea Agent
+                Should I build this app?
               </Link>
               <Link 
                 href="/pricing" 

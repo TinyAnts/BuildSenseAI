@@ -93,7 +93,7 @@ export default function ValidationDetail() {
             <p className="text-gray-600 mb-8">The validation you're looking for doesn't exist or you don't have access to it.</p>
             <Button onClick={() => navigate('/idea-agent')} className="bg-teal-600 hover:bg-teal-700">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Idea Agent
+              Back to Should I build this app?
             </Button>
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function ValidationDetail() {
             className="mb-4 text-teal-600 hover:text-teal-700"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Idea Agent
+            Back to Should I build this app?
           </Button>
           
           <div className="flex items-center justify-between">
