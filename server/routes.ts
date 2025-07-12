@@ -25,6 +25,7 @@ declare module 'express-session' {
 async function requireAuth(req: Request, res: Response, next: NextFunction) {
   try {
     console.log('Session check:', req.session?.userId, 'Session ID:', req.sessionID);
+    console.log('Request headers:', req.headers.cookie);
     
     if (!req.session?.userId) {
       return res.status(401).json({ error: "Authentication required" });
@@ -61,6 +62,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Set user in session
       req.session.userId = user.id;
+      
+      // Save session explicitly
+      req.session.save((err) => {
+        if (err) {
+          console.error('Session save error:', err);
+        } else {
+          console.log('Session saved successfully for user:', user.id);
+        }
+      });
       
       // Remove password from response
       const { password: _, ...userWithoutPassword } = user;

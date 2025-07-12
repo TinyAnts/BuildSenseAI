@@ -96,6 +96,22 @@ export function AuthProvider({ children }: AuthProviderProps) {
         setUser(userData);
         setIsAuthenticated(true);
         localStorage.setItem('user', JSON.stringify(userData));
+        
+        // Wait a bit for session to be established, then verify
+        setTimeout(async () => {
+          try {
+            const verifyResponse = await fetch('/api/auth/me', {
+              credentials: 'include',
+            });
+            console.log('Session verification after login:', verifyResponse.status, verifyResponse.ok);
+            if (!verifyResponse.ok) {
+              console.warn('Session not established properly after login');
+            }
+          } catch (err) {
+            console.error('Session verification error:', err);
+          }
+        }, 100);
+        
         return true;
       }
       return false;

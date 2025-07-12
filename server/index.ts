@@ -17,11 +17,14 @@ app.use(session({
   store: new MemoryStoreSession({
     checkPeriod: 86400000 // prune expired entries every 24h
   }),
+  name: 'connect.sid', // Explicitly set session name
   cookie: {
     secure: false, // Set to true in production with HTTPS
     maxAge: 24 * 60 * 60 * 1000, // 24 hours
     httpOnly: false, // Allow JavaScript access for better debugging
-    sameSite: 'lax'
+    sameSite: 'lax',
+    domain: undefined, // Let browser handle domain
+    path: '/' // Ensure cookie is sent for all paths
   }
 }));
 
