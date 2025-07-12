@@ -21,6 +21,9 @@ import MarketGap from "@/pages/MarketGap";
 import ExecutionPlan from "@/pages/ExecutionPlan";
 import FounderAssessment from "@/pages/FounderAssessment";
 import CommunitySignals from "@/pages/CommunitySignals";
+import Blog from "@/pages/Blog";
+import BlogPost from "@/pages/BlogPost";
+import AccountSettings from "@/pages/AccountSettings";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -45,6 +48,9 @@ function Router() {
           <Route path="/execution-plan" component={ExecutionPlan} />
           <Route path="/founder-assessment" component={FounderAssessment} />
           <Route path="/community-signals" component={CommunitySignals} />
+          <Route path="/blog" component={Blog} />
+          <Route path="/blog/:slug" component={BlogPost} />
+          <Route path="/account-settings" component={AccountSettings} />
           <Route component={NotFound} />
         </Switch>
       </main>

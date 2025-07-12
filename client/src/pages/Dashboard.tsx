@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { dashboardMetrics, categoryChartData, trendChartData } from "@/lib/chartData";
 import Citations from "@/components/Citations";
+import EmailCapture from "@/components/EmailCapture";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { type Idea } from "@shared/schema";
@@ -610,6 +611,11 @@ export default function Dashboard() {
             </div>
           </CardContent>
         </Card>
+      </div>
+
+      {/* Email Capture for Newsletter */}
+      <div className="max-w-6xl mx-auto p-8">
+        <EmailCapture source="dashboard" className="mb-8" />
       </div>
 
       {/* Trending Topics Section */}

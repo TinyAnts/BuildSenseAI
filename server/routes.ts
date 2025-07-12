@@ -1,8 +1,9 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
-import { insertUserSchema, insertIdeaSchema, insertMarketDataSchema } from "@shared/schema";
+import { insertUserSchema, insertIdeaSchema, insertMarketDataSchema, insertBlogPostSchema, insertEmailSubscriberSchema } from "@shared/schema";
 import { storage } from "./storage";
 import { aiService } from "./aiService";
+import { blogService } from "./blogService";
 import bcrypt from "bcrypt";
 
 // Extend Express Request type to include user
@@ -347,6 +348,173 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error analyzing trend:", error);
       res.status(500).json({ error: "Failed to analyze trend" });
+    }
+  });
+
+  // Blog API routes
+  app.get("/api/blog", async (req, res) => {
+    try {
+      const posts = await blogService.getBlogPosts();
+      res.json(posts);
+    } catch (error) {
+      console.error("Error fetching blog posts:", error);
+      res.status(500).json({ error: "Failed to fetch blog posts" });
+    }
+  });
+
+  app.get("/api/blog/:id", async (req, res) => {
+    try {
+      const postId = parseInt(req.params.id);
+      const post = await blogService.getBlogPost(postId);
+      
+      if (!post) {
+        return res.status(404).json({ error: "Blog post not found" });
+      }
+      
+      res.json(post);
+    } catch (error) {
+      console.error("Error fetching blog post:", error);
+      res.status(500).json({ error: "Failed to fetch blog post" });
+    }
+  });
+
+  app.get("/api/blog/slug/:slug", async (req, res) => {
+    try {
+      const slug = req.params.slug;
+      const post = await blogService.getBlogPostBySlug(slug);
+      
+      if (!post) {
+        return res.status(404).json({ error: "Blog post not found" });
+      }
+      
+      res.json(post);
+    } catch (error) {
+      console.error("Error fetching blog post:", error);
+      res.status(500).json({ error: "Failed to fetch blog post" });
+    }
+  });
+
+  app.post("/api/blog/generate", async (req, res) => {
+    try {
+      const { count = 10 } = req.body;
+      await blogService.generateMultipleBlogPosts(count);
+      res.json({ success: true, message: `Generated ${count} blog posts` });
+    } catch (error) {
+      console.error("Error generating blog posts:", error);
+      res.status(500).json({ error: "Failed to generate blog posts" });
+    }
+  });
+
+  // Email subscription API
+  app.post("/api/email-subscribe", async (req, res) => {
+    try {
+      const { email, source = "website" } = req.body;
+      
+      if (!email) {
+        return res.status(400).json({ error: "Email is required" });
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return res.status(400).json({ error: "Invalid email format" });
+      }
+
+      // Check if email already exists
+      const existingSubscriber = await storage.getEmailSubscriber(email);
+      if (existingSubscriber) {
+        if (existingSubscriber.subscribed) {
+          return res.status(400).json({ error: "Email already subscribed" });
+        } else {
+          // Resubscribe existing email
+          await storage.updateEmailSubscriber(existingSubscriber.id, { subscribed: true });
+          return res.json({ success: true, message: "Successfully resubscribed" });
+        }
+      }
+
+      // Create new subscriber
+      const subscriber = await storage.createEmailSubscriber({
+        email,
+        source,
+        subscribed: true
+      });
+
+      res.json({ success: true, message: "Successfully subscribed", subscriber });
+    } catch (error) {
+      console.error("Error subscribing email:", error);
+      res.status(500).json({ error: "Failed to subscribe email" });
+    }
+  });
+
+  // User account management API
+  app.put("/api/user/profile", requireAuth, async (req, res) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { username, email } = req.body;
+      const updates: any = {};
+
+      if (username && username !== req.user.username) {
+        // Check if username is already taken
+        const existingUser = await storage.getUserByUsername(username);
+        if (existingUser && existingUser.id !== req.user.id) {
+          return res.status(400).json({ error: "Username already taken" });
+        }
+        updates.username = username;
+      }
+
+      if (email && email !== req.user.email) {
+        // For now, skip email uniqueness check - can be added later if needed
+        updates.email = email;
+      }
+
+      if (Object.keys(updates).length === 0) {
+        return res.status(400).json({ error: "No updates provided" });
+      }
+
+      const updatedUser = await storage.updateUser(req.user.id, updates);
+      const { password: _, ...userWithoutPassword } = updatedUser;
+      
+      res.json({ success: true, user: userWithoutPassword });
+    } catch (error) {
+      console.error("Error updating profile:", error);
+      res.status(500).json({ error: "Failed to update profile" });
+    }
+  });
+
+  app.put("/api/user/password", requireAuth, async (req, res) => {
+    try {
+      if (!req.user) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { currentPassword, newPassword } = req.body;
+      
+      if (!currentPassword || !newPassword) {
+        return res.status(400).json({ error: "Current password and new password are required" });
+      }
+
+      if (newPassword.length < 6) {
+        return res.status(400).json({ error: "New password must be at least 6 characters long" });
+      }
+
+      // Verify current password
+      const isCurrentPasswordValid = await bcrypt.compare(currentPassword, req.user.password);
+      if (!isCurrentPasswordValid) {
+        return res.status(400).json({ error: "Current password is incorrect" });
+      }
+
+      // Hash new password
+      const hashedNewPassword = await bcrypt.hash(newPassword, 10);
+      
+      // Update password
+      await storage.updateUser(req.user.id, { password: hashedNewPassword });
+      
+      res.json({ success: true, message: "Password updated successfully" });
+    } catch (error) {
+      console.error("Error updating password:", error);
+      res.status(500).json({ error: "Failed to update password" });
     }
   });
 

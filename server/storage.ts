@@ -1,4 +1,4 @@
-import { users, ideas, marketData, userValidations, type User, type InsertUser, type Idea, type InsertIdea, type MarketData, type InsertMarketData, type UserValidation, type InsertUserValidation } from "@shared/schema";
+import { users, ideas, marketData, userValidations, blogPosts, emailSubscribers, type User, type InsertUser, type Idea, type InsertIdea, type MarketData, type InsertMarketData, type UserValidation, type InsertUserValidation, type BlogPost, type InsertBlogPost, type EmailSubscriber, type InsertEmailSubscriber } from "@shared/schema";
 import { db } from "./db";
 import { eq, sql, desc } from "drizzle-orm";
 
@@ -6,6 +6,7 @@ export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUser(id: number, updates: Partial<InsertUser>): Promise<User>;
   getIdea(id: number): Promise<Idea | undefined>;
   getIdeas(): Promise<Idea[]>;
   createIdea(idea: InsertIdea): Promise<Idea>;
@@ -17,6 +18,17 @@ export interface IStorage {
   getUserValidations(userId: number): Promise<UserValidation[]>;
   getUserValidation(id: number): Promise<UserValidation | undefined>;
   updateUserValidationsUsed(userId: number): Promise<void>;
+  // Blog functionality
+  getBlogPosts(): Promise<BlogPost[]>;
+  getBlogPost(id: number): Promise<BlogPost | undefined>;
+  getBlogPostBySlug(slug: string): Promise<BlogPost | undefined>;
+  createBlogPost(post: InsertBlogPost): Promise<BlogPost>;
+  updateBlogPost(id: number, updates: Partial<InsertBlogPost>): Promise<BlogPost>;
+  // Email subscriber functionality
+  getEmailSubscribers(): Promise<EmailSubscriber[]>;
+  getEmailSubscriber(email: string): Promise<EmailSubscriber | undefined>;
+  createEmailSubscriber(subscriber: InsertEmailSubscriber): Promise<EmailSubscriber>;
+  updateEmailSubscriber(id: number, updates: Partial<InsertEmailSubscriber>): Promise<EmailSubscriber>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -132,6 +144,74 @@ export class DatabaseStorage implements IStorage {
         updatedAt: new Date()
       })
       .where(eq(users.id, userId));
+  }
+
+  async updateUser(id: number, updates: Partial<InsertUser>): Promise<User> {
+    const [user] = await db
+      .update(users)
+      .set(updates)
+      .where(eq(users.id, id))
+      .returning();
+    return user;
+  }
+
+  // Blog functionality
+  async getBlogPosts(): Promise<BlogPost[]> {
+    return await db.select().from(blogPosts).where(eq(blogPosts.published, true)).orderBy(desc(blogPosts.createdAt));
+  }
+
+  async getBlogPost(id: number): Promise<BlogPost | undefined> {
+    const [post] = await db.select().from(blogPosts).where(eq(blogPosts.id, id));
+    return post || undefined;
+  }
+
+  async getBlogPostBySlug(slug: string): Promise<BlogPost | undefined> {
+    const [post] = await db.select().from(blogPosts).where(eq(blogPosts.slug, slug));
+    return post || undefined;
+  }
+
+  async createBlogPost(insertPost: InsertBlogPost): Promise<BlogPost> {
+    const [post] = await db
+      .insert(blogPosts)
+      .values(insertPost)
+      .returning();
+    return post;
+  }
+
+  async updateBlogPost(id: number, updates: Partial<InsertBlogPost>): Promise<BlogPost> {
+    const [post] = await db
+      .update(blogPosts)
+      .set(updates)
+      .where(eq(blogPosts.id, id))
+      .returning();
+    return post;
+  }
+
+  // Email subscriber functionality
+  async getEmailSubscribers(): Promise<EmailSubscriber[]> {
+    return await db.select().from(emailSubscribers).where(eq(emailSubscribers.subscribed, true));
+  }
+
+  async getEmailSubscriber(email: string): Promise<EmailSubscriber | undefined> {
+    const [subscriber] = await db.select().from(emailSubscribers).where(eq(emailSubscribers.email, email));
+    return subscriber || undefined;
+  }
+
+  async createEmailSubscriber(insertSubscriber: InsertEmailSubscriber): Promise<EmailSubscriber> {
+    const [subscriber] = await db
+      .insert(emailSubscribers)
+      .values(insertSubscriber)
+      .returning();
+    return subscriber;
+  }
+
+  async updateEmailSubscriber(id: number, updates: Partial<InsertEmailSubscriber>): Promise<EmailSubscriber> {
+    const [subscriber] = await db
+      .update(emailSubscribers)
+      .set(updates)
+      .where(eq(emailSubscribers.id, id))
+      .returning();
+    return subscriber;
   }
 }
 

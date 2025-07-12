@@ -68,6 +68,16 @@ export default function Navigation() {
               Should I build this app?
             </Link>
             <Link 
+              href="/blog" 
+              className={`text-sm font-medium transition-colors duration-200 ${
+                location.startsWith('/blog') 
+                  ? 'text-teal-600 border-b-2 border-teal-600 pb-4' 
+                  : 'text-slate-600 hover:text-teal-600'
+              }`}
+            >
+              Blog
+            </Link>
+            <Link 
               href="/pricing" 
               className={`text-sm font-medium transition-colors duration-200 ${
                 location.startsWith('/pricing') 
@@ -101,6 +111,10 @@ export default function Navigation() {
                       <span>{user.validationsLimit - user.validationsUsed} validations left</span>
                     </DropdownMenuItem>
                   )}
+                  <DropdownMenuItem onClick={() => window.location.href = '/account-settings'} className="text-sm">
+                    <User className="w-4 h-4 mr-2" />
+                    Account Settings
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={logout} className="text-red-600">
                     <LogOut className="w-4 h-4 mr-2" />
                     Logout

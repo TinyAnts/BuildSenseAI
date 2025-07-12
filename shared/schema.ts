@@ -77,6 +77,30 @@ export const userValidations = pgTable("user_validations", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+export const blogPosts = pgTable("blog_posts", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  slug: text("slug").notNull().unique(),
+  content: text("content").notNull(),
+  excerpt: text("excerpt").notNull(),
+  metaDescription: text("meta_description").notNull(),
+  tags: text("tags").array(),
+  category: text("category").notNull(),
+  aiGenerated: boolean("ai_generated").default(true),
+  published: boolean("published").default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const emailSubscribers = pgTable("email_subscribers", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  subscribed: boolean("subscribed").default(true),
+  source: text("source").notNull().default("website"), // website, newsletter, etc.
+  subscribedAt: timestamp("subscribed_at").defaultNow(),
+  unsubscribedAt: timestamp("unsubscribed_at"),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -142,6 +166,24 @@ export const insertUserValidationSchema = createInsertSchema(userValidations).pi
   validationStatus: true,
 });
 
+export const insertBlogPostSchema = createInsertSchema(blogPosts).pick({
+  title: true,
+  slug: true,
+  content: true,
+  excerpt: true,
+  metaDescription: true,
+  tags: true,
+  category: true,
+  aiGenerated: true,
+  published: true,
+});
+
+export const insertEmailSubscriberSchema = createInsertSchema(emailSubscribers).pick({
+  email: true,
+  subscribed: true,
+  source: true,
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type InsertIdea = z.infer<typeof insertIdeaSchema>;
@@ -150,3 +192,7 @@ export type InsertMarketData = z.infer<typeof insertMarketDataSchema>;
 export type MarketData = typeof marketData.$inferSelect;
 export type InsertUserValidation = z.infer<typeof insertUserValidationSchema>;
 export type UserValidation = typeof userValidations.$inferSelect;
+export type InsertBlogPost = z.infer<typeof insertBlogPostSchema>;
+export type BlogPost = typeof blogPosts.$inferSelect;
+export type InsertEmailSubscriber = z.infer<typeof insertEmailSubscriberSchema>;
+export type EmailSubscriber = typeof emailSubscribers.$inferSelect;
