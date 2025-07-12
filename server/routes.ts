@@ -98,6 +98,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Session check route
+  app.get("/api/auth/me", requireAuth, async (req, res) => {
+    try {
+      const user = await storage.getUser(req.user.id);
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+      
+      // Remove password from response
+      const { password: _, ...userWithoutPassword } = user;
+      res.json(userWithoutPassword);
+    } catch (error) {
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
   // Logout route
   app.post("/api/auth/logout", (req, res) => {
     req.session.destroy((err) => {
