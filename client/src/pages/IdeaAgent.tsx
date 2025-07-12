@@ -230,11 +230,8 @@ export default function IdeaAgent() {
   // Validation mutation
   const validationMutation = useMutation({
     mutationFn: async (ideaText: string) => {
-      return await apiRequest('/api/validate-idea', {
-        method: 'POST',
-        body: JSON.stringify({ ideaText }),
-        headers: { 'Content-Type': 'application/json' },
-      });
+      const response = await apiRequest('POST', '/api/validate-idea', { ideaText });
+      return await response.json();
     },
     onSuccess: (data) => {
       setCurrentValidation(data.validation);
