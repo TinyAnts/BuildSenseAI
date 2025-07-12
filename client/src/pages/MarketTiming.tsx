@@ -194,8 +194,7 @@ export default function MarketTiming() {
                       <h3 className="font-semibold text-slate-custom">{factor.category}</h3>
                     </div>
                     <Badge 
-                      variant="secondary" 
-                      className={`${factor.color} ${factor.score >= 8 ? 'bg-emerald-100' : factor.score >= 6 ? 'bg-amber-100' : 'bg-red-100'}`}
+                      className={`${factor.score >= 8 ? 'bg-emerald-100 text-emerald-700' : factor.score >= 6 ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700'}`}
                     >
                       {factor.score}/10
                     </Badge>

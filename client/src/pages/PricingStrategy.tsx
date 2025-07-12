@@ -128,7 +128,7 @@ export default function Pricing() {
                 <CardContent className="p-6">
                   {tier.popular && (
                     <div className="text-center mb-4">
-                      <Badge className="bg-teal-primary text-white">
+                      <Badge className="bg-teal-600 text-white">
                         <Star className="w-3 h-3 mr-1" />
                         Most Popular
                       </Badge>

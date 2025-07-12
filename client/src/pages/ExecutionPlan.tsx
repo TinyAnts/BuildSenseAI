@@ -221,7 +221,7 @@ export default function ExecutionPlan() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="font-semibold text-slate-custom">{channel.channel}</h3>
-                      <Badge variant="secondary" className="text-emerald-primary">
+                      <Badge className="bg-emerald-100 text-emerald-700">
                         {channel.expectedConversion}
                       </Badge>
                     </div>
@@ -254,7 +254,7 @@ export default function ExecutionPlan() {
               {developmentTimeline.map((phase, index) => (
                 <div key={index} className="relative">
                   <div className="flex items-start gap-4">
-                    <div className="w-8 h-8 bg-teal-primary rounded-full flex items-center justify-center text-white font-bold text-sm">
+                    <div className="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
                       {index + 1}
                     </div>
                     <div className="flex-1">
@@ -262,7 +262,7 @@ export default function ExecutionPlan() {
                         <h3 className="font-semibold text-slate-custom">{phase.phase}</h3>
                         <div className="flex items-center gap-4">
                           <Badge variant="outline">{phase.duration}</Badge>
-                          <Badge className="bg-amber-100 text-amber-primary">{phase.budget}</Badge>
+                          <Badge className="bg-amber-100 text-amber-700">{phase.budget}</Badge>
                         </div>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
@@ -295,7 +295,7 @@ export default function ExecutionPlan() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-semibold text-slate-custom">{resource.role}</h3>
-                      <Badge variant="secondary" className="text-teal-primary">
+                      <Badge className="bg-teal-100 text-teal-700">
                         {resource.count}
                       </Badge>
                     </div>
@@ -315,7 +315,7 @@ export default function ExecutionPlan() {
             <div className="space-y-3">
               {nextSteps.map((step, index) => (
                 <div key={index} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                  <div className="w-6 h-6 bg-teal-primary rounded-full flex items-center justify-center text-white font-bold text-xs">
+                  <div className="w-6 h-6 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold text-xs">
                     {index + 1}
                   </div>
                   <span className="text-sm text-gray-600">{step}</span>
