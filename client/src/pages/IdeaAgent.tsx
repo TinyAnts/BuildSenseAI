@@ -25,12 +25,89 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { UserValidation } from "@shared/schema";
 import { useLocation } from "wouter";
+import { AuthModal } from "@/components/AuthModal";
 
 // All mock data removed - using real API data now
 
 // Define the card component for displaying validation results
 interface ValidationCardProps {
   validation: UserValidation;
+}
+
+interface IdeaInputSectionProps {
+  ideaText: string;
+  setIdeaText: (text: string) => void;
+  handleAnalyze: () => void;
+  validationMutation: any;
+  isAuthenticated: boolean;
+}
+
+function IdeaInputSection({ ideaText, setIdeaText, handleAnalyze, validationMutation, isAuthenticated }: IdeaInputSectionProps) {
+  const { user } = useAuth();
+  const canAccess = isAuthenticated && user && user.subscriptionTier !== 'free';
+
+  const inputSectionContent = (
+    <Card className="border border-gray-100 shadow-sm mb-8">
+      <CardContent className="p-6">
+        <h2 className="text-2xl font-bold text-slate-custom mb-4">Validate Your Business Idea</h2>
+        <p className="text-gray-600 mb-6">
+          Describe your business idea and get comprehensive AI-powered analysis including market timing, 
+          competition assessment, and strategic recommendations.
+        </p>
+        
+        <div className="space-y-4">
+          <Textarea
+            placeholder="Describe your business idea in detail. Include the problem you're solving, your proposed solution, target market, and any unique features or advantages..."
+            value={ideaText}
+            onChange={(e) => setIdeaText(e.target.value)}
+            className="min-h-32 resize-none"
+          />
+          
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <span className="text-sm text-gray-500">
+                {ideaText.length}/2000 characters
+              </span>
+              {ideaText.length > 50 && (
+                <Badge className="bg-emerald-100 text-emerald-primary">
+                  Ready for analysis
+                </Badge>
+              )}
+            </div>
+            
+            <Button 
+              onClick={handleAnalyze}
+              disabled={ideaText.length < 50 || validationMutation.isPending || !canAccess}
+              className="bg-teal-primary hover:bg-teal-secondary text-white"
+            >
+              {validationMutation.isPending ? (
+                <>
+                  <Brain className="w-4 h-4 mr-2 animate-spin" />
+                  Analyzing...
+                </>
+              ) : (
+                <>
+                  <Send className="w-4 h-4 mr-2" />
+                  Analyze Idea
+                </>
+              )}
+            </Button>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+
+  // Wrap with AuthModal if user doesn't have access
+  if (!canAccess) {
+    return (
+      <AuthModal defaultTab="signup">
+        {inputSectionContent}
+      </AuthModal>
+    );
+  }
+
+  return inputSectionContent;
 }
 
 function ValidationCard({ validation }: ValidationCardProps) {
@@ -195,61 +272,19 @@ export default function IdeaAgent() {
 
       <div className="max-w-6xl mx-auto p-8">
         {/* Idea Input Section */}
-        <Card className="border border-gray-100 shadow-sm mb-8">
-          <CardContent className="p-6">
-            <h2 className="text-2xl font-bold text-slate-custom mb-4">Validate Your Business Idea</h2>
-            <p className="text-gray-600 mb-6">
-              Describe your business idea and get comprehensive AI-powered analysis including market timing, 
-              competition assessment, and strategic recommendations.
-            </p>
+        <IdeaInputSection 
+          ideaText={ideaText}
+          setIdeaText={setIdeaText}
+          handleAnalyze={handleAnalyze}
+          validationMutation={validationMutation}
+          isAuthenticated={isAuthenticated}
+        />
             
-            <div className="space-y-4">
-              <Textarea
-                placeholder="Describe your business idea in detail. Include the problem you're solving, your proposed solution, target market, and any unique features or advantages..."
-                value={ideaText}
-                onChange={(e) => setIdeaText(e.target.value)}
-                className="min-h-32 resize-none"
-              />
-              
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <span className="text-sm text-gray-500">
-                    {ideaText.length}/2000 characters
-                  </span>
-                  {ideaText.length > 50 && (
-                    <Badge className="bg-emerald-100 text-emerald-primary">
-                      Ready for analysis
-                    </Badge>
-                  )}
-                </div>
-                
-                <Button 
-                  onClick={handleAnalyze}
-                  disabled={ideaText.length < 50 || validationMutation.isPending || !isAuthenticated}
-                  className="bg-teal-primary hover:bg-teal-secondary text-white"
-                >
-                  {validationMutation.isPending ? (
-                    <>
-                      <Brain className="w-4 h-4 mr-2 animate-spin" />
-                      Analyzing...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4 mr-2" />
-                      Analyze Idea
-                    </>
-                  )}
-                </Button>
-              </div>
-            </div>
-            
-            {validationMutation.error && (
-              <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded text-sm text-red-600">
-                {validationMutation.error.message}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        {validationMutation.error && (
+          <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded text-sm text-red-600">
+            {validationMutation.error.message}
+          </div>
+        )}
 
         {/* Current validation result */}
         {currentValidation && (

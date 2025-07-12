@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { insertUserSchema, insertIdeaSchema, insertMarketDataSchema } from "@shared/schema";
 import { storage } from "./storage";
 import { aiService } from "./aiService";
+import bcrypt from "bcrypt";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Authentication routes
@@ -11,7 +12,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { username, password } = req.body;
       const user = await storage.getUserByUsername(username);
       
-      if (!user || user.password !== password) {
+      if (!user) {
+        return res.status(401).json({ error: "Invalid credentials" });
+      }
+      
+      // Compare password with hashed password
+      const isPasswordValid = await bcrypt.compare(password, user.password);
+      if (!isPasswordValid) {
         return res.status(401).json({ error: "Invalid credentials" });
       }
       
@@ -33,7 +40,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(409).json({ error: "Username already exists" });
       }
       
-      const user = await storage.createUser(validatedData);
+      // Hash password before storing
+      const hashedPassword = await bcrypt.hash(validatedData.password, 10);
+      const userToCreate = {
+        ...validatedData,
+        password: hashedPassword,
+      };
+      
+      const user = await storage.createUser(userToCreate);
       
       // Remove password from response
       const { password: _, ...userWithoutPassword } = user;
