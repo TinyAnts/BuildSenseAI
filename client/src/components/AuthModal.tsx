@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/contexts/AuthContext';
-import { Zap, Mail, User, Lock } from 'lucide-react';
+import { Zap, Mail, User, Lock, X } from 'lucide-react';
 
 interface AuthModalProps {
   children: React.ReactNode;
@@ -23,32 +23,44 @@ export function AuthModal({ children, defaultTab = 'login' }: AuthModalProps) {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     setIsLoading(true);
     setError('');
 
-    const success = await login(loginData.username, loginData.password);
-    if (success) {
-      setIsOpen(false);
-      setLoginData({ username: '', password: '' });
-    } else {
-      setError('Invalid username or password');
+    try {
+      const success = await login(loginData.username, loginData.password);
+      if (success) {
+        setIsOpen(false);
+        setLoginData({ username: '', password: '' });
+      } else {
+        setError('Invalid username or password');
+      }
+    } catch (error) {
+      setError('Login failed. Please try again.');
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     setIsLoading(true);
     setError('');
 
-    const success = await signup(signupData.username, signupData.email, signupData.password);
-    if (success) {
-      setIsOpen(false);
-      setSignupData({ username: '', email: '', password: '' });
-    } else {
+    try {
+      const success = await signup(signupData.username, signupData.email, signupData.password);
+      if (success) {
+        setIsOpen(false);
+        setSignupData({ username: '', email: '', password: '' });
+      } else {
+        setError('Signup failed. Please try again.');
+      }
+    } catch (error) {
       setError('Signup failed. Please try again.');
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   return (
@@ -56,14 +68,32 @@ export function AuthModal({ children, defaultTab = 'login' }: AuthModalProps) {
       <DialogTrigger asChild>
         {children}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent 
+        className="sm:max-w-md" 
+        onPointerDownOutside={(e) => e.preventDefault()}
+        onEscapeKeyDown={(e) => e.preventDefault()}
+        onInteractOutside={(e) => e.preventDefault()}
+      >
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center">
-              <Zap className="w-4 h-4 text-white" />
-            </div>
-            Join Build Sense AI
-          </DialogTitle>
+          <div className="flex items-center justify-between">
+            <DialogTitle className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center">
+                <Zap className="w-4 h-4 text-white" />
+              </div>
+              Join Build Sense AI
+            </DialogTitle>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              onClick={() => setIsOpen(false)}
+              className="h-8 w-8 p-0 hover:bg-gray-100"
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
+          <DialogDescription>
+            Access premium features and validate your business ideas with AI-powered insights
+          </DialogDescription>
         </DialogHeader>
         
         <Tabs defaultValue={defaultTab} className="w-full">
