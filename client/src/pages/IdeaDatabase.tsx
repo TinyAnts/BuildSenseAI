@@ -36,11 +36,7 @@ function IdeaCard({ idea }: IdeaCardProps) {
   const handleClick = () => {
     // Check if user has access to idea details
     if (!isAuthenticated || (user && user.subscriptionTier === 'free')) {
-      // Show upgrade modal when clicking
-      const modal = document.querySelector('[data-upgrade-modal]');
-      if (modal) {
-        (modal as HTMLElement).click();
-      }
+      // Access control is handled by the AuthModal wrapper
       return;
     }
     navigate(`/idea/${idea.id}`);
@@ -48,7 +44,7 @@ function IdeaCard({ idea }: IdeaCardProps) {
 
   const canAccess = isAuthenticated && user && user.subscriptionTier !== 'free';
 
-  return (
+  const cardContent = (
     <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={handleClick}>
       <CardContent className="p-4">
         <div className="space-y-3">
@@ -83,17 +79,21 @@ function IdeaCard({ idea }: IdeaCardProps) {
           <div className="text-xs text-teal-600 font-medium group-hover:text-teal-700">
             Click to read full analysis →
           </div>
-          
-          {/* Hidden upgrade modal trigger */}
-          {!canAccess && (
-            <AuthModal defaultTab="signup">
-              <button data-upgrade-modal className="hidden" />
-            </AuthModal>
-          )}
         </div>
       </CardContent>
     </Card>
   );
+
+  // Wrap with AuthModal if user doesn't have access
+  if (!canAccess) {
+    return (
+      <AuthModal defaultTab="signup">
+        {cardContent}
+      </AuthModal>
+    );
+  }
+
+  return cardContent;
 }
 
 export default function IdeaDatabase() {

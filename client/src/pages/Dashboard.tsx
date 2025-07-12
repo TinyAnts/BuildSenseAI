@@ -26,6 +26,8 @@ import Citations from "@/components/Citations";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { type Idea } from "@shared/schema";
+import { useAuth } from "@/contexts/AuthContext";
+import { AuthModal } from "@/components/AuthModal";
 
 interface IdeaCardProps {
   idea: Idea;
@@ -33,6 +35,7 @@ interface IdeaCardProps {
 
 function IdeaCard({ idea }: IdeaCardProps) {
   const [, navigate] = useLocation();
+  const { user, isAuthenticated } = useAuth();
   
   const getHookText = (idea: Idea) => {
     if (idea.hookType === 'arr') {
@@ -51,10 +54,17 @@ function IdeaCard({ idea }: IdeaCardProps) {
   };
 
   const handleClick = () => {
+    // Check if user has access to idea details
+    if (!isAuthenticated || (user && user.subscriptionTier === 'free')) {
+      // Access control is handled by the AuthModal wrapper
+      return;
+    }
     navigate(`/idea/${idea.id}`);
   };
 
-  return (
+  const canAccess = isAuthenticated && user && user.subscriptionTier !== 'free';
+
+  const cardContent = (
     <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={handleClick}>
       <CardContent className="p-4">
         <div className="space-y-3">
@@ -93,6 +103,132 @@ function IdeaCard({ idea }: IdeaCardProps) {
       </CardContent>
     </Card>
   );
+
+  // Wrap with AuthModal if user doesn't have access
+  if (!canAccess) {
+    return (
+      <AuthModal defaultTab="signup">
+        {cardContent}
+      </AuthModal>
+    );
+  }
+
+  return cardContent;
+}
+
+function TrendingCards() {
+  const { user, isAuthenticated } = useAuth();
+  const canAccess = isAuthenticated && user && user.subscriptionTier !== 'free';
+
+  const handleClick = () => {
+    if (!canAccess) {
+      // Access control is handled by the AuthModal wrapper
+      return;
+    }
+    window.location.href = '/trends';
+  };
+
+  const trendingCardsContent = (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={handleClick}>
+        <CardContent className="p-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">🤖</span>
+                <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors text-sm">
+                  AI Learning
+                </h3>
+              </div>
+              <Badge className="bg-emerald-100 text-emerald-600 text-xs">+481%</Badge>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-lg font-bold text-teal-600">95.5</span>
+              <span className="text-xs text-gray-500">trending score</span>
+            </div>
+            <div className="bg-gray-50 p-2 rounded">
+              <p className="text-xs text-gray-700 font-medium">
+                AI is revolutionizing education with personalized learning paths
+              </p>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+              <span className="text-xs text-gray-500">Click to explore trends</span>
+              <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover:text-teal-600 transition-colors" />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={handleClick}>
+        <CardContent className="p-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">💼</span>
+                <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors text-sm">
+                  AI Consulting Firms
+                </h3>
+              </div>
+              <Badge className="bg-emerald-100 text-emerald-600 text-xs">+1862%</Badge>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-lg font-bold text-teal-600">87.2</span>
+              <span className="text-xs text-gray-500">trending score</span>
+            </div>
+            <div className="bg-gray-50 p-2 rounded">
+              <p className="text-xs text-gray-700 font-medium">
+                Businesses are desperately seeking AI transformation guidance
+              </p>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+              <span className="text-xs text-gray-500">Click to explore trends</span>
+              <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover:text-teal-600 transition-colors" />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={handleClick}>
+        <CardContent className="p-4">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">🏠</span>
+                <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors text-sm">
+                  Housing For Low Income
+                </h3>
+              </div>
+              <Badge className="bg-emerald-100 text-emerald-600 text-xs">+342%</Badge>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-lg font-bold text-teal-600">91.7</span>
+              <span className="text-xs text-gray-500">trending score</span>
+            </div>
+            <div className="bg-gray-50 p-2 rounded">
+              <p className="text-xs text-gray-700 font-medium">
+                Affordable housing solutions are desperately needed
+              </p>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-gray-100">
+              <span className="text-xs text-gray-500">Click to explore trends</span>
+              <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover:text-teal-600 transition-colors" />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+
+  // Wrap with AuthModal if user doesn't have access
+  if (!canAccess) {
+    return (
+      <AuthModal defaultTab="signup">
+        {trendingCardsContent}
+      </AuthModal>
+    );
+  }
+
+  return trendingCardsContent;
 }
 
 function IdeaCards() {
@@ -488,94 +624,7 @@ export default function Dashboard() {
                 </Button>
               </a>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
-                <CardContent className="p-4">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xl">🤖</span>
-                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors text-sm">
-                          AI Learning
-                        </h3>
-                      </div>
-                      <Badge className="bg-emerald-100 text-emerald-600 text-xs">+481%</Badge>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg font-bold text-teal-600">95.5</span>
-                      <span className="text-xs text-gray-500">trending score</span>
-                    </div>
-                    <div className="bg-gray-50 p-2 rounded">
-                      <p className="text-xs text-gray-700 font-medium">
-                        AI is revolutionizing education with personalized learning paths
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                      <span className="text-xs text-gray-500">Click to explore trends</span>
-                      <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover:text-teal-600 transition-colors" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
-                <CardContent className="p-4">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xl">💼</span>
-                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors text-sm">
-                          AI Consulting Firms
-                        </h3>
-                      </div>
-                      <Badge className="bg-emerald-100 text-emerald-600 text-xs">+1862%</Badge>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg font-bold text-teal-600">87.2</span>
-                      <span className="text-xs text-gray-500">trending score</span>
-                    </div>
-                    <div className="bg-gray-50 p-2 rounded">
-                      <p className="text-xs text-gray-700 font-medium">
-                        Businesses are desperately seeking AI transformation guidance
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                      <span className="text-xs text-gray-500">Click to explore trends</span>
-                      <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover:text-teal-600 transition-colors" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group" onClick={() => window.location.href = '/trends'}>
-                <CardContent className="p-4">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xl">🏠</span>
-                        <h3 className="font-semibold text-slate-800 group-hover:text-teal-600 transition-colors text-sm">
-                          Housing For Low Income
-                        </h3>
-                      </div>
-                      <Badge className="bg-emerald-100 text-emerald-600 text-xs">+342%</Badge>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg font-bold text-teal-600">91.7</span>
-                      <span className="text-xs text-gray-500">trending score</span>
-                    </div>
-                    <div className="bg-gray-50 p-2 rounded">
-                      <p className="text-xs text-gray-700 font-medium">
-                        Affordable housing solutions are desperately needed
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-                      <span className="text-xs text-gray-500">Click to explore trends</span>
-                      <ArrowUpRight className="w-3 h-3 text-gray-400 group-hover:text-teal-600 transition-colors" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+            <TrendingCards />
           </CardContent>
         </Card>
 

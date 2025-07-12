@@ -230,18 +230,14 @@ function TrendCard({ trend }: TrendCardProps) {
   const handleClick = () => {
     // Check if user has access to trend details
     if (!isAuthenticated || (user && user.subscriptionTier === 'free')) {
-      // Show upgrade modal when clicking
-      const modal = document.querySelector('[data-upgrade-modal]');
-      if (modal) {
-        (modal as HTMLElement).click();
-      }
+      // Access control is handled by the AuthModal wrapper
       return;
     }
     // Navigate to trend detail page
     window.location.href = `/trend/${trendSlug}`;
   };
 
-  return (
+  const cardContent = (
     <Card className="border border-gray-200 hover:shadow-lg transition-all cursor-pointer group h-full" onClick={handleClick}>
       <CardContent className="p-6">
         <div className="space-y-4">
@@ -299,17 +295,21 @@ function TrendCard({ trend }: TrendCardProps) {
             <span className="text-xs text-gray-500">Click for detailed analysis</span>
             <ArrowUpRight className="w-4 h-4 text-gray-400 group-hover:text-teal-600 transition-colors" />
           </div>
-          
-          {/* Hidden upgrade modal trigger */}
-          {!canAccess && (
-            <AuthModal defaultTab="signup">
-              <button data-upgrade-modal className="hidden" />
-            </AuthModal>
-          )}
         </div>
       </CardContent>
     </Card>
   );
+
+  // Wrap with AuthModal if user doesn't have access
+  if (!canAccess) {
+    return (
+      <AuthModal defaultTab="signup">
+        {cardContent}
+      </AuthModal>
+    );
+  }
+
+  return cardContent;
 }
 
 
