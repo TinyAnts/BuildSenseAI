@@ -221,7 +221,7 @@ export default function ExecutionPlan() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-3">
                       <h3 className="font-semibold text-slate-custom">{channel.channel}</h3>
-                      <Badge className="bg-emerald-100 text-emerald-700">
+                      <Badge className="bg-teal-600 text-white rounded-full px-3 py-1">
                         {channel.expectedConversion}
                       </Badge>
                     </div>
@@ -295,7 +295,7 @@ export default function ExecutionPlan() {
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-semibold text-slate-custom">{resource.role}</h3>
-                      <Badge className="bg-teal-100 text-teal-700">
+                      <Badge className="bg-teal-600 text-white rounded-full px-3 py-1">
                         {resource.count}
                       </Badge>
                     </div>

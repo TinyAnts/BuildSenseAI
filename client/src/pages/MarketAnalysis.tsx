@@ -124,7 +124,7 @@ export default function MarketAnalysis() {
         <div className="mb-8">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-2xl font-bold text-slate-custom">Market Timing Analysis</h2>
-            <Badge className="bg-emerald-100 text-emerald-700">
+            <Badge className="bg-teal-600 text-white rounded-full px-3 py-1">
               Overall Rating: 9/10
             </Badge>
           </div>
@@ -140,7 +140,7 @@ export default function MarketAnalysis() {
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm text-gray-500">Score:</span>
-                      <Badge className="bg-emerald-100 text-emerald-700">
+                      <Badge className="bg-teal-600 text-white rounded-full px-3 py-1">
                         {section.score}/10
                       </Badge>
                     </div>
