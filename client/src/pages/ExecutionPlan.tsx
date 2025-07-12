@@ -330,7 +330,7 @@ export default function ExecutionPlan() {
                 <h3 className="font-semibold text-slate-custom mb-1">Ready to Execute?</h3>
                 <p className="text-sm text-gray-600">Start your execution plan with the first action items.</p>
               </div>
-              <Button className="bg-teal-primary hover:bg-teal-secondary text-white">
+              <Button className="bg-teal-600 hover:bg-teal-700 text-white">
                 Begin Execution
               </Button>
             </div>
