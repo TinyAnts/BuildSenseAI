@@ -405,13 +405,13 @@ export default function Dashboard() {
             {/* Key Metrics */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
               <div className="bg-white p-6 rounded-lg border border-emerald-200 text-center">
-                <Lightbulb className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                <Lightbulb className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                 <p className="text-sm text-gray-600 mb-1">Today's Opportunity</p>
-                <p className="text-2xl font-bold text-emerald-600">
+                <p className="text-2xl font-bold text-teal-600">
                   ${ideaOfTheDay?.potentialRevenue || 150}M
                 </p>
                 <p className="text-xs text-gray-500">ARR</p>
-                <p className="text-xs text-emerald-600">AI-generated today</p>
+                <p className="text-xs text-teal-600">AI-generated today</p>
               </div>
               
               <div className="bg-white p-6 rounded-lg border border-teal-200 text-center">
@@ -424,18 +424,18 @@ export default function Dashboard() {
               </div>
               
               <div className="bg-white p-6 rounded-lg border border-amber-200 text-center">
-                <TrendingUp className="w-8 h-8 text-amber-600 mx-auto mb-2" />
+                <TrendingUp className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                 <p className="text-sm text-gray-600 mb-1">Trending Score</p>
-                <p className="text-2xl font-bold text-amber-600">
+                <p className="text-2xl font-bold text-teal-600">
                   {ideaOfTheDay?.trendingScore || 85}/100
                 </p>
                 <p className="text-xs text-gray-500">Market momentum</p>
               </div>
               
               <div className="bg-white p-6 rounded-lg border border-slate-200 text-center">
-                <Zap className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+                <Zap className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                 <p className="text-sm text-gray-600 mb-1">Implementation</p>
-                <p className="text-2xl font-bold text-slate-600">
+                <p className="text-2xl font-bold text-teal-600">
                   {ideaOfTheDay?.implementationDifficulty || 7}/10
                 </p>
                 <p className="text-xs text-gray-500">Difficulty level</p>
@@ -447,7 +447,7 @@ export default function Dashboard() {
               <a href="/market-analysis" className="block group">
                 <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
-                    <TrendingUp className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                    <TrendingUp className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Market Analysis</h3>
                     <p className="text-xs text-gray-600">Comprehensive market intelligence</p>
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -473,7 +473,7 @@ export default function Dashboard() {
               <a href="/market-timing" className="block group">
                 <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
-                    <Clock className="w-8 h-8 text-amber-600 mx-auto mb-2" />
+                    <Clock className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Market Timing</h3>
                     <p className="text-xs text-gray-600">Perfect entry timing</p>
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -486,7 +486,7 @@ export default function Dashboard() {
               <a href="/proof-signals" className="block group">
                 <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
-                    <CheckCircle className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                    <CheckCircle className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Proof Signals</h3>
                     <p className="text-xs text-gray-600">Market validation evidence</p>
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -499,7 +499,7 @@ export default function Dashboard() {
               <a href="/market-gap" className="block group">
                 <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
-                    <Target className="w-8 h-8 text-orange-600 mx-auto mb-2" />
+                    <Target className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Market Gap</h3>
                     <p className="text-xs text-gray-600">Opportunity identification</p>
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -525,7 +525,7 @@ export default function Dashboard() {
               <a href="/founder-assessment" className="block group">
                 <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
-                    <User className="w-8 h-8 text-amber-600 mx-auto mb-2" />
+                    <User className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Founder Assessment</h3>
                     <p className="text-xs text-gray-600">Capability evaluation</p>
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -538,7 +538,7 @@ export default function Dashboard() {
               <a href="/community-signals" className="block group">
                 <Card className="border border-gray-200 hover:shadow-md transition-all duration-200 cursor-pointer h-full bg-white hover:bg-gray-50 relative">
                   <CardContent className="p-4 text-center">
-                    <Users className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                    <Users className="w-8 h-8 text-teal-600 mx-auto mb-2" />
                     <h3 className="font-semibold text-slate-800 mb-1">Community Signals</h3>
                     <p className="text-xs text-gray-600">Social validation metrics</p>
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -553,13 +553,13 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-white p-6 rounded-lg border border-gray-200">
                 <h4 className="font-semibold text-slate-800 mb-4 flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-emerald-600" />
+                  <TrendingUp className="w-5 h-5 text-teal-600" />
                   Market Analysis
                 </h4>
                 <div className="space-y-3 text-sm">
                   <div className="flex items-center justify-between">
                     <span className="text-gray-600">Market Growth</span>
-                    <span className="font-semibold text-emerald-600">
+                    <span className="font-semibold text-teal-600">
                       {ideaOfTheDay?.marketAnalysis?.growthRate || '23% CAGR'}
                     </span>
                   </div>
@@ -571,7 +571,7 @@ export default function Dashboard() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-gray-600">Market Timing</span>
-                    <span className="font-semibold text-emerald-600">Excellent</span>
+                    <span className="font-semibold text-teal-600">Excellent</span>
                   </div>
                 </div>
               </div>
